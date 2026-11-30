@@ -1489,6 +1489,31 @@ html:not([style*="--bg"]) body.light .mtab.on{color:#6b5320}
 }
 </style>
 <!-- VX:END -->
+<style id="adaptiveLayout">
+/* ══ ADAPTIVE LAYOUT (Nov 2026) ══
+   The layout class comes from the SPACE the window has, never from the device model:
+   compact  < 600 px wide (or < 500 px tall): phones, exactly as before — no rules here
+   medium   600–1023 px wide and ≥ 500 px tall: iPhone Duo open, iPad portrait, Split View, mid-size windows
+   expanded ≥ 1024 px: computers and iPad landscape, exactly as before — no rules here
+   Set on <html data-layout> by the small script at the end of the page. */
+html[data-layout="medium"] .grid{grid-template-columns:repeat(auto-fill,minmax(176px,1fr));gap:12px}
+html[data-layout="medium"] .grid .card.spotlight{grid-column:span 2}
+/* bottom bar (only while the phone-style chrome is on screen): keep it phone-sized and centred, never stretched */
+html[data-layout="medium"] .mtabs{left:50%;right:auto;width:min(460px,calc(100% - 44px));transform:translateX(-50%)}
+/* master–detail: product on the right, the list stays visible and scrollable on the left */
+@media (min-width:840px){
+  html[data-layout="medium"] #detOv{background:transparent;pointer-events:none;justify-content:flex-end;align-items:stretch}
+  html[data-layout="medium"] #detOv .mo{pointer-events:auto;width:min(400px,46vw);max-width:none;height:100dvh;max-height:100dvh;border-radius:0;border:0;border-left:1px solid var(--bd2);box-shadow:-18px 0 40px rgba(0,0,0,.35);animation:none;padding-top:env(safe-area-inset-top);padding-right:env(safe-area-inset-right)}
+  html[data-layout="medium"] body:has(#detOv.open) .main{padding-right:min(400px,46vw)}
+  html[data-layout="medium"] body:has(#detOv.open) .sb{display:none}
+  html[data-layout="medium"] .grid .card.det-current{outline:2px solid var(--accent);outline-offset:2px}
+}
+/* safe areas on all four sides (they are asymmetric on iPhone Duo and in landscape); zero on portrait phones and computers */
+.main{padding-right:env(safe-area-inset-right)}
+@media (max-width:768px){ .main{padding-left:env(safe-area-inset-left)} .mtabs{left:max(22px,calc(env(safe-area-inset-left) + 10px));right:max(22px,calc(env(safe-area-inset-right) + 10px))} }
+@media (min-width:769px){ .sb{padding-left:env(safe-area-inset-left)} }
+@media (prefers-reduced-motion:reduce){ html[data-layout] .grid .card{transition:none!important} }
+</style>
 </head>
 <body>
 <div id="bootLoader" style="position:fixed;inset:0;z-index:99999;background:var(--bg,#0a0a0a);display:flex;align-items:center;justify-content:center;transition:opacity .25s">
@@ -2880,7 +2905,7 @@ const SUPABASE_ANON_KEY='eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYm
 let _sb=null,_sbUser=null,_sbPlan='free';
 // Bump this on every web release AND set the same value in /version.json so open
 // tabs get an "Aggiorna" button instead of silently running stale code.
-const APP_BUILD='2026.11.24-growth107';
+const APP_BUILD='2026.11.30-adaptive108';
 // Set this to the "Last updated" date on the Terms/Privacy pages. Bump BOTH together
 // whenever the policies change materially → logged-in users are prompted to re-accept,
 // and their acceptance (version + timestamp) is recorded server-side (accept_policy RPC).
@@ -11095,5 +11120,62 @@ async function _initGlobe(){
 })();
 </script>
 <!-- VXJS:END -->
+<script>
+/* ══ ADAPTIVE LAYOUT (Nov 2026) — sets <html data-layout> from the window's available space.
+   Nothing is re-created: no reload, no re-render of the app state. On a size change (iPhone Duo
+   opened/closed, rotation, Split View, window resize) it keeps the first visible product in place,
+   keeps the open product open (sheet ↔ side panel is pure CSS), and resizes the 3D globe. ══ */
+(function(){
+  function layoutFor(w,h){ if(w>=1024) return 'expanded'; if(w>=600&&h>=500) return 'medium'; return 'compact'; }
+  var cur='', raf=0, anchor=null;
+  function grabAnchor(){
+    try{
+      var box=document.querySelector('.content'); if(!box) return null;
+      var top=box.getBoundingClientRect().top, cards=box.querySelectorAll('.card[data-id]');
+      for(var i=0;i<cards.length;i++){ var r=cards[i].getBoundingClientRect(); if(r.bottom>top+4) return {id:cards[i].getAttribute('data-id'),off:r.top-top,box:box}; }
+    }catch(e){} return null;
+  }
+  function restoreAnchor(a){
+    try{
+      if(!a||!a.box) return;
+      var el=a.box.querySelector('.card[data-id="'+(window.CSS&&CSS.escape?CSS.escape(a.id):a.id)+'"]'); if(!el) return;
+      var top=a.box.getBoundingClientRect().top; a.box.scrollTop+=(el.getBoundingClientRect().top-top)-a.off;
+    }catch(e){}
+  }
+  // the anchor (first visible product + its offset) is recorded while the user scrolls, so a resize
+  // (which has already re-flowed the page when the event fires) can put that product back in place
+  var sraf=0, resizing=0;
+  function onScroll(){ if(resizing) return; if(!sraf) sraf=requestAnimationFrame(function(){ sraf=0; anchor=grabAnchor(); }); }
+  function hookScroll(){ var box=document.querySelector('.content'); if(box&&!box.__vxAnchor){ box.__vxAnchor=1; box.addEventListener('scroll',onScroll,{passive:true}); } }
+  function apply(){
+    raf=0;
+    var c=layoutFor(window.innerWidth,window.innerHeight);
+    if(c!==cur){ cur=c; document.documentElement.setAttribute('data-layout',c); }
+    var a=anchor; requestAnimationFrame(function(){ restoreAnchor(a); requestAnimationFrame(function(){ resizing=0; anchor=a||grabAnchor(); }); });
+  }
+  apply(); hookScroll(); document.addEventListener('DOMContentLoaded',hookScroll);
+  window.addEventListener('resize',function(){ hookScroll(); resizing=1; if(!raf) raf=requestAnimationFrame(apply); });
+  // highlight the product shown in the side panel
+  document.addEventListener('click',function(e){
+    try{ var c=e.target.closest&&e.target.closest('.grid .card[data-id]'); if(!c) return;
+      document.querySelectorAll('.grid .card.det-current').forEach(function(x){x.classList.remove('det-current');}); c.classList.add('det-current'); }catch(err){}
+  },true);
+  // 3D globe: follow its container's size (it used to be measured only once, at start-up)
+  var gw=0,gh=0,graf=0;
+  function fitGlobe(){
+    graf=0;
+    try{
+      var m=document.getElementById('globeMount'); if(!m||typeof _globeInst==='undefined'||!_globeInst) return;
+      var w=m.offsetWidth, h=m.offsetHeight; if(!w||!h||(w===gw&&h===gh)) return;
+      gw=w; gh=h; _globeInst.width(w).height(h);
+    }catch(e){}
+  }
+  if(window.ResizeObserver){
+    var ro=new ResizeObserver(function(){ if(!graf) graf=requestAnimationFrame(fitGlobe); });
+    var hook=function(){ var m=document.getElementById('globeMount'); if(m){ ro.observe(m); return true; } return false; };
+    if(!hook()) document.addEventListener('DOMContentLoaded',hook);
+  } else { window.addEventListener('resize',function(){ if(!graf) graf=requestAnimationFrame(fitGlobe); }); }
+})();
+</script>
 </body>
 </html>
