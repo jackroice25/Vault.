@@ -1513,6 +1513,13 @@ html[data-layout="medium"] .mtabs{left:50%;right:auto;width:min(460px,calc(100% 
 @media (max-width:768px){ .main{padding-left:env(safe-area-inset-left)} .mtabs{left:max(22px,calc(env(safe-area-inset-left) + 10px));right:max(22px,calc(env(safe-area-inset-right) + 10px))} }
 @media (min-width:769px){ .sb{padding-left:env(safe-area-inset-left)} }
 @media (prefers-reduced-motion:reduce){ html[data-layout] .grid .card{transition:none!important} }
+/* asymmetric side safe areas — iPhone Duo puts the status bar + camera in a vertical strip on the RIGHT
+   (measured in the iPhone Duo simulator: right 84 pt, top 0 pt). Every full-screen layer stays clear of it.
+   All values are 0 on portrait iPhones and on computers, so nothing changes there. */
+#authOv,#onbOv,#kbarOv,#roOv,#pwResetOv,#kbOv,#cancelSubOv,#giftPubOv,#mapOv,.ov:not(#detOv),.tutorial-ov,.profile-page,.mood-fs-ov{padding-left:env(safe-area-inset-left);padding-right:env(safe-area-inset-right);box-sizing:border-box}
+.ov:not(#detOv) .mo,#authOv .auth-box{max-width:min(92vw,100%)}
+#detOv .mo{box-sizing:border-box;padding-left:env(safe-area-inset-left);padding-right:env(safe-area-inset-right)}
+#privacyNotice{left:calc(14px + env(safe-area-inset-left));right:calc(14px + env(safe-area-inset-right))}
 </style>
 </head>
 <body>
@@ -2905,7 +2912,7 @@ const SUPABASE_ANON_KEY='eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYm
 let _sb=null,_sbUser=null,_sbPlan='free';
 // Bump this on every web release AND set the same value in /version.json so open
 // tabs get an "Aggiorna" button instead of silently running stale code.
-const APP_BUILD='2026.11.30-adaptive108';
+const APP_BUILD='2026.12.01-adaptive109';
 // Set this to the "Last updated" date on the Terms/Privacy pages. Bump BOTH together
 // whenever the policies change materially → logged-in users are prompted to re-accept,
 // and their acceptance (version + timestamp) is recorded server-side (accept_policy RPC).
