@@ -2143,6 +2143,70 @@ html:root[data-ui="ivault"] .toast{animation:ivxToast var(--ivx-d2) var(--ivx-ea
 html:root[data-ui="ivault"] .set-row[onclick*="_renderThemePanel"]{display:none!important}
 </style>
 <!-- IVX:END -->
+<!-- VV:START -->
+<style id="vv-app">
+/* Vault Vision — styles. Only elements created by vv-app.js use these classes (prefix vv-), so the rest of Vault is untouched.
+   Uses Vault's own tokens (--s1/--s2/--t1/--t2/--t3/--bd/--accent/--green/--yellow/--red), so Light/Dark and iVault apply automatically. */
+.vv-entry{display:flex;align-items:center;gap:8px;width:100%;margin-top:8px;padding:11px 14px;border-radius:12px;border:1px dashed var(--bd2,var(--bd));
+  background:var(--s2);color:var(--t1);font:inherit;font-size:13px;font-weight:600;cursor:pointer;min-height:44px}
+.vv-entry:active{transform:scale(.98)}
+.vv-beta{margin-left:auto;font-size:10px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--t3);border:1px solid var(--bd);border-radius:6px;padding:1px 6px}
+.vv-mo{max-width:560px}
+.vv-body{padding:4px 2px 8px;max-height:min(78vh,760px);overflow:auto;-webkit-overflow-scrolling:touch}
+.vv-lead{font-size:14px;color:var(--t1);margin:6px 0 14px;line-height:1.4}
+.vv-pick{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.vv-big{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;min-height:110px;border-radius:16px;background:var(--s2);border:1px solid var(--bd);
+  color:var(--t1);font-size:13px;font-weight:600;cursor:pointer;text-align:center;padding:12px}
+.vv-big:active{transform:scale(.97)}
+.vv-toggle{display:flex;gap:10px;align-items:flex-start;margin:14px 0 6px;font-size:13px;color:var(--t1);line-height:1.35;min-height:44px}
+.vv-toggle input{width:20px;height:20px;flex:none;margin-top:1px;accent-color:var(--accent)}
+.vv-fine{font-size:11.5px;color:var(--t3);line-height:1.45;margin:8px 0 0}
+.vv-busy{display:flex;flex-direction:column;align-items:center;gap:14px;padding:18px 0;color:var(--t2);font-size:13px;text-align:center}
+.vv-thumb{width:160px;height:160px;object-fit:cover;border-radius:14px;border:1px solid var(--bd)}
+.vv-thumb.sm{width:64px;height:64px;border-radius:10px;flex:none}
+.vv-bar{width:180px;height:4px;border-radius:2px;background:var(--s3,var(--s2));overflow:hidden}
+.vv-bar i{display:block;width:40%;height:100%;background:var(--accent);border-radius:2px;animation:vvbar 1.2s ease-in-out infinite}
+@keyframes vvbar{0%{transform:translateX(-100%)}100%{transform:translateX(250%)}}
+.vv-msg{padding:20px 4px;text-align:center;color:var(--t1);font-size:14px;line-height:1.45}
+.vv-msg .btn-s{margin-top:12px}
+.vv-top{display:flex;gap:12px;align-items:flex-start;margin:4px 0 12px}
+.vv-notes p{font-size:12px;color:var(--t2);margin:6px 0 0;line-height:1.4}
+.vv-tier{display:inline-block;font-size:11px;font-weight:700;padding:3px 9px;border-radius:999px;margin:2px 0}
+.vv-ok{background:color-mix(in srgb,var(--green) 18%,transparent);color:var(--green)}
+.vv-mid{background:color-mix(in srgb,var(--yellow) 22%,transparent);color:var(--t1)}
+.vv-low{background:var(--s2);color:var(--t2);border:1px solid var(--bd)}
+.vv-card{display:flex;gap:12px;padding:12px;border-radius:14px;background:var(--s1);border:1px solid var(--bd);margin:0 0 10px}
+.vv-card.vv-dim{opacity:.45}
+.vv-img{width:84px;height:84px;object-fit:cover;border-radius:10px;flex:none;background:var(--s2)}
+.vv-ph{display:flex;align-items:center;justify-content:center;color:var(--t3)}
+.vv-info{min-width:0;flex:1}
+.vv-t{font-size:14px;font-weight:650;color:var(--t1);line-height:1.3;overflow-wrap:anywhere}
+.vv-b{font-size:12px;color:var(--t2);margin:2px 0}
+.vv-ev{margin:6px 0 0;padding-left:16px;font-size:11.5px;color:var(--t2);line-height:1.4}
+.vv-ev .vv-warn{color:var(--red)}
+.vv-miss{font-size:11.5px;color:var(--t3);margin:6px 0 0}
+.vv-offers{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.vv-offers a{font-size:12px;font-weight:600;color:var(--accent);text-decoration:none;border:1px solid var(--bd);border-radius:8px;padding:5px 8px;min-height:32px;display:inline-flex;align-items:center}
+.vv-act{display:flex;gap:8px;margin-top:10px}
+.vv-act .btn-p,.vv-act .btn-s{min-height:40px}
+.vv-sec{margin:16px 0 8px}
+.vv-sim{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.vv-simc{display:flex;flex-direction:column;gap:4px;text-align:left;background:var(--s1);border:1px solid var(--bd);border-radius:12px;padding:6px;font:inherit;font-size:11px;color:var(--t1);cursor:pointer}
+.vv-simc img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:8px}
+.vv-simc b{font-size:11px}
+.vv-empty{font-size:13px;color:var(--t2)}
+.vv-wide{width:100%;margin:6px 0;min-height:44px}
+.vv-foot{display:flex;gap:8px;justify-content:space-between;flex-wrap:wrap;margin-top:12px}
+.vv-stage{position:relative;width:100%;border-radius:14px;overflow:hidden;border:1px solid var(--bd)}
+.vv-stage img{display:block;width:100%}
+.vv-box{position:absolute;border:2px solid var(--accent);border-radius:8px;background:color-mix(in srgb,var(--accent) 12%,transparent);cursor:pointer;padding:0;min-width:44px;min-height:44px}
+.vv-box span{position:absolute;top:4px;left:4px;background:var(--accent);color:#fff;font-size:12px;font-weight:700;border-radius:6px;padding:1px 6px}
+.vv-list{display:flex;flex-direction:column;gap:6px;margin-top:10px}
+.vv-row{text-align:left;font:inherit;font-size:13px;color:var(--t1);background:var(--s2);border:1px solid var(--bd);border-radius:10px;padding:10px 12px;min-height:44px;cursor:pointer}
+@media (prefers-reduced-motion:reduce){.vv-bar i{animation:none;width:100%;opacity:.5}.vv-entry:active,.vv-big:active{transform:none}}
+@media (max-width:380px){.vv-sim{grid-template-columns:repeat(2,1fr)}}
+</style>
+<!-- VV:END -->
 </head>
 <body>
 <div id="bootLoader" style="position:fixed;inset:0;z-index:99999;background:var(--bg,#0a0a0a);display:flex;align-items:center;justify-content:center;transition:opacity .25s">
@@ -3534,7 +3598,7 @@ const SUPABASE_ANON_KEY='eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYm
 let _sb=null,_sbUser=null,_sbPlan='free';
 // Bump this on every web release AND set the same value in /version.json so open
 // tabs get an "Aggiorna" button instead of silently running stale code.
-const APP_BUILD='2026.12.03-ivault113';
+const APP_BUILD='2026.12.03-vision114';
 // Set this to the "Last updated" date on the Terms/Privacy pages. Bump BOTH together
 // whenever the policies change materially → logged-in users are prompted to re-accept,
 // and their acceptance (version + timestamp) is recorded server-side (accept_policy RPC).
@@ -12087,5 +12151,233 @@ window.__ivxLogo='data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAggAAADvCAYAAACX
 })();
 </script>
 <!-- IVXJS:END -->
+<!-- VVJS:START -->
+<script id="vv-app-js">
+// Vault Vision — client layer (removable; injected between <!-- VVJS:START/END --> by client/inject.py).
+// INERT unless enabled: the entry point appears only when https://vaultwishlist.com/vision.json says
+//   {"mode":"all"}  → every signed-in user,   {"mode":"admins"} → founder/admin accounts only,   missing/"off" → nobody.
+// The server (vision-scan) enforces the same flag + quotas; this file only decides whether to SHOW the entry point.
+// Flow: open → photo (camera/gallery) → on-device resize (strips EXIF/GPS) + barcode scan → analysis → choose object
+//       → results with evidence → "Save" opens the EXISTING add sheet pre-filled (saveItem() does the actual save,
+//       with plan limits, photo upload, sync, map/globe for places). Nothing is saved without the user's tap.
+(function(){
+  'use strict';
+  var REMOTE_KEY='vault_vision_remote';
+  function mode(){ try{ return localStorage.getItem(REMOTE_KEY)||'off'; }catch(e){ return 'off'; } }
+  function isAdmin(){ try{ return typeof _isOpsAdmin==='function' && _isOpsAdmin(); }catch(e){ return false; } }
+  function signedIn(){ try{ return typeof _sbUser!=='undefined' && !!_sbUser; }catch(e){ return false; } }
+  function enabled(){ var m=mode(); return m==='all' || (m==='admins' && isAdmin()); }
+  function L(m){ try{ return _lbl(m); }catch(e){ return m.en; } }
+  function esc(s){ return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];}); }
+  function icon(n,s){ try{ return ico(n,s||16); }catch(e){ return ''; } }
+  function safeUrl(u){ return /^https:\/\//i.test(String(u||''))?String(u):''; }
+
+  // remote flag (cached for the next start; fetched after load; failure = keep last value, default off)
+  function remote(){
+    if(!signedIn()) return;                                   // guests never need it: no request at all
+    try{
+      fetch('https://vaultwishlist.com/vision.json?m='+Math.floor(Date.now()/60000),{cache:'no-store'}).then(function(r){ return r.ok?r.json():null; }).then(function(j){
+        var m=j&&String(j.mode||''); if(['off','admins','all'].indexOf(m)<0) m='off';
+        try{ localStorage.setItem(REMOTE_KEY,m); }catch(e){} entry();
+      }).catch(function(){});
+    }catch(e){}
+  }
+
+  // ── entry point in the add sheet (under the URL field) ────────────────────────────────────────────
+  function entry(){
+    var urlI=document.getElementById('urlI'); if(!urlI) return;
+    var ex=document.getElementById('vvEntry');
+    if(!enabled()){ if(ex) ex.remove(); return; }
+    if(ex) return;
+    var b=document.createElement('button'); b.type='button'; b.id='vvEntry'; b.className='vv-entry';
+    b.innerHTML=icon('camera',15)+'<span>'+esc(L({it:'Riconosci da una foto',en:'Recognise from a photo',es:'Reconocer desde una foto',fr:'Reconnaître depuis une photo',de:'Aus einem Foto erkennen'}))+'</span><span class="vv-beta">Beta</span>';
+    b.onclick=function(){ open(); };
+    var fl=urlI.closest('.fl'); if(fl) fl.appendChild(b);
+  }
+
+  // ── overlay ─────────────────────────────────────────────────────────────────────────────────────
+  var st={img:null,thumb:null,keep:null,res:null,req:null,busy:false,useLoc:false};
+  function ov(){
+    var o=document.getElementById('vvOv'); if(o) return o;
+    o=document.createElement('div'); o.className='ov'; o.id='vvOv'; o.setAttribute('role','dialog'); o.setAttribute('aria-modal','true'); o.setAttribute('aria-labelledby','vvTitle');
+    o.innerHTML='<div class="mo vv-mo"><div class="mo-hd mo-hd-bar"><span id="vvTitle">'+icon('camera',14)+' Vault Vision</span><span class="mo-hd-btns"><button class="btn-s" id="vvClose">'+esc(L({it:'Chiudi',en:'Close'}))+'</button></span></div><div id="vvBody" class="vv-body" aria-live="polite"></div></div>';
+    o.addEventListener('click',function(e){ if(e.target===o) close(); });
+    document.body.appendChild(o); o.querySelector('#vvClose').onclick=close; return o;
+  }
+  function body(h){ ov().querySelector('#vvBody').innerHTML=h; }
+  function close(){ var o=document.getElementById('vvOv'); if(o) o.classList.remove('open'); st.busy=false; }
+  function open(){
+    if(!signedIn()){ try{ showToast(L({it:'Accedi per usare Vault Vision',en:'Sign in to use Vault Vision'})); }catch(e){} return; }
+    st={img:null,thumb:null,keep:null,res:null,req:null,busy:false,useLoc:false};
+    try{ var ao=document.getElementById('addOv'); if(ao&&ao.classList.contains('open')) closeAddMo(); }catch(e){}   // one sheet at a time; Save reopens it pre-filled
+    ov().classList.add('open'); pick();
+  }
+  function pick(){
+    body(
+      '<p class="vv-lead">'+esc(L({it:'Fotografa un prodotto, un’etichetta o un luogo, oppure scegli uno screenshot.',en:'Take a photo of a product, a label or a place, or pick a screenshot.'}))+'</p>'+
+      '<div class="vv-pick">'+
+        '<label class="vv-big">'+icon('camera',22)+'<span>'+esc(L({it:'Scatta una foto',en:'Take a photo'}))+'</span><input type="file" accept="image/*" capture="environment" id="vvCam" hidden></label>'+
+        '<label class="vv-big">'+icon('grid',22)+'<span>'+esc(L({it:'Galleria o screenshot',en:'Gallery or screenshot'}))+'</span><input type="file" accept="image/jpeg,image/png,image/webp,image/heic,image/heif" id="vvGal" hidden></label>'+
+      '</div>'+
+      '<label class="vv-toggle"><input type="checkbox" id="vvLoc"> <span>'+esc(L({it:'Usa la mia posizione per riconoscere ristoranti, hotel e luoghi',en:'Use my location to recognise restaurants, hotels and places'}))+'</span></label>'+
+      '<p class="vv-fine">'+esc(L({it:'La foto viene ridotta sul telefono (senza dati GPS), inviata ai nostri fornitori di analisi solo per il riconoscimento e non viene conservata (a meno che tu non scelga di salvarla nella tua lista). La posizione è usata solo se la attivi. Vault Vision non inventa marche o prezzi: se non può verificarli, te lo dice.',en:'The photo is resized on your phone (GPS data removed), sent to our analysis providers only for recognition and not kept (unless you choose to save it to your list). Your location is used only if you turn it on. Vault Vision never invents brands or prices: if it can’t verify them, it says so.'}))+'</p>');
+    var on=function(src){ return function(e){ var f=e.target.files&&e.target.files[0]; if(f) run(f,src); }; };
+    document.getElementById('vvCam').onchange=on('camera');
+    document.getElementById('vvGal').onchange=on('gallery');
+    document.getElementById('vvLoc').onchange=function(e){ st.useLoc=!!e.target.checked; };
+  }
+
+  // ── preprocessing (on device) ───────────────────────────────────────────────────────────────────
+  function prep(file){
+    return new Promise(function(res,rej){
+      if(file.size>30*1024*1024) return rej('too_large');
+      var done=function(src){
+        var w=src.width||src.naturalWidth, h=src.height||src.naturalHeight, k=Math.min(1,1600/Math.max(w,h));
+        var c=document.createElement('canvas'); c.width=Math.round(w*k); c.height=Math.round(h*k);
+        c.getContext('2d').drawImage(src,0,0,c.width,c.height);
+        var kp=document.createElement('canvas'), kk=Math.min(1,1080/Math.max(w,h)); kp.width=Math.round(w*kk); kp.height=Math.round(h*kk); kp.getContext('2d').drawImage(src,0,0,kp.width,kp.height);
+        var t=document.createElement('canvas'), tk=Math.min(1,480/Math.max(w,h)); t.width=Math.round(w*tk); t.height=Math.round(h*tk); t.getContext('2d').drawImage(src,0,0,t.width,t.height);
+        res({data:c.toDataURL('image/jpeg',0.85).split(',')[1], thumb:t.toDataURL('image/jpeg',0.8), keep:kp.toDataURL('image/jpeg',0.82), canvas:c});   // re-encoding drops EXIF incl. GPS
+      };
+      if(window.createImageBitmap){ createImageBitmap(file,{imageOrientation:'from-image'}).then(done).catch(fallback); } else fallback();
+      function fallback(){ var u=URL.createObjectURL(file), im=new Image(); im.onload=function(){ done(im); URL.revokeObjectURL(u); }; im.onerror=function(){ URL.revokeObjectURL(u); rej('decode'); }; im.src=u; }
+    });
+  }
+  function barcodes(canvas){
+    try{
+      if(!('BarcodeDetector' in window)) return Promise.resolve([]);
+      var d=new window.BarcodeDetector({formats:['ean_13','ean_8','upc_a','upc_e']});
+      return d.detect(canvas).then(function(r){ return r.map(function(x){ return String(x.rawValue||'').replace(/\D/g,''); }).filter(function(x){ return /^\d{8,14}$/.test(x); }).slice(0,5); }).catch(function(){ return []; });
+    }catch(e){ return Promise.resolve([]); }
+  }
+  function location(){
+    return new Promise(function(res){
+      if(!st.useLoc||!navigator.geolocation) return res(null);
+      navigator.geolocation.getCurrentPosition(function(p){ res({lat:+p.coords.latitude.toFixed(4),lng:+p.coords.longitude.toFixed(4),accuracy_m:Math.min(100000,Math.round(p.coords.accuracy||0))}); },function(){ res(null); },{enableHighAccuracy:false,timeout:8000,maximumAge:120000});
+    });
+  }
+
+  // ── scan ────────────────────────────────────────────────────────────────────────────────────────
+  function analyzing(){
+    body('<div class="vv-busy"><img class="vv-thumb" alt="" src="'+st.thumb+'"><div class="vv-bar"><i></i></div><p>'+esc(L({it:'Analisi in corso… controllo marca, codici e cataloghi verificati',en:'Analysing… checking brand, codes and verified catalogues'}))+'</p></div>');
+  }
+  function run(file,src){
+    if(st.busy) return; st.busy=true;
+    body('<div class="vv-busy"><div class="vv-bar"><i></i></div><p>'+esc(L({it:'Preparo la foto…',en:'Preparing the photo…'}))+'</p></div>');
+    prep(file).then(function(p){
+      st.thumb=p.thumb; st.keep=p.keep; analyzing();
+      return Promise.all([barcodes(p.canvas),location()]).then(function(x){
+        st.req={action:'scan',image:{mime:'image/jpeg',data:p.data},mode:'auto',source:src==='gallery'&&/screen/i.test(file.name||'')?'screenshot':src,
+          hints:{barcodes:x[0],locale:(typeof S!=='undefined'&&S.lang)||'en'}};
+        if(x[1]) st.req.hints.location=x[1];
+        return call(st.req);
+      });
+    }).catch(function(e){ st.busy=false; fail(e==='too_large'?'too_large':e==='decode'?'not_an_image':'network'); });
+  }
+  function call(req){
+    return _sb.functions.invoke('vision-scan',{body:req}).then(function(r){
+      st.busy=false;
+      var d=r&&r.data;
+      if(!d||!d.ok){ var code=(d&&d.error)||''; if(!code&&r&&r.error&&r.error.context&&r.error.context.json) return r.error.context.json().then(function(j){ fail(j&&j.error); }).catch(function(){ fail('network'); }); return fail(code||'network'); }
+      st.res=d.result; render();
+    }).catch(function(){ st.busy=false; fail('network'); });
+  }
+  function fail(code){
+    var M={daily_limit:{it:'Hai raggiunto il limite di scansioni di oggi. Riprova domani.',en:'You’ve reached today’s scan limit. Try again tomorrow.'},
+      paused:{it:'Vault Vision è in pausa per qualche giorno. Puoi sempre aggiungere con il link.',en:'Vault Vision is paused for a few days. You can still add with a link.'},
+      rate_limited:{it:'Troppe richieste in poco tempo. Attendi un momento.',en:'Too many requests. Please wait a moment.'},
+      disabled:{it:'Vault Vision non è ancora disponibile per il tuo account.',en:'Vault Vision isn’t available for your account yet.'},
+      too_large:{it:'Immagine troppo grande.',en:'Image too large.'}, not_an_image:{it:'Questo file non è un’immagine supportata.',en:'This file isn’t a supported image.'},
+      network:{it:'Connessione non riuscita. Controlla la rete e riprova.',en:'Connection failed. Check your network and try again.'}};
+    var m=M[code]||{it:'Qualcosa non ha funzionato. Riprova.',en:'Something went wrong. Please try again.'};
+    body('<div class="vv-msg"><p>'+esc(L(m))+'</p><button class="btn-s" id="vvAgain">'+esc(L({it:'Riprova',en:'Try again'}))+'</button></div>');
+    document.getElementById('vvAgain').onclick=pick;
+  }
+
+  // ── results ─────────────────────────────────────────────────────────────────────────────────────
+  var TIER={exact:{it:'Identificato',en:'Identified',c:'ok'},probable:{it:'Probabile',en:'Probable match',c:'mid'},similar:{it:'Simile, non verificato',en:'Similar, not verified',c:'low'},unknown:{it:'Non identificato',en:'Not identified',c:'low'}};
+  function badge(tier,place){ var t=TIER[tier]||TIER.unknown; var lbl=place&&tier==='similar'?{it:'Possibile luogo',en:'Possible place'}:t; return '<span class="vv-tier vv-'+t.c+'">'+esc(L(lbl))+'</span>'; }
+  function price(p,cur){ if(p==null) return ''; try{ return new Intl.NumberFormat((typeof S!=='undefined'&&S.lang)||'en',{style:'currency',currency:cur||'EUR'}).format(p); }catch(e){ return (cur||'')+' '+p; } }
+  function render(){
+    var r=st.res; if(!r) return;
+    if(r.status==='select_object') return chooser(r);
+    if(r.status==='unusable_image'||r.status==='unavailable'){ body('<div class="vv-msg"><p>'+esc((r.notes||[])[0]||'')+'</p><button class="btn-s" id="vvAgain">'+esc(L({it:'Riprova',en:'Try again'}))+'</button></div>'); document.getElementById('vvAgain').onclick=pick; return; }
+    var h='<div class="vv-top"><img class="vv-thumb sm" alt="" src="'+st.thumb+'"><div>'+badge(r.tier,(r.candidates[0]||{}).kind==='place')+'<div class="vv-notes">'+(r.notes||[]).map(function(n){ return '<p>'+esc(n)+'</p>'; }).join('')+'</div></div></div>';
+    if(!r.candidates.length) h+='<p class="vv-empty">'+esc(L({it:'Nessuna corrispondenza verificata.',en:'No verified match.'}))+'</p>';
+    r.candidates.forEach(function(c,i){ h+=card(c,i); });
+    if(r.similar&&r.similar.length){
+      h+='<div class="set-sec vv-sec">'+esc(L({it:'Prodotti simili (non necessariamente lo stesso)',en:'Similar products (not necessarily the same item)'}))+'</div><div class="vv-sim">'+
+        r.similar.map(function(c,i){ return '<button class="vv-simc" data-s="'+i+'">'+(safeUrl(c.image_url)?'<img alt="" loading="lazy" src="'+esc(c.image_url)+'">':'')+'<span>'+esc(c.title)+'</span>'+(c.offers[0]?'<b>'+esc(price(c.offers[0].price,c.offers[0].currency))+'</b>':'')+'</button>'; }).join('')+'</div>';
+    }
+    if((r.needs||[]).indexOf('location')>=0&&!st.req.hints.location) h+='<button class="btn-s vv-wide" id="vvLocRetry">'+icon('pin',14)+' '+esc(L({it:'Riprova usando la mia posizione',en:'Try again with my location'}))+'</button>';
+    h+='<div class="vv-foot"><button class="btn-s" id="vvManual">'+esc(L({it:'Nessuno di questi: inserisci a mano',en:'None of these: add manually'}))+'</button><button class="btn-s" id="vvAgain">'+esc(L({it:'Nuova foto',en:'New photo'}))+'</button></div>';
+    body(h);
+    var bodyEl=document.getElementById('vvBody');
+    bodyEl.querySelectorAll('[data-save]').forEach(function(b){ b.onclick=function(){ save(r.candidates[+b.dataset.save],+b.dataset.save); }; });
+    bodyEl.querySelectorAll('[data-wrong]').forEach(function(b){ b.onclick=function(){ feedback('wrong',+b.dataset.wrong); b.closest('.vv-card').classList.add('vv-dim'); b.disabled=true; }; });
+    bodyEl.querySelectorAll('[data-s]').forEach(function(b){ b.onclick=function(){ save(r.similar[+b.dataset.s],-1); }; });
+    document.getElementById('vvManual').onclick=function(){ feedback('wrong',-1); save(null,-1); };
+    document.getElementById('vvAgain').onclick=pick;
+    var lr=document.getElementById('vvLocRetry'); if(lr) lr.onclick=function(){ st.useLoc=true; analyzing(); location().then(function(l){ if(l) st.req.hints.location=l; call(st.req); }); };
+  }
+  function card(c,i){
+    var ev=(c.evidence||[]).filter(function(e){ return e.kind!=='design_similarity'; }).slice(0,3);
+    var offers=(c.offers||[]).filter(function(o){ return safeUrl(o.url); });
+    return '<div class="vv-card">'+
+      (safeUrl(c.image_url)?'<img class="vv-img" alt="" loading="lazy" src="'+esc(c.image_url)+'">':'<div class="vv-img vv-ph">'+icon(c.kind==='place'?'pin':'bag',22)+'</div>')+
+      '<div class="vv-info"><div class="vv-t">'+esc(c.title)+'</div>'+
+        (c.brand?'<div class="vv-b">'+esc(c.brand)+(c.tier==='exact'?'':' · '+esc(L({it:'marca da confermare',en:'brand to confirm'})))+'</div>':'')+
+        (c.place&&c.place.address?'<div class="vv-b">'+esc(c.place.address)+'</div>':'')+
+        badge(c.tier,c.kind==='place')+
+        (ev.length?'<ul class="vv-ev">'+ev.map(function(e){ return '<li class="'+(e.kind==='conflict'?'vv-warn':'')+'">'+esc(e.detail)+'</li>'; }).join('')+'</ul>':'')+
+        (c.tier!=='exact'&&c.missing&&c.missing.length?'<p class="vv-miss">'+esc(L({it:'Per confermare: ',en:'To confirm: '}))+esc(c.missing[0])+'</p>':'')+
+        (offers.length?'<div class="vv-offers">'+offers.map(function(o){ return '<a href="'+esc(o.url)+'" target="_blank" rel="noopener nofollow">'+esc(o.merchant)+' · '+esc(price(o.price,o.currency))+(o.availability==='in_stock'?'':' · '+esc(o.availability))+'</a>'; }).join('')+'</div>':'')+
+        '<div class="vv-act"><button class="btn-p" data-save="'+i+'">'+esc(L({it:'Salva',en:'Save'}))+'</button><button class="btn-s" data-wrong="'+i+'">'+esc(L({it:'Non è questo',en:'Not this'}))+'</button></div>'+
+      '</div></div>';
+  }
+  function chooser(r){
+    var h='<p class="vv-lead">'+esc(L({it:'Ho trovato più oggetti. Quale vuoi salvare?',en:'I found several things. Which one do you want to save?'}))+'</p><div class="vv-stage"><img alt="" src="'+st.thumb+'">';
+    r.objects.forEach(function(o,i){ var b=o.bbox; h+='<button class="vv-box" style="left:'+(b[0]*100)+'%;top:'+(b[1]*100)+'%;width:'+(b[2]*100)+'%;height:'+(b[3]*100)+'%" data-o="'+i+'" aria-label="'+esc(o.description||o.category)+'"><span>'+(i+1)+'</span></button>'; });
+    h+='</div><div class="vv-list">'+r.objects.map(function(o,i){ return '<button class="vv-row" data-o="'+i+'"><b>'+(i+1)+'</b> '+esc(o.description||o.category)+'</button>'; }).join('')+'</div>';
+    body(h);
+    document.getElementById('vvBody').querySelectorAll('[data-o]').forEach(function(b){ b.onclick=function(){ st.req.select=+b.dataset.o; analyzing(); call(st.req); }; });
+  }
+
+  // ── save through the EXISTING add flow ──────────────────────────────────────────────────────────
+  function save(c,rank){
+    if(rank>=0) feedback('saved',rank);
+    close();
+    try{
+      openAddMo('');                                              // resets the sheet exactly like a normal add
+      var set=function(id,v){ var el=document.getElementById(id); if(el&&v!=null&&v!=='') el.value=v; };
+      if(c&&c.kind==='place'){
+        setType('luogo');
+        set('titleI',c.title);
+        var a=document.getElementById('addressI');
+        if(a&&c.place){ a.value=c.place.address||c.title; a.dataset.lat=String(c.place.lat); a.dataset.lng=String(c.place.lng); }  // plots on the map/globe on save
+        if(safeUrl(c.url)) set('urlI',c.url);
+      } else {
+        setType('prodotto');
+        if(c){ set('titleI',c.title); var o=(c.offers||[])[0]; if(o&&o.price!=null) set('priceI',String(o.price)); if(safeUrl(c.url)) set('urlI',c.url); }
+        var img=c&&safeUrl(c.image_url)?c.image_url:(st.keep||st.thumb||null);   // catalogue photo when verified, else the user's own photo
+        if(img&&typeof extraImages!=='undefined'){ extraImages.push(img); if(typeof renderImgStrip==='function') renderImgStrip(); }
+      }
+      var sb=document.getElementById('saveBtn'); if(sb) sb.disabled=false;
+      var ti=document.getElementById('titleI'); if(ti&&!ti.value) ti.focus();
+    }catch(e){}
+  }
+  function feedback(verdict,rank){
+    try{ if(!st.res) return; var rid=st.res.meta&&st.res.meta.request_id; if(!rid) return;
+      _sb.functions.invoke('vision-scan',{body:{action:'feedback',request_id:rid,verdict:verdict,chosen_rank:rank>=0?rank:undefined}}).catch(function(){}); }catch(e){}
+  }
+
+  // ── wiring (no effect at all when disabled) ─────────────────────────────────────────────────────
+  var origOpen=window.openAddMo;
+  if(typeof origOpen==='function'){ window.openAddMo=function(){ var r=origOpen.apply(this,arguments); try{ entry(); }catch(e){} return r; }; }
+  window._vvOpen=function(){ if(enabled()) open(); };
+  if(document.readyState==='complete') setTimeout(remote,2500); else window.addEventListener('load',function(){ setTimeout(remote,2500); });
+})();
+</script>
+<!-- VVJS:END -->
 </body>
 </html>
