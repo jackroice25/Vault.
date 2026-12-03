@@ -3,7 +3,7 @@
 <head>
 <meta name="robots" content="noindex">
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, viewport-fit=cover">
 <!-- Security (GitHub Pages can't send HTTP headers, so the safe subset lives here) -->
 <meta http-equiv="Content-Security-Policy" content="object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
@@ -2150,7 +2150,6 @@ html:root[data-ui="ivault"] .set-row[onclick*="_renderThemePanel"]{display:none!
 .vv-entry{display:flex;align-items:center;gap:8px;width:100%;margin-top:8px;padding:11px 14px;border-radius:12px;border:1px dashed var(--bd2,var(--bd));
   background:var(--s2);color:var(--t1);font:inherit;font-size:13px;font-weight:600;cursor:pointer;min-height:44px}
 .vv-entry:active{transform:scale(.98)}
-.vv-beta{margin-left:auto;font-size:10px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--t3);border:1px solid var(--bd);border-radius:6px;padding:1px 6px}
 .vv-mo{max-width:560px}
 .vv-body{padding:4px 2px 8px;max-height:min(78vh,760px);overflow:auto;-webkit-overflow-scrolling:touch}
 .vv-lead{font-size:14px;color:var(--t1);margin:6px 0 14px;line-height:1.4}
@@ -2206,6 +2205,24 @@ html:root[data-ui="ivault"] .set-row[onclick*="_renderThemePanel"]{display:none!
 @media (prefers-reduced-motion:reduce){.vv-bar i{animation:none;width:100%;opacity:.5}.vv-entry:active,.vv-big:active{transform:none}}
 @media (max-width:380px){.vv-sim{grid-template-columns:repeat(2,1fr)}}
 .vv-mine{display:inline-flex;align-items:center;gap:4px;font-size:12px;font-weight:600;color:var(--green);margin:2px 0}
+
+/* scanner button beside the mobile tab bar (only when Vault Vision is enabled for this account) */
+.vv-fab{display:none}
+@media (max-width:768px){
+  body.vv-fab-on .mtabs{right:calc(max(22px, calc(env(safe-area-inset-right) + 10px)) + var(--vv-fab-gap,66px))}
+  .vv-fab{--vv-fab:58px;display:flex;align-items:center;justify-content:center;position:fixed;z-index:9500;
+    right:max(22px, calc(env(safe-area-inset-right) + 10px));bottom:max(4px, calc(env(safe-area-inset-bottom) - 12px));
+    width:var(--vv-fab);height:var(--vv-fab);border-radius:50%;border:none;padding:0;cursor:pointer;
+    background:var(--ivx-fill2,#0071e3);color:#fff;box-shadow:0 8px 24px rgba(0,0,0,.3),inset 0 1px 0 rgba(255,255,255,.22);
+    -webkit-tap-highlight-color:transparent;transition:transform .12s}
+  body.vv-fab-on{--vv-fab-gap:66px}
+  .vv-fab:active{transform:scale(.9)}
+  .vv-fab:focus-visible{outline:2px solid #fff;outline-offset:3px}
+  body.sheet-open .vv-fab,body.sb-open .vv-fab,.mtabs[style*="none"]~.vv-fab{display:none}
+  html[data-layout="medium"] body.vv-fab-on .mtabs{left:calc(50% - 33px);right:auto}
+  html[data-layout="medium"] .vv-fab{right:auto;left:calc(50% - 33px + min(460px, calc(100% - 44px)) / 2 + 8px)}
+}
+@media (prefers-reduced-motion:reduce){.vv-fab:active{transform:none}}
 </style>
 <!-- VV:END -->
 </head>
@@ -3599,7 +3616,7 @@ const SUPABASE_ANON_KEY='eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYm
 let _sb=null,_sbUser=null,_sbPlan='free';
 // Bump this on every web release AND set the same value in /version.json so open
 // tabs get an "Aggiorna" button instead of silently running stale code.
-const APP_BUILD='2026.12.03-vision117';
+const APP_BUILD='2026.12.03-vision118';
 // Set this to the "Last updated" date on the Terms/Privacy pages. Bump BOTH together
 // whenever the policies change materially → logged-in users are prompted to re-accept,
 // and their acceptance (version + timestamp) is recorded server-side (accept_policy RPC).
@@ -12184,7 +12201,7 @@ window.__ivxLogo='data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAggAAADvCAYAAACX
       fetch('https://vaultwishlist.com/vision.json?m='+Math.floor(Date.now()/60000),{cache:'no-store'}).then(function(r){ return r.ok?r.json():null; }).then(function(j){
         var m=j&&String(j.mode||''); if(['off','admins','all'].indexOf(m)<0) m='off';
         var w=j&&j.where==='app'?'app':'any';
-        try{ localStorage.setItem(REMOTE_KEY,m); localStorage.setItem(WHERE_KEY,w); }catch(e){} entry();
+        try{ localStorage.setItem(REMOTE_KEY,m); localStorage.setItem(WHERE_KEY,w); }catch(e){} entry(); fab();
       }).catch(function(){});
     }catch(e){}
   }
@@ -12196,10 +12213,27 @@ window.__ivxLogo='data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAggAAADvCAYAAACX
     if(!enabled()){ if(ex) ex.remove(); return; }
     if(ex) return;
     var b=document.createElement('button'); b.type='button'; b.id='vvEntry'; b.className='vv-entry';
-    b.innerHTML=icon('camera',15)+'<span>'+esc(L({it:'Riconosci da una foto',en:'Recognise from a photo',es:'Reconocer desde una foto',fr:'Reconnaître depuis une photo',de:'Aus einem Foto erkennen'}))+'</span><span class="vv-beta">Beta</span>';
+    b.innerHTML=icon('camera',15)+'<span>'+esc(L({it:'Riconosci da una foto',en:'Recognise from a photo',es:'Reconocer desde una foto',fr:'Reconnaître depuis une photo',de:'Aus einem Foto erkennen'}))+'</span>';
     b.onclick=function(){ open(); };
     var fl=urlI.closest('.fl'); if(fl) fl.appendChild(b);
   }
+
+  // ── scanner button beside the mobile tab bar (separate round button, iOS-style: the 5 tabs keep their fixed order) ──
+  var SCAN_SVG='<svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8V6a2 2 0 0 1 2-2h2M16 4h2a2 2 0 0 1 2 2v2M20 16v2a2 2 0 0 1-2 2h-2M8 20H6a2 2 0 0 1-2-2v-2"/><circle cx="12" cy="12" r="3.2"/></svg>';
+  function fab(){
+    var tabs=document.getElementById('mtabs'); if(!tabs) return;
+    var b=document.getElementById('vvFab');
+    if(!enabled()||!signedIn()){ if(b) b.remove(); document.body.classList.remove('vv-fab-on'); return; }
+    if(!b){
+      b=document.createElement('button'); b.type='button'; b.id='vvFab'; b.className='vv-fab';
+      b.setAttribute('aria-label',L({it:'Riconosci da una foto',en:'Recognise from a photo',es:'Reconocer desde una foto',fr:'Reconnaître depuis une photo',de:'Aus einem Foto erkennen'}));
+      b.innerHTML=SCAN_SVG; b.onclick=function(){ open(); };
+      tabs.insertAdjacentElement('afterend',b);
+    }
+    document.body.classList.add('vv-fab-on'); fabSize();
+  }
+  function fabSize(){ var b=document.getElementById('vvFab'), t=document.getElementById('mtabs'); if(!b||!t) return; var h=Math.round(t.getBoundingClientRect().height); if(h>=40&&h<=90) b.style.setProperty('--vv-fab',h+'px'); }
+  window.addEventListener('resize',function(){ try{ fabSize(); }catch(e){} });
 
   // ── overlay ─────────────────────────────────────────────────────────────────────────────────────
   var st={img:null,thumb:null,keep:null,res:null,req:null,busy:false,useLoc:false};
@@ -12404,6 +12438,8 @@ window.__ivxLogo='data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAggAAADvCAYAAACX
   if(typeof origOpen==='function'){ window.openAddMo=function(){ var r=origOpen.apply(this,arguments); try{ entry(); }catch(e){} return r; }; }
   window._vvOpen=function(){ if(enabled()) open(); };
   if(document.readyState==='complete') setTimeout(remote,2500); else window.addEventListener('load',function(){ setTimeout(remote,2500); });
+  // cached flag → show the scanner button as soon as the account/profile is known (no network needed)
+  [1500,4000,9000].forEach(function(ms){ setTimeout(function(){ try{ fab(); }catch(e){} },ms); });
 })();
 </script>
 <!-- VVJS:END -->
