@@ -3599,7 +3599,7 @@ const SUPABASE_ANON_KEY='eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYm
 let _sb=null,_sbUser=null,_sbPlan='free';
 // Bump this on every web release AND set the same value in /version.json so open
 // tabs get an "Aggiorna" button instead of silently running stale code.
-const APP_BUILD='2026.12.03-vision116';
+const APP_BUILD='2026.12.03-vision117';
 // Set this to the "Last updated" date on the Terms/Privacy pages. Bump BOTH together
 // whenever the policies change materially → logged-in users are prompted to re-accept,
 // and their acceptance (version + timestamp) is recorded server-side (accept_policy RPC).
@@ -12270,9 +12270,9 @@ window.__ivxLogo='data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAggAAADvCAYAAACX
   function run(file,src){
     if(st.busy) return; st.busy=true;
     body('<div class="vv-busy"><div class="vv-bar"><i></i></div><p>'+esc(L({it:'Preparo la foto…',en:'Preparing the photo…'}))+'</p></div>');
-    prep(file).then(function(p){
+    within(prep(file),25000,'decode').then(function(p){
       st.thumb=p.thumb; st.keep=p.keep; analyzing();
-      return Promise.all([barcodes(p.canvas),location()]).then(function(x){
+      return Promise.all([within(barcodes(p.canvas),3000,'x').catch(function(){ return []; }),within(location(),12000,'x').catch(function(){ return null; })]).then(function(x){
         st.req={action:'scan',image:{mime:'image/jpeg',data:p.data},mode:'auto',source:src==='gallery'&&/screen/i.test(file.name||'')?'screenshot':src,
           hints:{barcodes:x[0],locale:(typeof S!=='undefined'&&S.lang)||'en'}};
         if(x[1]) st.req.hints.location=x[1];
@@ -12280,13 +12280,26 @@ window.__ivxLogo='data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAggAAADvCAYAAACX
       });
     }).catch(function(e){ st.busy=false; fail(e==='too_large'?'too_large':e==='decode'?'not_an_image':'network'); });
   }
+  // every step has a hard time limit: the spinner can never run forever (a stuck step → clear error + retry)
+  function within(p,ms,code){ return new Promise(function(res,rej){ var t=setTimeout(function(){ rej(code); },ms); Promise.resolve(p).then(function(v){ clearTimeout(t); res(v); },function(e){ clearTimeout(t); rej(e); }); }); }
+  function token(){
+    // fresh session before a long upload (refreshes an expired token, e.g. after the app was in the background)
+    return within(_sb.auth.getSession(),10000,'auth_timeout').then(function(r){
+      var s=r&&r.data&&r.data.session; if(!s) throw 'auth';
+      if(s.expires_at && s.expires_at*1000-Date.now()<60000) return within(_sb.auth.refreshSession(),10000,'auth_timeout').then(function(x){ var n=x&&x.data&&x.data.session; if(!n) throw 'auth'; return n.access_token; });
+      return s.access_token;
+    });
+  }
   function call(req){
-    return _sb.functions.invoke('vision-scan',{body:req}).then(function(r){
-      st.busy=false;
+    var mine=st.seq=(st.seq||0)+1;
+    return token().then(function(tk){
+      return within(_sb.functions.invoke('vision-scan',{body:req,headers:{Authorization:'Bearer '+tk}}),60000,'timeout');
+    }).then(function(r){
+      if(mine!==st.seq) return; st.busy=false;
       var d=r&&r.data;
-      if(!d||!d.ok){ var code=(d&&d.error)||''; if(!code&&r&&r.error&&r.error.context&&r.error.context.json) return r.error.context.json().then(function(j){ fail(j&&j.error); }).catch(function(){ fail('network'); }); return fail(code||'network'); }
+      if(!d||!d.ok){ var code=(d&&d.error)||''; if(!code&&r&&r.error&&r.error.context&&r.error.context.json) return r.error.context.json().then(function(j){ fail((j&&j.error)||'http_'+(r.error.context.status||'')); }).catch(function(){ fail('http_'+((r.error.context&&r.error.context.status)||'')); }); return fail(code||'network'); }
       st.res=d.result; render();
-    }).catch(function(){ st.busy=false; fail('network'); });
+    }).catch(function(e){ if(mine!==st.seq) return; st.busy=false; fail(typeof e==='string'?e:'network'); });
   }
   function fail(code){
     var M={daily_limit:{it:'Hai raggiunto il limite di scansioni di oggi. Riprova domani.',en:'You’ve reached today’s scan limit. Try again tomorrow.'},
@@ -12294,10 +12307,16 @@ window.__ivxLogo='data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAggAAADvCAYAAACX
       rate_limited:{it:'Troppe richieste in poco tempo. Attendi un momento.',en:'Too many requests. Please wait a moment.'},
       disabled:{it:'Vault Vision non è ancora disponibile per il tuo account.',en:'Vault Vision isn’t available for your account yet.'},
       too_large:{it:'Immagine troppo grande.',en:'Image too large.'}, not_an_image:{it:'Questo file non è un’immagine supportata.',en:'This file isn’t a supported image.'},
-      network:{it:'Connessione non riuscita. Controlla la rete e riprova.',en:'Connection failed. Check your network and try again.'}};
+      network:{it:'Connessione non riuscita. Controlla la rete e riprova.',en:'Connection failed. Check your network and try again.'},
+      timeout:{it:'L’analisi sta impiegando troppo tempo. Riprova.',en:'The analysis is taking too long. Please try again.'},
+      auth:{it:'La sessione è scaduta. Chiudi e riapri Vault, poi riprova.',en:'Your session has expired. Close and reopen Vault, then try again.'}};
+    M.auth_timeout=M.auth;
     var m=M[code]||{it:'Qualcosa non ha funzionato. Riprova.',en:'Something went wrong. Please try again.'};
-    body('<div class="vv-msg"><p>'+esc(L(m))+'</p><button class="btn-s" id="vvAgain">'+esc(L({it:'Riprova',en:'Try again'}))+'</button></div>');
-    document.getElementById('vvAgain').onclick=pick;
+    var again=st.req&&/^(timeout|network|auth_timeout|internal|unavailable|rate_limited|http_5\d\d)$/.test(String(code||''));   // same photo again, no new pick
+    body('<div class="vv-msg"><p>'+esc(L(m))+'</p>'+(code?'<p class="vv-fine">'+esc(L({it:'Codice',en:'Code'}))+': '+esc(code)+'</p>':'')+
+      '<button class="btn-s" id="vvAgain">'+esc(L({it:'Riprova',en:'Try again'}))+'</button>'+(again?' <button class="btn-s" id="vvNew">'+esc(L({it:'Altra foto',en:'Another photo'}))+'</button>':'')+'</div>');
+    document.getElementById('vvAgain').onclick=again?function(){ if(st.busy) return; st.busy=true; analyzing(); call(st.req); }:pick;
+    var nw=document.getElementById('vvNew'); if(nw) nw.onclick=pick;
   }
 
   // ── results ─────────────────────────────────────────────────────────────────────────────────────
