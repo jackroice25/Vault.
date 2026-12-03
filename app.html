@@ -2205,6 +2205,7 @@ html:root[data-ui="ivault"] .set-row[onclick*="_renderThemePanel"]{display:none!
 .vv-row{text-align:left;font:inherit;font-size:13px;color:var(--t1);background:var(--s2);border:1px solid var(--bd);border-radius:10px;padding:10px 12px;min-height:44px;cursor:pointer}
 @media (prefers-reduced-motion:reduce){.vv-bar i{animation:none;width:100%;opacity:.5}.vv-entry:active,.vv-big:active{transform:none}}
 @media (max-width:380px){.vv-sim{grid-template-columns:repeat(2,1fr)}}
+.vv-mine{display:inline-flex;align-items:center;gap:4px;font-size:12px;font-weight:600;color:var(--green);margin:2px 0}
 </style>
 <!-- VV:END -->
 </head>
@@ -3598,7 +3599,7 @@ const SUPABASE_ANON_KEY='eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYm
 let _sb=null,_sbUser=null,_sbPlan='free';
 // Bump this on every web release AND set the same value in /version.json so open
 // tabs get an "Aggiorna" button instead of silently running stale code.
-const APP_BUILD='2026.12.03-vision115';
+const APP_BUILD='2026.12.03-vision116';
 // Set this to the "Last updated" date on the Terms/Privacy pages. Bump BOTH together
 // whenever the policies change materially → logged-in users are prompted to re-accept,
 // and their acceptance (version + timestamp) is recorded server-side (accept_policy RPC).
@@ -12173,6 +12174,7 @@ window.__ivxLogo='data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAggAAADvCAYAAACX
   function L(m){ try{ return _lbl(m); }catch(e){ return m.en; } }
   function esc(s){ return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];}); }
   function icon(n,s){ try{ return ico(n,s||16); }catch(e){ return ''; } }
+  function hasItem(id){ try{ return typeof S!=='undefined' && (S.items||[]).some(function(x){ return x.id===id; }); }catch(e){ return false; } }
   function safeUrl(u){ return /^https:\/\//i.test(String(u||''))?String(u):''; }
 
   // remote flag (cached for the next start; fetched after load; failure = keep last value, default off)
@@ -12299,7 +12301,7 @@ window.__ivxLogo='data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAggAAADvCAYAAACX
   }
 
   // ── results ─────────────────────────────────────────────────────────────────────────────────────
-  var TIER={exact:{it:'Identificato',en:'Identified',c:'ok'},probable:{it:'Probabile',en:'Probable match',c:'mid'},similar:{it:'Simile, non verificato',en:'Similar, not verified',c:'low'},unknown:{it:'Non identificato',en:'Not identified',c:'low'}};
+  var TIER={exact:{it:'Verificato',en:'Verified',c:'ok'},probable:{it:'Probabile',en:'Probable',c:'mid'},similar:{it:'Simile',en:'Similar',c:'low'},unknown:{it:'Sconosciuto',en:'Unknown',c:'low'}};
   function badge(tier,place){ var t=TIER[tier]||TIER.unknown; var lbl=place&&tier==='similar'?{it:'Possibile luogo',en:'Possible place'}:t; return '<span class="vv-tier vv-'+t.c+'">'+esc(L(lbl))+'</span>'; }
   function price(p,cur){ if(p==null) return ''; try{ return new Intl.NumberFormat((typeof S!=='undefined'&&S.lang)||'en',{style:'currency',currency:cur||'EUR'}).format(p); }catch(e){ return (cur||'')+' '+p; } }
   function render(){
@@ -12318,6 +12320,7 @@ window.__ivxLogo='data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAggAAADvCAYAAACX
     body(h);
     var bodyEl=document.getElementById('vvBody');
     bodyEl.querySelectorAll('[data-save]').forEach(function(b){ b.onclick=function(){ save(r.candidates[+b.dataset.save],+b.dataset.save); }; });
+    bodyEl.querySelectorAll('[data-open]').forEach(function(b){ b.onclick=function(){ var c=r.candidates[+b.dataset.open]; feedback('saved',+b.dataset.open); close(); try{ openDetMo(c.library_item_id); }catch(e){} }; });
     bodyEl.querySelectorAll('[data-wrong]').forEach(function(b){ b.onclick=function(){ feedback('wrong',+b.dataset.wrong); b.closest('.vv-card').classList.add('vv-dim'); b.disabled=true; }; });
     bodyEl.querySelectorAll('[data-s]').forEach(function(b){ b.onclick=function(){ save(r.similar[+b.dataset.s],-1); }; });
     document.getElementById('vvManual').onclick=function(){ feedback('wrong',-1); save(null,-1); };
@@ -12330,13 +12333,15 @@ window.__ivxLogo='data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAggAAADvCAYAAACX
     return '<div class="vv-card">'+
       (safeUrl(c.image_url)?'<img class="vv-img" alt="" loading="lazy" src="'+esc(c.image_url)+'">':'<div class="vv-img vv-ph">'+icon(c.kind==='place'?'pin':'bag',22)+'</div>')+
       '<div class="vv-info"><div class="vv-t">'+esc(c.title)+'</div>'+
+        (c.library_item_id?'<div class="vv-mine">'+icon('check-circle',13)+' '+esc(L({it:'Già nella tua lista',en:'Already in your list'}))+'</div>':'')+
+        (c.source==='web'&&safeUrl(c.url)?'<div class="vv-b">'+esc((function(){try{return new URL(c.url).hostname.replace(/^www\./,'');}catch(e){return '';}})())+'</div>':'')+
         (c.brand?'<div class="vv-b">'+esc(c.brand)+(c.tier==='exact'?'':' · '+esc(L({it:'marca da confermare',en:'brand to confirm'})))+'</div>':'')+
         (c.place&&c.place.address?'<div class="vv-b">'+esc(c.place.address)+'</div>':'')+
         badge(c.tier,c.kind==='place')+
         (ev.length?'<ul class="vv-ev">'+ev.map(function(e){ return '<li class="'+(e.kind==='conflict'?'vv-warn':'')+'">'+esc(e.detail)+'</li>'; }).join('')+'</ul>':'')+
         (c.tier!=='exact'&&c.missing&&c.missing.length?'<p class="vv-miss">'+esc(L({it:'Per confermare: ',en:'To confirm: '}))+esc(c.missing[0])+'</p>':'')+
         (offers.length?'<div class="vv-offers">'+offers.map(function(o){ return '<a href="'+esc(o.url)+'" target="_blank" rel="noopener nofollow">'+esc(o.merchant)+' · '+esc(price(o.price,o.currency))+(o.availability==='in_stock'?'':' · '+esc(o.availability))+'</a>'; }).join('')+'</div>':'')+
-        '<div class="vv-act"><button class="btn-p" data-save="'+i+'">'+esc(L({it:'Salva',en:'Save'}))+'</button><button class="btn-s" data-wrong="'+i+'">'+esc(L({it:'Non è questo',en:'Not this'}))+'</button></div>'+
+        '<div class="vv-act">'+(c.library_item_id&&hasItem(c.library_item_id)?'<button class="btn-p" data-open="'+i+'">'+esc(L({it:'Apri',en:'Open'}))+'</button>':'<button class="btn-p" data-save="'+i+'">'+esc(L({it:'Salva',en:'Save'}))+'</button>')+'<button class="btn-s" data-wrong="'+i+'">'+esc(L({it:'Non è questo',en:'Not this'}))+'</button></div>'+
       '</div></div>';
   }
   function chooser(r){
