@@ -1,0 +1,65 @@
+/* Vault design tokens — ONE source of truth for the public site, mirrored from the app's iVault layer
+   (~/.vault-tools/ivault/ivx-fase2.css, direction A). Inlined into index.html by sync-home-css.py and linked by
+   every secondary page. Theme: <html data-theme="light|dark"> set by the inline theme-boot snippet in each
+   page's <head> (app choice localStorage vault_theme → else the system), with a no-JS fallback below. */
+:root{
+  color-scheme:dark;
+  /* surfaces — app dark: black background, elevated greys */
+  --bg:#000000; --s1:#1c1c1e; --s2:#2c2c2e; --s3:#3a3a3c; --s4:#48484a;
+  --line:rgba(255,255,255,.08); --line2:rgba(255,255,255,.14); --sep:rgba(84,84,88,.65);
+  /* text */
+  --t1:#ffffff; --t2:#d1d1d6; --t3:#98989f; --inv:#000000;
+  /* accent — text/links use --accent; filled buttons use --accent-fill with white text */
+  --accent:#409cff; --accent-hi:#64b0ff; --accent-x:rgba(64,156,255,.16); --accent-line:rgba(64,156,255,.30);
+  --accent-fill:#0071e3; --accent-fill-hi:#0077ed; --on-accent:#ffffff;
+  --ok:#30d158; --warn:#ff9f0a; --bad:#ff453a; --ok-t:#30d158; --purple-t:#da8fff; --purple-x:rgba(191,90,242,.16);
+  /* materials (bars, floating tags) */
+  --mat:rgba(30,30,32,.78); --mat-bd:rgba(255,255,255,.10); --fill:rgba(118,118,128,.24);
+  /* type — the app's system stack (SF Pro on Apple devices, Segoe/Roboto elsewhere) */
+  --sans:-apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI",Roboto,"Helvetica Neue",system-ui,sans-serif;
+  --display:-apple-system,BlinkMacSystemFont,"SF Pro Display","Segoe UI",Roboto,"Helvetica Neue",system-ui,sans-serif;
+  /* spacing scale */
+  --sp-1:4px; --sp-2:8px; --sp-3:12px; --sp-4:16px; --sp-5:24px; --sp-6:32px; --sp-7:48px; --sp-8:64px; --sp-9:96px; --sp-10:144px;
+  /* radius — app cards 14, sheets 20+, pills */
+  --r-xs:6px; --r-sm:10px; --r:14px; --r-lg:20px; --r-xl:28px; --r-pill:999px;
+  /* elevation */
+  --sh-1:0 1px 0 rgba(255,255,255,.04) inset,0 12px 32px -18px rgba(0,0,0,.8);
+  --sh-2:0 30px 80px -30px rgba(0,0,0,.9);
+  --sh-accent:0 10px 26px -12px rgba(0,113,227,.55);
+  --sh-shot:0 40px 90px -40px rgba(0,0,0,.9),0 0 0 1px rgba(255,255,255,.08);
+  /* motion — the app's curves (no overshoot anywhere) */
+  --ease-out:cubic-bezier(.32,.72,0,1); --ease-io:cubic-bezier(.65,0,.35,1); --ease-spring:cubic-bezier(.2,.8,.2,1);
+  --d-fast:180ms; --d:280ms; --d-slow:420ms; --d-reveal:720ms;
+}
+/* light — app light: grouped grey background, white surfaces */
+:root[data-theme="light"]{
+  color-scheme:light;
+  --bg:#f2f2f7; --s1:#ffffff; --s2:#e9e9ee; --s3:#dedee3; --s4:#d1d1d6;
+  --line:rgba(60,60,67,.12); --line2:rgba(60,60,67,.22); --sep:rgba(60,60,67,.29);
+  --t1:#000000; --t2:#3c3c43; --t3:#636366; --inv:#ffffff;
+  --accent:#005cbf; --accent-hi:#0066d6; --accent-x:rgba(0,92,191,.10); --accent-line:rgba(0,92,191,.22);
+  --accent-fill:#0066d6; --accent-fill-hi:#0071e3;
+  --ok:#248a3d; --warn:#c93400; --bad:#d70015; --ok-t:#1d7a33; --purple-t:#7a3a99; --purple-x:rgba(137,68,171,.10);
+  --mat:rgba(250,250,252,.86); --mat-bd:rgba(0,0,0,.08); --fill:rgba(118,118,128,.12);
+  --sh-1:0 1px 2px rgba(0,0,0,.04),0 10px 30px -16px rgba(0,0,0,.16);
+  --sh-2:0 30px 70px -34px rgba(0,0,0,.28);
+  --sh-accent:0 10px 24px -12px rgba(0,102,214,.45);
+  --sh-shot:0 40px 80px -40px rgba(0,0,0,.35),0 0 0 1px rgba(0,0,0,.06);
+}
+/* no-JS fallback: follow the system */
+@media (prefers-color-scheme:light){
+  :root:not([data-theme]){
+    color-scheme:light;
+    --bg:#f2f2f7; --s1:#ffffff; --s2:#e9e9ee; --s3:#dedee3; --s4:#d1d1d6;
+    --line:rgba(60,60,67,.12); --line2:rgba(60,60,67,.22); --sep:rgba(60,60,67,.29);
+    --t1:#000000; --t2:#3c3c43; --t3:#636366; --inv:#ffffff;
+    --accent:#005cbf; --accent-hi:#0066d6; --accent-x:rgba(0,92,191,.10); --accent-line:rgba(0,92,191,.22);
+    --accent-fill:#0066d6; --accent-fill-hi:#0071e3;
+    --ok:#248a3d; --warn:#c93400; --bad:#d70015; --ok-t:#1d7a33; --purple-t:#7a3a99; --purple-x:rgba(137,68,171,.10);
+    --mat:rgba(250,250,252,.86); --mat-bd:rgba(0,0,0,.08); --fill:rgba(118,118,128,.12);
+    --sh-1:0 1px 2px rgba(0,0,0,.04),0 10px 30px -16px rgba(0,0,0,.16);
+    --sh-2:0 30px 70px -34px rgba(0,0,0,.28);
+    --sh-accent:0 10px 24px -12px rgba(0,102,214,.45);
+    --sh-shot:0 40px 80px -40px rgba(0,0,0,.35),0 0 0 1px rgba(0,0,0,.06);
+  }
+}

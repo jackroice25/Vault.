@@ -2,6 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<script>/* theme-boot: same theme as the app (vault_theme), else the system */(function(){try{var d=document.documentElement,t=localStorage.getItem('vault_theme');if(t!=='light'&&t!=='dark')t=matchMedia('(prefers-color-scheme: light)').matches?'light':'dark';d.setAttribute('data-theme',t);}catch(e){}})();</script>
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta http-equiv="Content-Security-Policy" content="object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
@@ -28,7 +29,7 @@
   .lede{font-size:18px;color:var(--t2);margin-bottom:28px;line-height:1.55;max-width:660px}
   h2{color:var(--t1);font-size:22px;margin:40px 0 14px;letter-spacing:-.01em}
   p{margin-bottom:14px}
-  .cta{display:inline-block;background:linear-gradient(135deg,#7d6230,#c9a24e);color:#1a1206;font-weight:700;text-decoration:none;padding:13px 26px;border-radius:26px;font-size:15px}
+  .cta{display:inline-block;background:linear-gradient(135deg,#7d6230,#c9a24e);color:var(--on-accent);font-weight:700;text-decoration:none;padding:13px 26px;border-radius:26px;font-size:15px}
   .cta.alt{background:none;border:1px solid var(--bd);color:var(--t1);margin-left:10px}
   .cards{display:grid;grid-template-columns:1fr 1fr 1fr;gap:14px;margin:22px 0}
   .card{background:var(--s2);border:1px solid var(--bd);border-radius:14px;padding:18px 20px}
@@ -57,9 +58,8 @@
   .tw{overflow-x:auto}
   @media(max-width:760px){.tiers{grid-template-columns:1fr 1fr}}
 </style>
-<link href="/assets/fonts/inter.css" rel="stylesheet">
-<link href="/assets/fonts/instrument-serif.css" rel="stylesheet">
-<link href="/assets/vx-pages.css?v=2" rel="stylesheet">
+<link href="/assets/tokens.css?v=1" rel="stylesheet">
+<link href="/assets/vx-pages.css?v=3" rel="stylesheet">
 </head>
 <body>
 <div class="wrap">
@@ -70,7 +70,7 @@
   <div class="tiers">
     <div class="tier"><b>Free</b><div class="pr">€0</div><small>forever · 50 items</small></div>
     <div class="tier"><b>Keeper</b><div class="pr">€2.99</div><small>/month · or €29.99/year · 150 items</small></div>
-    <div class="tier gold"><b>Collector</b><div class="pr">€4.99</div><small>/month · or €49.99/year · 300 items</small></div>
+    <div class="tier accent"><b>Collector</b><div class="pr">€4.99</div><small>/month · or €49.99/year · 300 items</small></div>
     <div class="tier"><b>Vaulter</b><div class="pr">€9.99</div><small>/month · or €99.99/year · unlimited</small></div>
   </div>
   <a class="cta" href="/app?src=pricing">Start free</a><a class="cta alt" href="/#pricing">See all features</a>
