@@ -2235,6 +2235,8 @@ html:root[data-ui="ivault"] #authGuestBtn:is([style*="d4b062"],[style*="212, 176
   html[data-layout="medium"] .vv-fab{right:auto;left:calc(50% - 33px + min(460px, calc(100% - 44px)) / 2 + 8px)}
 }
 @media (prefers-reduced-motion:reduce){.vv-fab:active{transform:none}}
+.vv-label{cursor:pointer;display:flex;align-items:center;justify-content:center;gap:6px;text-align:center}
+.vv-act{flex-wrap:wrap}
 </style>
 <!-- VV:END -->
 <!-- VC:START -->
@@ -3708,7 +3710,7 @@ const SUPABASE_ANON_KEY='eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYm
 let _sb=null,_sbUser=null,_sbPlan='free';
 // Bump this on every web release AND set the same value in /version.json so open
 // tabs get an "Aggiorna" button instead of silently running stale code.
-const APP_BUILD='2026.12.11-compare123';
+const APP_BUILD='2026.12.11-labs124';
 // Set this to the "Last updated" date on the Terms/Privacy pages. Bump BOTH together
 // whenever the policies change materially → logged-in users are prompted to re-accept,
 // and their acceptance (version + timestamp) is recorded server-side (accept_policy RPC).
@@ -12328,7 +12330,7 @@ window.__ivxLogo='data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAggAAADvCAYAAACX
   window.addEventListener('resize',function(){ try{ fabSize(); }catch(e){} });
 
   // ── overlay ─────────────────────────────────────────────────────────────────────────────────────
-  var st={img:null,thumb:null,keep:null,res:null,req:null,busy:false,useLoc:false};
+  var st={img:null,thumb:null,keep:null,res:null,req:null,busy:false,useLoc:false,canvas:null,labs:false};
   function ov(){
     var o=document.getElementById('vvOv'); if(o) return o;
     o=document.createElement('div'); o.className='ov'; o.id='vvOv'; o.setAttribute('role','dialog'); o.setAttribute('aria-modal','true'); o.setAttribute('aria-labelledby','vvTitle');
@@ -12340,7 +12342,7 @@ window.__ivxLogo='data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAggAAADvCAYAAACX
   function close(){ var o=document.getElementById('vvOv'); if(o) o.classList.remove('open'); st.busy=false; }
   function open(){
     if(!signedIn()){ try{ showToast(L({it:'Accedi per usare Vault Vision',en:'Sign in to use Vault Vision'})); }catch(e){} return; }
-    st={img:null,thumb:null,keep:null,res:null,req:null,busy:false,useLoc:false};
+    st={img:null,thumb:null,keep:null,res:null,req:null,busy:false,useLoc:false,canvas:null,labs:false};
     try{ var ao=document.getElementById('addOv'); if(ao&&ao.classList.contains('open')) closeAddMo(); }catch(e){}   // one sheet at a time; Save reopens it pre-filled
     ov().classList.add('open'); pick();
   }
@@ -12397,7 +12399,7 @@ window.__ivxLogo='data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAggAAADvCAYAAACX
     if(st.busy) return; st.busy=true;
     body('<div class="vv-busy"><div class="vv-bar"><i></i></div><p>'+esc(L({it:'Preparo la foto…',en:'Preparing the photo…'}))+'</p></div>');
     within(prep(file),25000,'decode').then(function(p){
-      st.thumb=p.thumb; st.keep=p.keep; analyzing();
+      st.thumb=p.thumb; st.keep=p.keep; st.canvas=p.canvas; analyzing();
       return Promise.all([within(barcodes(p.canvas),3000,'x').catch(function(){ return []; }),within(location(),12000,'x').catch(function(){ return null; })]).then(function(x){
         st.req={action:'scan',image:{mime:'image/jpeg',data:p.data},mode:'auto',source:src==='gallery'&&/screen/i.test(file.name||'')?'screenshot':src,
           hints:{barcodes:x[0],locale:(typeof S!=='undefined'&&S.lang)||'en'}};
@@ -12424,7 +12426,7 @@ window.__ivxLogo='data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAggAAADvCAYAAACX
       if(mine!==st.seq) return; st.busy=false;
       var d=r&&r.data;
       if(!d||!d.ok){ var code=(d&&d.error)||''; if(!code&&r&&r.error&&r.error.context&&r.error.context.json) return r.error.context.json().then(function(j){ fail((j&&j.error)||'http_'+(r.error.context.status||'')); }).catch(function(){ fail('http_'+((r.error.context&&r.error.context.status)||'')); }); return fail(code||'network'); }
-      st.res=d.result; render();
+      st.res=d.result; st.labs=!!d.labs; render();
     }).catch(function(e){ if(mine!==st.seq) return; st.busy=false; fail(typeof e==='string'?e:'network'); });
   }
   function fail(code){
@@ -12460,6 +12462,7 @@ window.__ivxLogo='data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAggAAADvCAYAAACX
       h+='<div class="set-sec vv-sec">'+esc(L({it:'Prodotti simili (non necessariamente lo stesso)',en:'Similar products (not necessarily the same item)'}))+'</div><div class="vv-sim">'+
         r.similar.map(function(c,i){ return '<button class="vv-simc" data-s="'+i+'">'+(safeUrl(c.image_url)?'<img alt="" loading="lazy" src="'+esc(c.image_url)+'">':'')+'<span>'+esc(c.title)+'</span>'+(c.offers[0]?'<b>'+esc(price(c.offers[0].price,c.offers[0].currency))+'</b>':'')+'</button>'; }).join('')+'</div>';
     }
+    if(st.labs&&(r.needs||[]).indexOf('label_photo')>=0&&!st.req.label&&(r.candidates[0]||{}).kind!=='place') h+='<label class="btn-s vv-wide vv-label">'+icon('camera',14)+' '+esc(L({it:'Fotografa l’etichetta o il logo per riconoscerlo meglio',en:'Photograph the label or logo for a better match',es:'Fotografía la etiqueta o el logo',fr:'Photographiez l’étiquette ou le logo',de:'Etikett oder Logo fotografieren'}))+'<input type="file" accept="image/*" capture="environment" id="vvLabel" hidden></label>';
     if((r.needs||[]).indexOf('location')>=0&&!st.req.hints.location) h+='<button class="btn-s vv-wide" id="vvLocRetry">'+icon('pin',14)+' '+esc(L({it:'Riprova usando la mia posizione',en:'Try again with my location'}))+'</button>';
     h+='<div class="vv-foot"><button class="btn-s" id="vvManual">'+esc(L({it:'Nessuno di questi: inserisci a mano',en:'None of these: add manually'}))+'</button><button class="btn-s" id="vvAgain">'+esc(L({it:'Nuova foto',en:'New photo'}))+'</button></div>';
     body(h);
@@ -12469,38 +12472,62 @@ window.__ivxLogo='data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAggAAADvCAYAAACX
     bodyEl.querySelectorAll('[data-wrong]').forEach(function(b){ b.onclick=function(){ feedback('wrong',+b.dataset.wrong); b.closest('.vv-card').classList.add('vv-dim'); b.disabled=true; }; });
     bodyEl.querySelectorAll('[data-s]').forEach(function(b){ b.onclick=function(){ save(r.similar[+b.dataset.s],-1); }; });
     document.getElementById('vvManual').onclick=function(){ feedback('wrong',-1); save(null,-1); };
+    bodyEl.querySelectorAll('[data-cmp]').forEach(function(b){ b.onclick=function(){ save(r.candidates[+b.dataset.cmp],+b.dataset.cmp,true); }; });
+    var lb=document.getElementById('vvLabel'); if(lb) lb.onchange=function(e){ var f=e.target.files&&e.target.files[0]; if(!f||st.busy) return; st.busy=true;
+      body('<div class="vv-busy"><div class="vv-bar"><i></i></div><p>'+esc(L({it:'Leggo l’etichetta…',en:'Reading the label…'}))+'</p></div>');
+      within(prep(f),25000,'decode').then(function(p){ st.req.label={mime:'image/jpeg',data:p.data}; analyzing(); return call(st.req); }).catch(function(e){ st.busy=false; fail(e==='decode'?'not_an_image':'network'); }); };
     document.getElementById('vvAgain').onclick=pick;
     var lr=document.getElementById('vvLocRetry'); if(lr) lr.onclick=function(){ st.useLoc=true; analyzing(); location().then(function(l){ if(l) st.req.hints.location=l; call(st.req); }); };
   }
   function card(c,i){
-    var ev=(c.evidence||[]).filter(function(e){ return e.kind!=='design_similarity'; }).slice(0,3);
+    var ev=(c.evidence||[]).filter(function(e){ return e.kind!=='design_similarity'&&e.kind!=='marketplace_listing'; }).slice(0,3);
     var offers=(c.offers||[]).filter(function(o){ return safeUrl(o.url); });
     return '<div class="vv-card">'+
       (safeUrl(c.image_url)?'<img class="vv-img" alt="" loading="lazy" src="'+esc(c.image_url)+'">':'<div class="vv-img vv-ph">'+icon(c.kind==='place'?'pin':'bag',22)+'</div>')+
       '<div class="vv-info"><div class="vv-t">'+esc(c.title)+'</div>'+
         (c.library_item_id?'<div class="vv-mine">'+icon('check-circle',13)+' '+esc(L({it:'Già nella tua lista',en:'Already in your list'}))+'</div>':'')+
+        (c.source==='marketplace'?'<div class="vv-b">'+esc(L({it:'Annuncio',en:'Listing'}))+' '+esc((c.offers[0]||{}).merchant||'eBay')+cond((c.offers[0]||{}).condition)+'</div>':'')+
         (c.source==='web'&&safeUrl(c.url)?'<div class="vv-b">'+esc((function(){try{return new URL(c.url).hostname.replace(/^www\./,'');}catch(e){return '';}})())+'</div>':'')+
         (c.brand?'<div class="vv-b">'+esc(c.brand)+(c.tier==='exact'?'':' · '+esc(L({it:'marca da confermare',en:'brand to confirm'})))+'</div>':'')+
         (c.place&&c.place.address?'<div class="vv-b">'+esc(c.place.address)+'</div>':'')+
         badge(c.tier,c.kind==='place')+
         (ev.length?'<ul class="vv-ev">'+ev.map(function(e){ return '<li class="'+(e.kind==='conflict'?'vv-warn':'')+'">'+esc(e.detail)+'</li>'; }).join('')+'</ul>':'')+
         (c.tier!=='exact'&&c.missing&&c.missing.length?'<p class="vv-miss">'+esc(L({it:'Per confermare: ',en:'To confirm: '}))+esc(c.missing[0])+'</p>':'')+
-        (offers.length?'<div class="vv-offers">'+offers.map(function(o){ return '<a href="'+esc(o.url)+'" target="_blank" rel="noopener nofollow">'+esc(o.merchant)+' · '+esc(price(o.price,o.currency))+(o.availability==='in_stock'?'':' · '+esc(o.availability))+'</a>'; }).join('')+'</div>':'')+
-        '<div class="vv-act">'+(c.library_item_id&&hasItem(c.library_item_id)?'<button class="btn-p" data-open="'+i+'">'+esc(L({it:'Apri',en:'Open'}))+'</button>':'<button class="btn-p" data-save="'+i+'">'+esc(L({it:'Salva',en:'Save'}))+'</button>')+'<button class="btn-s" data-wrong="'+i+'">'+esc(L({it:'Non è questo',en:'Not this'}))+'</button></div>'+
+        (offers.length?'<div class="vv-offers">'+offers.map(function(o){ return '<a href="'+esc(o.url)+'" target="_blank" rel="noopener nofollow sponsored">'+esc(o.merchant)+' · '+esc(price(o.price,o.currency))+cond(o.condition)+(o.availability==='in_stock'?'':' · '+esc(o.availability))+'</a>'; }).join('')+'</div>':'')+
+        '<div class="vv-act">'+(c.library_item_id&&hasItem(c.library_item_id)?'<button class="btn-p" data-open="'+i+'">'+esc(L({it:'Apri',en:'Open'}))+'</button>':'<button class="btn-p" data-save="'+i+'">'+esc(L({it:'Salva',en:'Save'}))+'</button>')+(canCompare(c)?'<button class="btn-s" data-cmp="'+i+'">'+icon('layers',13)+' '+esc(L({it:'Salva e confronta prezzi',en:'Save & compare prices',es:'Guardar y comparar precios',fr:'Enregistrer et comparer',de:'Speichern & Preise vergleichen'}))+'</button>':'')+'<button class="btn-s" data-wrong="'+i+'">'+esc(L({it:'Non è questo',en:'Not this'}))+'</button></div>'+
       '</div></div>';
+  }
+  function cond(c){ var M={used:{it:'usato',en:'used'},refurbished:{it:'ricondizionato',en:'refurbished'},damaged:{it:'da riparare',en:'for repair'},'new':{it:'nuovo',en:'new'}}; return M[c]?' · '+esc(L(M[c])):''; }
+  function canCompare(c){ try{ return st.labs && c && c.kind==='product' && (c.tier==='exact'||c.tier==='probable') && typeof window._vcOpen==='function' && !c.library_item_id; }catch(e){ return false; } }
+  // labs: when the user picks one of several objects, send ONLY that object (cropped on the phone, 8% margin): the
+  // recognition and the marketplace image search then look at the right thing instead of the whole scene.
+  function crop(b){
+    try{
+      var c=st.canvas; if(!c||!b) return null; var W=c.width,H=c.height, m=0.08;
+      var x=Math.max(0,(b[0]-m*b[2])*W), y=Math.max(0,(b[1]-m*b[3])*H), w=Math.min(W-x,b[2]*(1+2*m)*W), h=Math.min(H-y,b[3]*(1+2*m)*H);
+      if(w<160||h<160||w*h>0.85*W*H) return null;
+      var k=document.createElement('canvas'); k.width=Math.round(w); k.height=Math.round(h); k.getContext('2d').drawImage(c,x,y,w,h,0,0,k.width,k.height);
+      var t=document.createElement('canvas'), tk=Math.min(1,480/Math.max(w,h)); t.width=Math.round(w*tk); t.height=Math.round(h*tk); t.getContext('2d').drawImage(k,0,0,t.width,t.height);
+      return {data:k.toDataURL('image/jpeg',0.88).split(',')[1], thumb:t.toDataURL('image/jpeg',0.8), keep:k.toDataURL('image/jpeg',0.82)};
+    }catch(e){ return null; }
   }
   function chooser(r){
     var h='<p class="vv-lead">'+esc(L({it:'Ho trovato più oggetti. Quale vuoi salvare?',en:'I found several things. Which one do you want to save?'}))+'</p><div class="vv-stage"><img alt="" src="'+st.thumb+'">';
     r.objects.forEach(function(o,i){ var b=o.bbox; h+='<button class="vv-box" style="left:'+(b[0]*100)+'%;top:'+(b[1]*100)+'%;width:'+(b[2]*100)+'%;height:'+(b[3]*100)+'%" data-o="'+i+'" aria-label="'+esc(o.description||o.category)+'"><span>'+(i+1)+'</span></button>'; });
     h+='</div><div class="vv-list">'+r.objects.map(function(o,i){ return '<button class="vv-row" data-o="'+i+'"><b>'+(i+1)+'</b> '+esc(o.description||o.category)+'</button>'; }).join('')+'</div>';
     body(h);
-    document.getElementById('vvBody').querySelectorAll('[data-o]').forEach(function(b){ b.onclick=function(){ st.req.select=+b.dataset.o; analyzing(); call(st.req); }; });
+    document.getElementById('vvBody').querySelectorAll('[data-o]').forEach(function(b){ b.onclick=function(){
+      var i=+b.dataset.o, cp=st.labs?crop((r.objects[i]||{}).bbox):null;
+      if(cp){ st.req=JSON.parse(JSON.stringify(st.req)); st.req.image={mime:'image/jpeg',data:cp.data}; delete st.req.select; st.thumb=cp.thumb; st.keep=cp.keep; }
+      else st.req.select=i;
+      analyzing(); call(st.req); }; });
   }
 
   // ── save through the EXISTING add flow ──────────────────────────────────────────────────────────
-  function save(c,rank){
+  function save(c,rank,compare){
     if(rank>=0) feedback('saved',rank);
     close();
+    try{ window._vcAfterSave=compare?Date.now():0; }catch(e){}   // Vault Compare opens on the new item right after the save
     try{
       openAddMo('');                                              // resets the sheet exactly like a normal add
       var set=function(id,v){ var el=document.getElementById(id); if(el&&v!=null&&v!=='') el.value=v; };
@@ -12650,7 +12677,10 @@ window.__ivxLogo='data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAggAAADvCAYAAACX
       var before={}; try{ (S.items||[]).forEach(function(i){ before[i.id]=1; }); }catch(e){}
       var r=origSave.apply(this,arguments);
       setTimeout(function(){
-        try{ if(!enabled()) return; var fresh=(S.items||[]).filter(function(i){ return !before[i.id] && isProduct(i) && httpsUrl(i.url); });
+        try{ if(!enabled()) return;
+          var ask=window._vcAfterSave&&Date.now()-window._vcAfterSave<15*60000; window._vcAfterSave=0;   // "Save & compare" from Vault Vision
+          if(ask){ var n=(S.items||[]).filter(function(i){ return !before[i.id] && isProduct(i); })[0]; if(n){ openSheet(n.id); return; } }
+          var fresh=(S.items||[]).filter(function(i){ return !before[i.id] && isProduct(i) && httpsUrl(i.url); });
           fresh.slice(0,1).forEach(function(i){ run(i,{auto:true,sections:['best','similar']}).catch(function(){}); }); }catch(e){}
       },1500);
       return r;
