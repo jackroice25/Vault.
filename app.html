@@ -2411,6 +2411,16 @@ html:root[data-ui="ivault"] #authGuestBtn:is([style*="d4b062"],[style*="212, 176
 [data-theme="light"] #vgOv,body.light #vgOv{--line:rgba(0,0,0,.09)}
 .vg-sbbtn{display:flex !important;align-items:center;gap:8px}
 @media (min-width:900px){.vg-body{max-width:760px;margin:0 auto;width:100%}.vg-sheet{max-width:560px;margin:0 auto;left:50%;transform:translateX(-50%);border-radius:22px;bottom:24px}}
+
+.vg-badge.add{background:transparent;border:1px dashed var(--line,rgba(255,255,255,.18));color:var(--t2,#a1a1aa)}
+.vg-q .vg-del{color:#ef4444;display:inline-flex;align-items:center;justify-content:center}
+.vg-field small{font-size:11.5px;color:var(--t2,#a1a1aa);font-weight:400;line-height:1.4}
+.vg-src{display:flex;gap:12px;align-items:center;margin:4px 0 12px;font-size:12px;color:var(--t2,#a1a1aa);line-height:1.45}
+.vg-src img{width:72px;height:72px;object-fit:contain;border-radius:12px;background:#fff;flex-shrink:0}
+.vg-src a{color:var(--accent,#7c8cff)}
+.vg-undo{position:absolute;left:50%;transform:translateX(-50%);bottom:calc(84px + env(safe-area-inset-bottom,0px));z-index:5;display:flex;align-items:center;gap:14px;max-width:calc(100% - 32px);padding:10px 12px 10px 16px;border-radius:14px;background:#18181b;color:#fff;font-size:13.5px;box-shadow:0 8px 30px rgba(0,0,0,.35)}
+.vg-undo span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.vg-undo button{border:0;background:transparent;color:var(--accent,#7c8cff);font-weight:700;font-size:13.5px;cursor:pointer;flex-shrink:0}
 </style>
 <!-- VG:END -->
 </head>
@@ -3804,7 +3814,7 @@ const SUPABASE_ANON_KEY='eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYm
 let _sb=null,_sbUser=null,_sbPlan='free';
 // Bump this on every web release AND set the same value in /version.json so open
 // tabs get an "Aggiorna" button instead of silently running stale code.
-const APP_BUILD='2026.12.11-groceries125';
+const APP_BUILD='2026.12.11-groceries126';
 // Set this to the "Last updated" date on the Terms/Privacy pages. Bump BOTH together
 // whenever the policies change materially → logged-in users are prompted to re-accept,
 // and their acceptance (version + timestamp) is recorded server-side (accept_policy RPC).
@@ -12995,6 +13005,7 @@ window.__ivxLogo='data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAggAAADvCAYAAACX
     share:'<svg width="17" height="17" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M8 10V2M5 5l3-3 3 3M3 9v4a1 1 0 0 0 1 1h8a1 1 0 0 0 1-1V9"/></svg>',
     rows:'<svg width="17" height="17" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M3 4h10M3 8h10M3 12h10"/></svg>',
     check:'<svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m3.5 8.5 3 3 6-7"/></svg>',
+    trash:'<svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 4h11M6 4V2.6h4V4M4 4l.7 9.2a1 1 0 0 0 1 .8h4.6a1 1 0 0 0 1-.8L12 4"/></svg>',
     pin:'<svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M8 14s5-4.3 5-8A5 5 0 0 0 3 6c0 3.7 5 8 5 8Z"/><circle cx="8" cy="6" r="1.7"/></svg>' };
 
   // ── local state (offline-first) ───────────────────────────────────────────────────────────────────────────────
@@ -13064,7 +13075,7 @@ window.__ivxLogo='data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAggAAADvCAYAAACX
     ov.classList.toggle('compact',ui.compact); ov.classList.toggle('shop',ui.shop);
     var body=ui.shop?shopView():({list:listView,compare:compareView,stores:storesView,budget:budgetView,savings:savingsView,lists:listsView}[ui.tab]||listView)();
     var y=(document.querySelector('#vgOv .vg-body')||{}).scrollTop||0;
-    ov.innerHTML=header()+'<div class="vg-body">'+body+'</div>'+footer();
+    var u=document.getElementById('vgUndo'); ov.innerHTML=header()+'<div class="vg-body">'+body+'</div>'+footer(); if(u) ov.appendChild(u);
     var b=document.querySelector('#vgOv .vg-body'); if(b) b.scrollTop=y;
   }
   function footer(){
@@ -13086,9 +13097,9 @@ window.__ivxLogo='data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAggAAADvCAYAAACX
     if(ui.q.trim().length>=2){
       h+='<div class="vg-sug" role="listbox">'+'<button class="vg-row" data-a="addgen" role="option"><span class="vg-thumb">+</span><span class="vg-t"><b>'+esc(ui.q.trim())+'</b><span>'+esc(L({it:'Aggiungi come articolo generico (qualsiasi marca)',en:'Add as a generic item (any brand)'}))+'</span></span></button>'+
         (ui.busy==='search'?'<div class="vg-row" aria-live="polite"><span class="vg-t"><span>'+esc(L({it:'Cerco nei prodotti reali…',en:'Searching real products…'}))+'</span></span></div>':'')+
-        ui.sug.slice(0,8).map(function(p,i){ return '<button class="vg-row" data-a="addp" data-i="'+i+'" role="option">'+(httpsUrl(p.image_url)?'<img class="vg-thumb" loading="lazy" decoding="async" referrerpolicy="no-referrer" alt="" src="'+esc(p.image_url)+'">':'<span class="vg-thumb">'+CART+'</span>')+
+        ui.sug.slice(0,12).map(function(p,i){ return '<button class="vg-row" data-a="addp" data-i="'+i+'" role="option">'+(httpsUrl(p.image_url)?'<img class="vg-thumb" loading="lazy" decoding="async" referrerpolicy="no-referrer" alt="" src="'+esc(p.image_url)+'">':'<span class="vg-thumb">'+CART+'</span>')+
           '<span class="vg-t"><b>'+esc(p.name)+'</b><span>'+esc([p.brand,p.quantity].filter(Boolean).join(' · ')||L({it:'formato non indicato',en:'size not stated'}))+'</span></span></button>'; }).join('')+'</div>'+
-        (ui.sug.length?'<div class="vg-note">'+esc(L({it:'Prodotti da Open Food Facts (database aperto, ODbL). Le immagini sono quelle pubblicate su Open Food Facts.',en:'Products from Open Food Facts (open database, ODbL).'}))+'</div>':'');
+        (ui.sug.length?'<div class="vg-note">'+esc(L({it:'Prodotti e foto da Open Food Facts, il database aperto che le persone riempiono scansionando le confezioni. Non c\'è tutto: se non lo trovi, aggiungilo come generico (prima riga) o con il codice a barre.',en:'Products and photos from Open Food Facts, the open database filled in by people scanning packs. Not everything is there: add it as a generic item or by barcode.'}))+'</div>':'');
     }
     if(!l.items.length) return h+'<div class="vg-empty">'+esc(L({it:'La lista è vuota. Scrivi cosa ti serve, anche a frase intera: «due litri di latte, sei uova e il pane».',en:'Your list is empty. Type what you need, even a full sentence: “two litres of milk, six eggs and bread”.'}))+'</div>';
     var groups={}; l.items.forEach(function(it){ var c=it.checked?'~':(it.category||L({it:'Altro',en:'Other'})); (groups[c]=groups[c]||[]).push(it); });
@@ -13096,18 +13107,21 @@ window.__ivxLogo='data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAggAAADvCAYAAACX
     return h;
   }
   function itemRow(it){
-    var sub=[]; if(it.kind==='generic') sub.push('<span class="vg-badge gen">'+esc(L({it:'Generico',en:'Generic'}))+'</span>'); else { if(it.brand) sub.push(esc(it.brand)); if(it.quantity) sub.push(esc(it.quantity)); }
+    var sub=[];
+    if(it.price!=null) sub.push('<span class="vg-badge '+(it.price_status==='recent'||it.price_status==='verified'||it.price_status==='mine'?'ok':'est')+'">'+esc(money(it.price)+(it.price_status==='mine'?'':' · '+statusLabel(it.price_status)))+'</span>');
+    else if(!it.checked) sub.push('<span class="vg-badge add">'+esc(L({it:'+ prezzo',en:'+ price'}))+'</span>');
+    if(it.kind==='generic') sub.push('<span class="vg-badge gen">'+esc(L({it:'Generico',en:'Generic'}))+'</span>'); else { if(it.brand) sub.push(esc(it.brand)); if(it.quantity) sub.push(esc(it.quantity)); }
     if(it.keep_brand) sub.push('<span class="vg-badge">'+esc(L({it:'solo questa marca',en:'this brand only'}))+'</span>');
-    if(it.price!=null) sub.push('<span class="vg-badge '+(it.price_status==='recent'||it.price_status==='verified'?'ok':'est')+'">'+esc(money(it.price)+' · '+statusLabel(it.price_status))+'</span>');
     if(it.max_price!=null) sub.push(esc('max '+money(it.max_price)));
     if(it.note) sub.push(esc(it.note));
     return '<div class="vg-item'+(it.checked?' done':'')+'"><button class="vg-chk" data-a="chk" data-id="'+esc(it.id)+'" aria-pressed="'+!!it.checked+'" aria-label="'+esc((it.checked?L({it:'Togli dal carrello: ',en:'Uncheck: '}):L({it:'Nel carrello: ',en:'Check: '}))+it.text)+'">'+(it.checked?I.check:'')+'</button>'+
       (httpsUrl(it.image)&&!ui.compact?'<img class="vg-thumb" loading="lazy" decoding="async" referrerpolicy="no-referrer" alt="" src="'+esc(it.image)+'">':'')+
       '<button class="vg-t" data-a="item" data-id="'+esc(it.id)+'" style="background:none;border:0;color:inherit;text-align:left;font:inherit;padding:0;cursor:pointer"><b>'+esc(it.text)+'</b><span>'+sub.join(' · ')+'</span></button>'+
-      '<span class="vg-q"><button data-a="dec" data-id="'+esc(it.id)+'" aria-label="−">−</button><span>'+esc(fmtQty(it))+'</span><button data-a="inc" data-id="'+esc(it.id)+'" aria-label="+">+</button></span></div>';
+      '<span class="vg-q">'+((+it.qty||1)<=qStep(it)?'<button data-a="del" data-id="'+esc(it.id)+'" class="vg-del" aria-label="'+esc(L({it:'Elimina ',en:'Delete '})+it.text)+'">'+I.trash+'</button>':'<button data-a="dec" data-id="'+esc(it.id)+'" aria-label="−">−</button>')+'<span>'+esc(fmtQty(it))+'</span><button data-a="inc" data-id="'+esc(it.id)+'" aria-label="+">+</button></span></div>';
   }
+  function qStep(it){ return it.unit==='kg'||it.unit==='l'?0.5:1; }
   function fmtQty(it){ var q=+it.qty||1; return (q%1?q.toFixed(1):q)+(it.unit&&['kg','l','g','ml','hg','cl'].indexOf(it.unit)>=0?' '+it.unit:''); }
-  function statusLabel(s){ return ({verified:L({it:'verificato',en:'verified'}),recent:L({it:'segnalato di recente',en:'recently reported'}),estimated:L({it:'stima',en:'estimate'}),outdated:L({it:'non aggiornato',en:'outdated'}),unknown:L({it:'sconosciuto',en:'unknown'})})[s]||L({it:'sconosciuto',en:'unknown'}); }
+  function statusLabel(s){ return ({verified:L({it:'verificato',en:'verified'}),mine:L({it:'il tuo prezzo',en:'your price'}),recent:L({it:'segnalato di recente',en:'recently reported'}),estimated:L({it:'stima',en:'estimate'}),outdated:L({it:'non aggiornato',en:'outdated'}),unknown:L({it:'sconosciuto',en:'unknown'})})[s]||L({it:'sconosciuto',en:'unknown'}); }
 
   var sugT=0, sugSeq=0;
   function suggest(){ clearTimeout(sugT); var q=ui.q.trim(); if(q.length<2){ ui.sug=[]; return; }
@@ -13130,11 +13144,14 @@ window.__ivxLogo='data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAggAAADvCAYAAACX
   // ── item sheet: details, alternatives, prices ──────────────────────────────────────────────────────────────────
   var sheet=null;
   function openSheet(html){ closeSheet(); var s=document.createElement('div'); s.className='vg-scrim'; s.dataset.a='closesheet'; sheet=document.createElement('div'); sheet.className='vg-sheet'; sheet.setAttribute('role','dialog'); sheet.setAttribute('aria-modal','true'); sheet.innerHTML=html;
-    sheet.addEventListener('click',onClick); sheet.addEventListener('change',onChange); s.addEventListener('click',closeSheet); document.body.appendChild(s); document.body.appendChild(sheet); var f=sheet.querySelector('button,input'); if(f) f.focus(); }
+    sheet.addEventListener('click',onClick); sheet.addEventListener('change',onChange); s.addEventListener('click',closeSheet); document.body.appendChild(s); document.body.appendChild(sheet); sheet.tabIndex=-1; var f=innerWidth>700&&sheet.querySelector('button,input'); (f||sheet).focus(); }
   function closeSheet(){ if(sheet){ sheet.remove(); sheet=null; } var s=document.querySelector('.vg-scrim'); if(s) s.remove(); }
   function itemSheet(id){
     var it=find(id); if(!it) return;
+    var off=it.code?'https://world.openfoodfacts.org/product/'+encodeURIComponent(it.code):null;
     openSheet('<h3>'+esc(it.text)+'</h3>'+
+      (httpsUrl(it.image)?'<div class="vg-src"><img referrerpolicy="no-referrer" alt="" src="'+esc(it.image)+'"><span>'+esc(L({it:'Foto e dati da ',en:'Photo and data from '}))+'<a href="'+esc(off)+'" target="_blank" rel="noopener">Open Food Facts</a>'+esc(L({it:': caricati dalle persone che scansionano le confezioni (licenza CC BY-SA). Se la foto è sbagliata puoi correggerla lì.',en:': uploaded by people scanning packs (CC BY-SA). If the photo is wrong you can fix it there.'}))+'</span></div>':'')+
+      '<label class="vg-field">'+esc(L({it:'Prezzo (quanto lo paghi tu)',en:'Price (what you pay)'}))+'<input class="vg-in" data-f="price" data-id="'+esc(id)+'" inputmode="decimal" placeholder="€" value="'+esc(it.price==null?'':it.price)+'"><small>'+esc(L({it:'Resta solo nella tua lista: serve per stimare il totale e il budget.',en:'Stays in your list only: used for the total and budget.'}))+(it.price!=null&&it.price_status&&it.price_status!=='mine'?' '+esc(L({it:'Ora: ',en:'Now: '})+statusLabel(it.price_status)+(it.price_date?' · '+String(it.price_date).slice(0,10):'')):'')+'</small></label>'+
       '<label class="vg-field">'+esc(L({it:'Nota',en:'Note'}))+'<input class="vg-in" data-f="note" data-id="'+esc(id)+'" maxlength="120" value="'+esc(it.note||'')+'"></label>'+
       '<label class="vg-field">'+esc(L({it:'Prezzo massimo',en:'Max price'}))+'<input class="vg-in" data-f="max_price" data-id="'+esc(id)+'" inputmode="decimal" value="'+esc(it.max_price==null?'':it.max_price)+'"></label>'+
       (it.kind==='generic'?'<label class="vg-field">'+esc(L({it:'Marca preferita (facoltativa)',en:'Preferred brand (optional)'}))+'<input class="vg-in" data-f="preferred_brand" data-id="'+esc(id)+'" maxlength="60" value="'+esc(it.preferred_brand||'')+'"></label>':
@@ -13154,7 +13171,7 @@ window.__ivxLogo='data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAggAAADvCAYAAACX
       if(r.national) h+='<div class="vg-note">'+esc(L({it:'In Italia: ',en:'In Italy: '})+r.national.reports+' '+L({it:'segnalazioni negli ultimi 120 giorni, da ',en:'reports in the last 120 days, from '})+money(r.national.min,r.national.currency)+L({it:' a ',en:' to '})+money(r.national.max,r.national.currency)+'.')+'</div>';
       else h+='<div class="vg-note">'+esc(L({it:'Nessuna segnalazione recente in Italia per questo prodotto. I prezzi arrivano da Open Prices e dagli utenti: in Italia sono ancora pochi.',en:'No recent report in Italy for this product yet.'}))+'</div>';
       var best=r.nearby.filter(function(x){ return x.status==='recent'||x.status==='verified'||x.status==='estimated'; })[0];
-      if(best){ it.price=best.price; it.price_status=best.status; it.price_date=best.date; touch(it); }
+      if(best&&it.price_status!=='mine'){ it.price=best.price; it.price_status=best.status; it.price_date=best.date; touch(it); }
       out(h);
     },function(e){ out('<div class="vg-note">'+esc(errMsg(e))+'</div>'); });
   }
@@ -13240,7 +13257,7 @@ window.__ivxLogo='data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAggAAADvCAYAAACX
     var items=l.items.filter(function(i){ return !i.checked; }).slice(0,150).map(function(i){ return { id:String(i.id).slice(0,64), code:i.code&&/^[0-9]{8,14}$/.test(i.code)?i.code:null, qty:Math.min(999,Math.max(0.01,+i.qty||1)), text:String(i.text||'').slice(0,160), keep_brand:!!i.keep_brand }; });
     if(!items.length){ ui.busy=''; render(); return toast(L({it:'Tutto già nel carrello',en:'Everything is already checked'})); }
     api({action:'optimize',country:'IT',location:ui.loc,radius_km:prefs.radius,mode:prefs.mode,items:items}).then(function(r){ ui.plan=r.plan; ui.busy='';
-      (r.plan.stores||[]).forEach(function(sp){ sp.items.forEach(function(x){ var it=find(x.id); if(it){ it.price=Math.round(x.price/(+it.qty||1)*100)/100; it.price_status=x.status; it.price_date=x.date; } }); }); save();
+      (r.plan.stores||[]).forEach(function(sp){ sp.items.forEach(function(x){ var it=find(x.id); if(it&&it.price_status!=='mine'){ it.price=Math.round(x.price/(+it.qty||1)*100)/100; it.price_status=x.status; it.price_date=x.date; } }); }); save();
       if(r.plan.saving>0){ prefs.potential=r.plan.saving; savePrefs(); } render(); },function(e){ ui.busy=''; render(); toast(errMsg(e)); });
   }
 
@@ -13317,10 +13334,17 @@ window.__ivxLogo='data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAggAAADvCAYAAACX
       st.active=ex; save(); listen(); open(); toast(L({it:'Ti sei unito alla lista «',en:'Joined “'})+row.name+'»'); });
   }
 
+  // undo bar (the host toast has no action button)
+  var undoFn=null, undoT=0;
+  function hideUndo(){ clearTimeout(undoT); undoFn=null; var u=document.getElementById('vgUndo'); if(u) u.remove(); }
+  function showUndo(msg,fn){ hideUndo(); if(!ov) return; undoFn=fn; var u=document.createElement('div'); u.id='vgUndo'; u.className='vg-undo'; u.setAttribute('role','status');
+    u.innerHTML='<span>'+esc(msg)+'</span><button data-a="undo">'+esc(L({it:'Annulla',en:'Undo'}))+'</button>'; ov.appendChild(u); undoT=setTimeout(hideUndo,6000); }
+
   // ── events ──────────────────────────────────────────────────────────────────────────────────────────────────
   function onInput(e){ if(e.target.id==='vgIn'){ ui.q=e.target.value; suggest(); if(ui.q.trim().length<2) renderSug(); } }
   function onKey(e){ if(e.key==='Escape'){ if(sheet) closeSheet(); else close(); } if(e.key==='Enter'&&e.target.id==='vgIn'){ e.preventDefault(); addGeneric(ui.q); } if(e.key==='Enter'&&e.target.id==='vgCity'){ e.preventDefault(); city(); } }
   function onChange(e){ var f=e.target.dataset&&e.target.dataset.f, id=e.target.dataset&&e.target.dataset.id; if(!f) return; var it=find(id); if(!it) return;
+    if(f==='price'){ var pv=parseFloat(String(e.target.value).replace(',','.')); if(pv>0&&pv<100000){ it.price=Math.round(pv*100)/100; it.price_status='mine'; it.price_date=now().slice(0,10); } else { it.price=null; it.price_status=null; it.price_date=null; } touch(it); return render(); }
     if(f==='keep_brand') it.keep_brand=e.target.checked; else if(f==='max_price'||f==='paid'){ var v=parseFloat(String(e.target.value).replace(',','.')); it[f]=v>=0&&v<100000?Math.round(v*100)/100:null; } else it[f]=String(e.target.value).slice(0,f==='note'?120:60)||null;
     touch(it); if(f==='paid'&&ui.shop) render(); }
   function onClick(e){
@@ -13338,7 +13362,9 @@ window.__ivxLogo='data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAggAAADvCAYAAACX
       case 'chk': { var it=find(id); if(it){ it.checked=!it.checked; touch(it); render(); } return; }
       case 'inc': case 'dec': { var it2=find(id); if(it2){ var q=+it2.qty||1, step=it2.unit==='kg'||it2.unit==='l'?0.5:1; it2.qty=Math.max(step,Math.min(999,a==='inc'?q+step:q-step)); touch(it2); render(); } return; }
       case 'item': return itemSheet(id);
-      case 'del': { var l=list(); l.items=l.items.filter(function(i){ return i.id!==id; }); save(); queue({op:'delete',id:id}); closeSheet(); return render(); }
+      case 'del': { var l=list(), ix=l.items.findIndex(function(i){ return i.id===id; }); if(ix<0) return; var gone=l.items.splice(ix,1)[0]; save(); queue({op:'delete',id:id}); closeSheet(); render();
+        return showUndo(L({it:'Eliminato «',en:'Deleted “'})+gone.text+(lang()==='it'?'»':'”'),function(){ gone.updated_at=now(); l.items.splice(Math.min(ix,l.items.length),0,gone); save(); queue({op:'upsert',item:gone}); render(); }); }
+      case 'undo': { var fn=undoFn; hideUndo(); if(fn) fn(); return; }
       case 'pick': { var it3=find(id); closeSheet(); ui.q=it3?it3.text+(it3.preferred_brand?' '+it3.preferred_brand:''):''; ui.tab='list'; render(); suggest(); return; }
       case 'prices': return showPrices(id);
       case 'alts': return showAlts(id);
