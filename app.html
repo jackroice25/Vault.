@@ -2303,6 +2303,12 @@ html:root[data-ui="ivault"] #authGuestBtn:is([style*="d4b062"],[style*="212, 176
 .vc-av.potential_retailer{background:var(--ax,rgba(0,113,227,.12));color:var(--accent)} .vc-av.out_of_stock{background:rgba(255,69,58,.14);color:var(--red,#d70015)} .vc-av.unknown{background:var(--ivx-fill,rgba(118,118,128,.18));color:var(--t2)}
 .vc-sacts{display:flex;gap:8px;margin-top:8px;flex-wrap:wrap}
 .vc-av.official{background:rgba(191,90,242,.14);color:var(--purple,#8944ab)}
+.vc-chan{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:11px 12px;border-radius:12px;background:var(--s1);border:.5px solid var(--bd,rgba(0,0,0,.08));margin-bottom:8px}
+.vc-chan b{font-size:15px;color:var(--t1)} .vc-chan .meta{font-size:12.5px;color:var(--t2);margin-top:2px}
+.vc-chan [class^="vc-seg-"]{font-size:11.5px;font-weight:700;padding:2px 7px;border-radius:6px;background:var(--ivx-fill,rgba(118,118,128,.18));color:var(--t2);margin-left:4px}
+.vc-chan .vc-seg-secondhand,.vc-chan .vc-seg-refurbished{background:rgba(48,209,88,.14);color:var(--green,#248a3d)}
+.vc-chan .vc-seg-resale,.vc-chan .vc-seg-secondary{background:rgba(255,159,10,.16);color:#c93400}
+.vc-chan .vc-btn{flex:none;min-height:36px}
 .vc-map{width:100%;aspect-ratio:1/1;max-height:360px;border-radius:14px;background:var(--s2);display:block;margin-bottom:10px}
 .vc-map .ring{fill:none;stroke:var(--t3);stroke-opacity:.35;stroke-dasharray:3 4} .vc-map text{fill:var(--t3);font-size:10px}
 .vc-map .me{fill:var(--accent)} .vc-map .st{stroke:var(--s1);stroke-width:2}
@@ -3702,7 +3708,7 @@ const SUPABASE_ANON_KEY='eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYm
 let _sb=null,_sbUser=null,_sbPlan='free';
 // Bump this on every web release AND set the same value in /version.json so open
 // tabs get an "Aggiorna" button instead of silently running stale code.
-const APP_BUILD='2026.12.11-compare121';
+const APP_BUILD='2026.12.11-compare122';
 // Set this to the "Last updated" date on the Terms/Privacy pages. Bump BOTH together
 // whenever the policies change materially → logged-in users are prompted to re-accept,
 // and their acceptance (version + timestamp) is recorded server-side (accept_policy RPC).
@@ -12702,7 +12708,16 @@ window.__ivxLogo='data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAggAAADvCAYAAACX
       (kind==='best'?'<button data-act="replace" data-k="best" data-i="'+i+'">'+esc(L({it:'Sostituisci',en:'Replace',es:'Sustituir',fr:'Remplacer',de:'Ersetzen'}))+'</button>':'')+'</div>'+
       '<button class="vc-report" data-act="report" data-k="'+kind+'" data-i="'+i+'">'+esc(L({it:'Segnala un errore',en:'Report a problem',es:'Informar de un error',fr:'Signaler un problème',de:'Problem melden'}))+'</button></div></div>';
   }
-  function best(){
+  var SEG={retail:{it:'Negozio',en:'Shop'},marketplace:{it:'Marketplace',en:'Marketplace'},secondhand:{it:'Usato',en:'Pre-owned'},refurbished:{it:'Ricondizionato',en:'Refurbished'},resale:{it:'Rivendita',en:'Resale'},secondary:{it:'Mercato secondario',en:'Secondary market'}};
+  function channelsHTML(){
+    var ch=(st.res&&st.res.channels)||[]; if(!ch.length) return '';
+    return '<div class="vc-sec">'+esc(L({it:'Dove si vende',en:'Where it’s sold',es:'Dónde se vende',fr:'Où l’acheter',de:'Wo es verkauft wird'}))+'</div>'+
+      ch.map(function(c,i){ return '<div class="vc-chan"><div><b>'+esc(c.name)+'</b> <span class="vc-seg-'+esc(c.segment)+'">'+esc(L(SEG[c.segment]||SEG.retail))+'</span>'+(c.note?'<div class="meta">'+esc(c.note)+'</div>':'')+'</div>'+
+        '<button class="vc-btn" data-act="channel" data-i="'+i+'">'+esc(L({it:'Cerca',en:'Search',es:'Buscar',fr:'Chercher',de:'Suchen'}))+' ↗</button></div>'; }).join('')+
+      '<p class="vc-note">'+esc(L({it:'Ricerche già impostate sui siti indicati: Vault non ne ha verificato prezzi o disponibilità.',en:'Ready-made searches on these sites: Vault hasn’t checked their prices or availability.'}))+'</p>';
+  }
+  function best(){ var core=bestCore(); return (st.loading||st.err)?core:core+channelsHTML(); }
+  function bestCore(){
     if(st.loading) return skel(); if(st.err) return errBox(); var b=st.res.best;
     if(b.status==='no_sources') return empty({it:'Nessun negozio collegato, per ora',en:'No shops connected yet'},{it:'Vault confronta solo fonti ufficiali e autorizzate. Stiamo collegando cataloghi di negozi e partner: qui compariranno le offerte verificate.',en:'Vault only compares official, authorised sources. We’re connecting shop and partner catalogues; verified offers will appear here.'});
     var bp=st.res.brand_profile;
@@ -12789,6 +12804,9 @@ window.__ivxLogo='data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAggAAADvCAYAAACX
   function act(a,kind,i){
     if(a==='retry'){ openSheet(st.item.id); return; }
     if(a==='tab-near'){ st.tab='near'; draw(); return; }
+    if(a==='channel'){ var c=((st.res&&st.res.channels)||[])[+i]; if(!c) return;
+      api({action:'click',fingerprint:st.res.fingerprint,offer_id:'channel:'+c.id,url:c.url,affiliate_url:null,retailer_domain:(function(){ try{ return new URL(c.url).hostname; }catch(e){ return c.id; } })(),provider:'channel'}).catch(function(){});
+      try{ _openExt(c.url); }catch(e){ window.open(c.url,'_blank','noopener'); } return; }
     if(a==='wider'){ st.near.radius=150; if(st.near.loc) searchNear(st.near.loc); return; }
     if(a==='refresh'){ st.loading=true; draw(); run(st.item,{sections:['best','similar'],refresh:true}).then(function(r){ st.res=r; st.loading=false; draw(); },function(e){ st.err=String(e); st.loading=false; draw(); }); return; }
     if(a==='geo'){
