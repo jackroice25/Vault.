@@ -2302,6 +2302,7 @@ html:root[data-ui="ivault"] #authGuestBtn:is([style*="d4b062"],[style*="212, 176
 .vc-av.in_stock_verified{background:rgba(48,209,88,.16);color:var(--green,#248a3d)} .vc-av.check_store{background:rgba(255,159,10,.16);color:#c93400}
 .vc-av.potential_retailer{background:var(--ax,rgba(0,113,227,.12));color:var(--accent)} .vc-av.out_of_stock{background:rgba(255,69,58,.14);color:var(--red,#d70015)} .vc-av.unknown{background:var(--ivx-fill,rgba(118,118,128,.18));color:var(--t2)}
 .vc-sacts{display:flex;gap:8px;margin-top:8px;flex-wrap:wrap}
+.vc-av.official{background:rgba(191,90,242,.14);color:var(--purple,#8944ab)}
 .vc-map{width:100%;aspect-ratio:1/1;max-height:360px;border-radius:14px;background:var(--s2);display:block;margin-bottom:10px}
 .vc-map .ring{fill:none;stroke:var(--t3);stroke-opacity:.35;stroke-dasharray:3 4} .vc-map text{fill:var(--t3);font-size:10px}
 .vc-map .me{fill:var(--accent)} .vc-map .st{stroke:var(--s1);stroke-width:2}
@@ -3701,7 +3702,7 @@ const SUPABASE_ANON_KEY='eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYm
 let _sb=null,_sbUser=null,_sbPlan='free';
 // Bump this on every web release AND set the same value in /version.json so open
 // tabs get an "Aggiorna" button instead of silently running stale code.
-const APP_BUILD='2026.12.11-compare120';
+const APP_BUILD='2026.12.11-compare121';
 // Set this to the "Last updated" date on the Terms/Privacy pages. Bump BOTH together
 // whenever the policies change materially → logged-in users are prompted to re-accept,
 // and their acceptance (version + timestamp) is recorded server-side (accept_policy RPC).
@@ -12599,9 +12600,25 @@ window.__ivxLogo='data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAggAAADvCAYAAACX
     var r={action:'compare',item:{id:String(it.id).slice(0,64),url:httpsUrl(it.url)||null,title:(it.title||'').slice(0,300)||null,price:+it.price>0?+it.price:null,currency:userCur(),image:httpsUrl((it.images||[])[0])||null},country:country(),currency:userCur()};
     for(var k in extra) r[k]=extra[k]; return r;
   }
+  // iPhone app: when shops block our server, the phone reads the product page (like the price checks already do) and
+  // sends ONLY the structured data (JSON-LD, meta tags, title, canonical) — never cookies, never the whole page.
+  function devicePage(url){
+    try{
+      var H=isNative()&&window.Capacitor.Plugins&&window.Capacitor.Plugins.CapacitorHttp; if(!H||!httpsUrl(url)) return Promise.resolve(null);
+      return within(H.request({url:url,method:'GET',headers:{'User-Agent':'Mozilla/5.0 (iPhone; CPU iPhone OS 18_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.0 Mobile/15E148 Safari/604.1','Accept':'text/html,application/xhtml+xml','Accept-Language':(navigator.language||'it-IT')}}),9000,'x').then(function(r){
+        if(!r||r.status>=400||typeof r.data!=='string') return null;
+        var h=r.data, out=[];
+        (h.match(/<script[^>]+application\/ld\+json[^>]*>[\s\S]*?<\/script>/gi)||[]).forEach(function(x){ out.push(x); });
+        (h.match(/<meta[^>]+>/gi)||[]).forEach(function(x){ if(/property=|name=|itemprop=/i.test(x)) out.push(x); });
+        var t=h.match(/<title[^>]*>[^<]{0,300}<\/title>/i); if(t) out.push(t[0]);
+        var c=h.match(/<link[^>]+rel=["']canonical["'][^>]*>/i); if(c) out.push(c[0]);
+        var j=out.join('\n'); return j.length>50?{html:j.slice(0,380000)}:null;
+      }).catch(function(){ return null; });
+    }catch(e){ return Promise.resolve(null); }
+  }
   function run(it,extra){
     if(running[it.id]) return running[it.id];
-    var p=api(itemReq(it,extra||{})).then(function(d){ var res=d.result; setSum(it.id,res.summary); return res; }).finally(function(){ delete running[it.id]; chips(it.id); });
+    var p=devicePage(it.url).then(function(pg){ var x={}; for(var k in (extra||{})) x[k]=extra[k]; if(pg) x.page=pg; return api(itemReq(it,x)); }).then(function(d){ var res=d.result; setSum(it.id,res.summary); return res; }).finally(function(){ delete running[it.id]; chips(it.id); });
     running[it.id]=p; chips(it.id); return p;
   }
 
@@ -12688,6 +12705,15 @@ window.__ivxLogo='data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAggAAADvCAYAAACX
   function best(){
     if(st.loading) return skel(); if(st.err) return errBox(); var b=st.res.best;
     if(b.status==='no_sources') return empty({it:'Nessun negozio collegato, per ora',en:'No shops connected yet'},{it:'Vault confronta solo fonti ufficiali e autorizzate. Stiamo collegando cataloghi di negozi e partner: qui compariranno le offerte verificate.',en:'Vault only compares official, authorised sources. We’re connecting shop and partner catalogues; verified offers will appear here.'});
+    var bp=st.res.brand_profile;
+    if(b.note==='exclusive_brand'||b.note==='authorised_dealers'){
+      var nm=(bp&&bp.brand)||'';
+      var h0='<div class="vc-empty"><b>'+esc(b.note==='exclusive_brand'?L({it:nm+' vende solo nelle sue boutique',en:nm+' sells only in its own boutiques',es:nm+' vende solo en sus boutiques',fr:nm+' vend uniquement dans ses boutiques',de:nm+' verkauft nur in eigenen Boutiquen'}):L({it:nm+' vende solo tramite rivenditori autorizzati',en:nm+' sells only through authorised dealers'}))+'</b><p>'+
+        esc(b.note==='exclusive_brand'?L({it:'I prodotti nuovi si comprano solo nelle boutique '+nm+' e sul sito ufficiale: nessun altro negozio li vende nuovi, quindi il prezzo è quello ufficiale.',en:'New products are sold only in '+nm+' boutiques and on the official site: no other shop sells them new, so the price is the official one.'}):L({it:'Le offerte online “nuove” fuori dai rivenditori autorizzati sono mercato parallelo: Vault non le presenta come affidabili.',en:'“New” online offers outside authorised dealers are grey market: Vault doesn’t present them as reliable.'}))+'</p>'+
+        '<button class="vc-btn" data-act="tab-near" style="margin-top:12px">'+esc(L({it:'Trova la boutique più vicina',en:'Find the nearest boutique',es:'Buscar la boutique más cercana',fr:'Trouver la boutique la plus proche',de:'Nächste Boutique finden'}))+'</button></div>';
+      if(b.offers.length) h0+='<div class="vc-sec">'+esc(L({it:'Usato e rivendita',en:'Pre-owned and resale'}))+'</div>'+b.offers.map(function(o,i){ return card(o,i,'best'); }).join('');
+      return h0;
+    }
     if(!b.offers.length) return empty({it:'Nessuna offerta migliore verificata',en:'No better verified offer'},b.note==='no_identifiers'?{it:'Questa pagina non pubblica codici ufficiali (GTIN o codice produttore): senza, Vault non può garantire che sia lo stesso prodotto e preferisce non indovinare.',en:'This page publishes no official codes (GTIN or manufacturer number): without them Vault can’t guarantee it’s the same product and won’t guess.'}:{it:'Nelle fonti collegate non c’è lo stesso prodotto a un prezzo migliore. Ricontrolliamo più avanti.',en:'The connected sources don’t have the same product at a better price. We’ll check again later.'});
     var h=b.offers.map(function(o,i){ return card(o,i,'best'); }).join('');
     if(b.sponsored&&b.sponsored.length) h+='<div class="vc-sec">'+esc(L({it:'Sponsorizzato',en:'Sponsored',es:'Patrocinado',fr:'Sponsorisé',de:'Gesponsert'}))+'</div>'+b.sponsored.map(function(o,i){ return card(o,i,'sponsored'); }).join('');
@@ -12723,14 +12749,21 @@ window.__ivxLogo='data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAggAAADvCAYAAACX
     var n=nr.res.near, list=n.stores;
     var tog='<div class="vc-filters"><button data-view="list" aria-pressed="'+(nr.view==='list')+'">'+esc(L({it:'Elenco',en:'List'}))+'</button><button data-view="map" aria-pressed="'+(nr.view==='map')+'">'+esc(L({it:'Mappa',en:'Map'}))+'</button></div>';
     if(n.status==='no_location') return loc+empty({it:'Luogo non trovato',en:'Place not found'},{it:'Prova con il nome della città o il CAP.',en:'Try the city name or postcode.'});
+    if(!list.length&&n.nearest&&n.nearest.length){ var f=n.nearest[0];
+      return loc+'<div class="vc-empty" style="padding:18px 8px"><b>'+esc(L({it:'Nessun negozio entro '+n.radius_km+' km',en:'No shops within '+n.radius_km+' km'}))+'</b><p>'+esc(L({it:'Il più vicino è '+f.name+(f.address?', '+f.address:'')+', a '+String(f.distance_km).replace('.',',')+' km.',en:'The nearest is '+f.name+(f.address?', '+f.address:'')+', '+f.distance_km+' km away.'}))+'</p>'+
+        '<button class="vc-btn" data-act="wider" style="margin-top:10px">'+esc(L({it:'Mostra entro 150 km',en:'Show within 150 km'}))+'</button></div>'+n.nearest.map(storeCard).join(''); }
     if(!list.length) return loc+empty({it:'Nessun negozio trovato',en:'No shops found'},{it:'Entro '+n.radius_km+' km non risultano negozi collegati o del marchio. Prova ad allargare il raggio.',en:'No connected or brand shops within '+n.radius_km+' km. Try a larger radius.'});
-    var h=nr.view==='map'?map(n):list.map(function(s){ return '<div class="vc-store"><div class="h"><b>'+esc(s.name)+'</b><span class="d">'+esc(String(s.distance_km).replace('.',','))+' km '+esc(L({it:'in linea d’aria',en:'straight line'}))+'</span></div>'+
+    var h=nr.view==='map'?map(n):list.map(storeCard).join('');
+    return loc+tog+h+'<p class="vc-note">'+esc(L({it:'“Possibile rivenditore” significa che il negozio vende il marchio o la categoria: la presenza del prodotto non è verificata. “Disponibile — verificato” arriva solo dagli inventari dei partner aggiornati nelle ultime 24 ore. Le distanze sono in linea d’aria.',en:'“Potential retailer” means the shop sells the brand or category: the product itself isn’t verified. “In Stock — Verified” comes only from partner inventories updated in the last 24 hours. Distances are straight-line.'}))+'</p>';
+  }
+  function storeCard(s){
+    var av=s.official&&s.availability==='potential_retailer'?L({it:'Boutique ufficiale · disponibilità da verificare',en:'Official boutique · availability to check',es:'Boutique oficial · disponibilidad por confirmar',fr:'Boutique officielle · disponibilité à vérifier',de:'Offizielle Boutique · Verfügbarkeit prüfen'}):L(AV[s.availability]||AV.unknown);
+    return '<div class="vc-store"><div class="h"><b>'+esc(s.name)+'</b><span class="d">'+esc(String(s.distance_km).replace('.',','))+' km '+esc(L({it:'in linea d’aria',en:'straight line'}))+'</span></div>'+
       '<div class="meta">'+esc([s.address,s.hours].filter(Boolean).join(' · '))+'</div>'+
-      '<span class="vc-av '+s.availability+'">'+esc(L(AV[s.availability]||AV.unknown))+(s.local_price?' · '+esc(money(s.local_price,s.currency)):'')+'</span>'+
+      '<span class="vc-av '+s.availability+(s.official?' official':'')+'">'+esc(av)+(s.local_price?' · '+esc(money(s.local_price,s.currency)):'')+'</span>'+
       '<div class="meta">'+esc((s.reasons||[]).join(' · '))+(s.updated_at?' · '+esc(L({it:'aggiornato ',en:'updated '}))+ago(s.updated_at):'')+'</div>'+
       '<div class="vc-sacts"><a class="vc-btn" href="'+esc(s.directions_url)+'" target="_blank" rel="noopener">'+esc(L({it:'Indicazioni',en:'Directions',es:'Cómo llegar',fr:'Itinéraire',de:'Route'}))+'</a>'+
-      (s.phone?'<a class="vc-btn" href="tel:'+esc(String(s.phone).replace(/[^\d+]/g,''))+'">'+esc(L({it:'Chiama',en:'Call'}))+'</a>':'')+(httpsUrl(s.website)?'<a class="vc-btn" href="'+esc(s.website)+'" target="_blank" rel="noopener">'+esc(L({it:'Sito',en:'Website'}))+'</a>':'')+'</div></div>'; }).join('');
-    return loc+tog+h+'<p class="vc-note">'+esc(L({it:'“Possibile rivenditore” significa che il negozio vende il marchio o la categoria: la presenza del prodotto non è verificata. “Disponibile — verificato” arriva solo dagli inventari dei partner aggiornati nelle ultime 24 ore. Le distanze sono in linea d’aria.',en:'“Potential retailer” means the shop sells the brand or category: the product itself isn’t verified. “In Stock — Verified” comes only from partner inventories updated in the last 24 hours. Distances are straight-line.'}))+'</p>';
+      (s.phone?'<a class="vc-btn" href="tel:'+esc(String(s.phone).replace(/[^\d+]/g,''))+'">'+esc(L({it:'Chiama',en:'Call'}))+'</a>':'')+(httpsUrl(s.website)?'<a class="vc-btn" href="'+esc(s.website)+'" target="_blank" rel="noopener">'+esc(L({it:'Sito',en:'Website'}))+'</a>':'')+'</div></div>';
   }
   function map(n){
     var c=n.center, W=320, R=W/2-14, k=R/n.radius_km, col={in_stock_verified:'#30d158',check_store:'#ff9f0a',potential_retailer:'#0a84ff',out_of_stock:'#ff453a',unknown:'#8e8e93'};
@@ -12755,6 +12788,8 @@ window.__ivxLogo='data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAggAAADvCAYAAACX
   }
   function act(a,kind,i){
     if(a==='retry'){ openSheet(st.item.id); return; }
+    if(a==='tab-near'){ st.tab='near'; draw(); return; }
+    if(a==='wider'){ st.near.radius=150; if(st.near.loc) searchNear(st.near.loc); return; }
     if(a==='refresh'){ st.loading=true; draw(); run(st.item,{sections:['best','similar'],refresh:true}).then(function(r){ st.res=r; st.loading=false; draw(); },function(e){ st.err=String(e); st.loading=false; draw(); }); return; }
     if(a==='geo'){
       if(!navigator.geolocation){ var pl=document.getElementById('vcPlace'); if(pl) pl.focus(); return; }
