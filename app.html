@@ -2319,6 +2319,100 @@ html:root[data-ui="ivault"] #authGuestBtn:is([style*="d4b062"],[style*="212, 176
 @media (prefers-reduced-motion:reduce){.vc-card{animation:none}.vc-skel{animation:none}.vc-chip.busy::before{animation:none}.vc-btn:active{transform:none}}
 </style>
 <!-- VC:END -->
+<!-- VG:START -->
+<style id="vg-app">
+/* Vault Groceries — client layer styles (removable; injected between <!-- VG:START/END --> by client/inject-groceries.py).
+   Uses the iVault tokens (tokens.css): --bg, --s1, --s2, --t1, --t2, --t3, --accent, --line … with safe fallbacks. */
+#vgOv{position:fixed;inset:0;z-index:9600;background:var(--bg,#0b0b0c);color:var(--t1,#f4f4f5);display:none;flex-direction:column;font-family:inherit;
+  padding-top:env(safe-area-inset-top,0);padding-bottom:env(safe-area-inset-bottom,0)}
+#vgOv.on{display:flex}
+#vgOv *{box-sizing:border-box}
+.vg-hdr{display:flex;align-items:center;gap:10px;padding:12px 16px 8px;border-bottom:1px solid var(--line,rgba(255,255,255,.08))}
+.vg-hdr h2{font-size:20px;font-weight:700;margin:0;flex:1;letter-spacing:-.01em;display:flex;align-items:center;gap:8px}
+.vg-ib{width:38px;height:38px;border-radius:12px;border:1px solid var(--line,rgba(255,255,255,.1));background:var(--s1,rgba(255,255,255,.04));color:inherit;display:inline-flex;align-items:center;justify-content:center;cursor:pointer;flex-shrink:0}
+.vg-ib:focus-visible,.vg-btn:focus-visible,.vg-tab:focus-visible,.vg-row:focus-visible{outline:2px solid var(--accent,#7c8cff);outline-offset:2px}
+.vg-tabs{display:flex;gap:6px;padding:8px 16px;overflow-x:auto;scrollbar-width:none;border-bottom:1px solid var(--line,rgba(255,255,255,.06))}
+.vg-tabs::-webkit-scrollbar{display:none}
+.vg-tab{flex-shrink:0;padding:7px 12px;border-radius:999px;border:1px solid var(--line,rgba(255,255,255,.1));background:transparent;color:var(--t2,#a1a1aa);font:inherit;font-size:13px;cursor:pointer;white-space:nowrap}
+.vg-tab.on{background:var(--t1,#f4f4f5);color:var(--bg,#0b0b0c);border-color:transparent;font-weight:600}
+.vg-body{flex:1;overflow-y:auto;-webkit-overflow-scrolling:touch;padding:12px 16px 120px}
+.vg-cart{display:flex;align-items:center;gap:14px;padding:14px;border-radius:18px;background:var(--s1,rgba(255,255,255,.04));border:1px solid var(--line,rgba(255,255,255,.08));margin-bottom:12px}
+.vg-cart svg{flex-shrink:0;overflow:visible}
+.vg-cart .vg-tot{flex:1;min-width:0}
+.vg-tot b{display:block;font-size:22px;font-weight:700;letter-spacing:-.02em}
+.vg-tot span{font-size:12.5px;color:var(--t2,#a1a1aa)}
+.vg-budget{height:6px;border-radius:6px;background:var(--s2,rgba(255,255,255,.08));overflow:hidden;margin-top:8px}
+.vg-budget i{display:block;height:100%;background:var(--accent,#7c8cff);border-radius:6px;transition:width .4s}
+.vg-budget.over i{background:#ef4444}
+.vg-add{display:flex;gap:8px;margin-bottom:10px}
+.vg-in{flex:1;min-width:0;height:44px;border-radius:14px;border:1px solid var(--line,rgba(255,255,255,.12));background:var(--s1,rgba(255,255,255,.04));color:inherit;font:inherit;font-size:15px;padding:0 14px}
+.vg-in::placeholder{color:var(--t3,#71717a)}
+.vg-btn{height:44px;padding:0 14px;border-radius:14px;border:1px solid var(--line,rgba(255,255,255,.12));background:var(--s1,rgba(255,255,255,.05));color:inherit;font:inherit;font-size:14px;font-weight:600;cursor:pointer;display:inline-flex;align-items:center;gap:6px;white-space:nowrap}
+.vg-btn.pri{background:var(--t1,#f4f4f5);color:var(--bg,#0b0b0c);border-color:transparent}
+.vg-btn.sm{height:34px;padding:0 11px;font-size:13px;border-radius:11px}
+.vg-btn[disabled]{opacity:.45;cursor:default}
+.vg-sug{border:1px solid var(--line,rgba(255,255,255,.1));border-radius:16px;overflow:hidden;margin-bottom:12px;background:var(--s1,rgba(255,255,255,.03))}
+.vg-row{display:flex;align-items:center;gap:12px;padding:10px 12px;border-bottom:1px solid var(--line,rgba(255,255,255,.06));cursor:pointer;background:transparent;width:100%;text-align:left;color:inherit;font:inherit}
+.vg-row:last-child{border-bottom:0}
+.vg-thumb{width:44px;height:44px;border-radius:10px;background:var(--s2,rgba(255,255,255,.06));object-fit:contain;flex-shrink:0;display:flex;align-items:center;justify-content:center;color:var(--t3,#71717a)}
+.vg-row .vg-t{flex:1;min-width:0}
+.vg-t b{display:block;font-weight:600;font-size:14.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.vg-t span{display:block;font-size:12.5px;color:var(--t2,#a1a1aa);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.vg-cat{font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--t3,#71717a);margin:16px 2px 6px}
+.vg-item{display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:14px;background:var(--s1,rgba(255,255,255,.035));border:1px solid var(--line,rgba(255,255,255,.07));margin-bottom:6px;transition:opacity .25s,transform .25s}
+.vg-item.done{opacity:.5}
+.vg-item.done .vg-t b{text-decoration:line-through}
+.vg-chk{width:26px;height:26px;border-radius:50%;border:2px solid var(--t3,#71717a);background:transparent;flex-shrink:0;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;color:var(--bg,#0b0b0c)}
+.vg-item.done .vg-chk{background:var(--accent,#7c8cff);border-color:var(--accent,#7c8cff)}
+.vg-q{display:inline-flex;align-items:center;border:1px solid var(--line,rgba(255,255,255,.1));border-radius:10px;overflow:hidden;flex-shrink:0}
+.vg-q button{width:30px;height:30px;border:0;background:transparent;color:inherit;font-size:17px;cursor:pointer}
+.vg-q span{min-width:24px;text-align:center;font-size:14px;font-weight:600}
+.vg-t span.vg-badge,.vg-badge{display:inline-block;width:auto;font-size:11px;font-weight:600;padding:2px 7px;border-radius:999px;background:var(--s2,rgba(255,255,255,.08));color:var(--t2,#a1a1aa);margin:0 4px 0 0;vertical-align:1px}
+.vg-badge.gen{background:rgba(250,204,21,.14);color:#eab308}
+.vg-badge.ok{background:rgba(34,197,94,.14);color:#22c55e}
+.vg-badge.warn{background:rgba(239,68,68,.12);color:#ef4444}
+.vg-badge.est{background:rgba(124,140,255,.15);color:var(--accent,#7c8cff)}
+.vg-card{padding:14px;border-radius:16px;background:var(--s1,rgba(255,255,255,.04));border:1px solid var(--line,rgba(255,255,255,.08));margin-bottom:10px}
+.vg-card h3{margin:0 0 6px;font-size:15px}
+.vg-card p{margin:4px 0;font-size:13.5px;color:var(--t2,#a1a1aa);line-height:1.45}
+.vg-note{font-size:12.5px;color:var(--t2,#a1a1aa);line-height:1.5;padding:10px 12px;border-radius:12px;background:var(--s1,rgba(255,255,255,.03));border:1px dashed var(--line,rgba(255,255,255,.12));margin:10px 0}
+.vg-empty{text-align:center;padding:36px 12px;color:var(--t2,#a1a1aa);font-size:14px;line-height:1.5}
+.vg-seg{display:flex;gap:6px;flex-wrap:wrap;margin:6px 0 10px}
+.vg-seg button{padding:7px 11px;border-radius:10px;border:1px solid var(--line,rgba(255,255,255,.12));background:transparent;color:var(--t2,#a1a1aa);font:inherit;font-size:13px;cursor:pointer}
+.vg-seg button.on{background:var(--s2,rgba(255,255,255,.1));color:var(--t1,#f4f4f5);border-color:var(--t3,#71717a)}
+.vg-store{display:flex;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid var(--line,rgba(255,255,255,.06))}
+.vg-store:last-child{border-bottom:0}
+.vg-store .vg-t,.vg-item .vg-t{flex:1;min-width:0}
+.vg-store a{color:var(--accent,#7c8cff);font-size:13px;text-decoration:none;font-weight:600}
+.vg-price{font-weight:700;font-size:15px;white-space:nowrap}
+.vg-foot{position:absolute;left:0;right:0;bottom:0;padding:10px 16px calc(10px + env(safe-area-inset-bottom,0));background:linear-gradient(to top,var(--bg,#0b0b0c) 70%,transparent);display:flex;gap:8px}
+.vg-foot .vg-btn{flex:1;justify-content:center}
+.vg-sheet{position:fixed;left:0;right:0;bottom:0;z-index:9700;max-height:88vh;overflow-y:auto;background:var(--bg,#0b0b0c);border-top-left-radius:22px;border-top-right-radius:22px;border:1px solid var(--line,rgba(255,255,255,.1));padding:16px 16px calc(20px + env(safe-area-inset-bottom,0));box-shadow:0 -20px 60px rgba(0,0,0,.45)}
+.vg-sheet h3{margin:0 0 10px;font-size:17px}
+.vg-scrim{position:fixed;inset:0;z-index:9650;background:rgba(0,0,0,.45)}
+.vg-field{display:flex;flex-direction:column;gap:4px;margin-bottom:10px;font-size:12.5px;color:var(--t2,#a1a1aa)}
+.vg-field .vg-in{height:40px;font-size:14px}
+#vgScanV{width:100%;max-height:46vh;border-radius:16px;background:#000;object-fit:cover}
+/* Shopping Mode: big, high-contrast, one hand */
+#vgOv.shop .vg-item{padding:16px 14px;border-radius:16px}
+#vgOv.shop .vg-t b{font-size:18px;white-space:normal}
+#vgOv.shop .vg-chk{width:38px;height:38px}
+#vgOv.shop .vg-tabs,#vgOv.shop .vg-add,#vgOv.shop .vg-q{display:none}
+/* compact mode for long lists */
+#vgOv.compact .vg-item{padding:6px 10px;margin-bottom:3px;border-radius:10px}
+#vgOv.compact .vg-thumb{width:30px;height:30px}
+#vgOv.compact .vg-t span{display:none}
+/* animated cart (SVG): items drop in; disabled with reduced motion */
+.vg-cart-svg .vg-drop{animation:vgDrop .55s cubic-bezier(.2,.8,.3,1.2) both}
+@keyframes vgDrop{0%{transform:translateY(-26px) scale(.6);opacity:0}70%{opacity:1}100%{transform:translateY(0) scale(1);opacity:1}}
+.vg-cart-svg.bump{animation:vgBump .35s ease}
+@keyframes vgBump{50%{transform:translateY(2px) rotate(-3deg)}}
+@media (prefers-reduced-motion:reduce){.vg-cart-svg .vg-drop,.vg-cart-svg.bump{animation:none}.vg-item{transition:none}}
+[data-theme="light"] #vgOv,body.light #vgOv{--line:rgba(0,0,0,.09)}
+.vg-sbbtn{display:flex !important;align-items:center;gap:8px}
+@media (min-width:900px){.vg-body{max-width:760px;margin:0 auto;width:100%}.vg-sheet{max-width:560px;margin:0 auto;left:50%;transform:translateX(-50%);border-radius:22px;bottom:24px}}
+</style>
+<!-- VG:END -->
 </head>
 <body>
 <div id="bootLoader" style="position:fixed;inset:0;z-index:99999;background:var(--bg,#0a0a0a);display:flex;align-items:center;justify-content:center;transition:opacity .25s">
@@ -3710,7 +3804,7 @@ const SUPABASE_ANON_KEY='eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYm
 let _sb=null,_sbUser=null,_sbPlan='free';
 // Bump this on every web release AND set the same value in /version.json so open
 // tabs get an "Aggiorna" button instead of silently running stale code.
-const APP_BUILD='2026.12.11-labs124';
+const APP_BUILD='2026.12.11-groceries125';
 // Set this to the "Last updated" date on the Terms/Privacy pages. Bump BOTH together
 // whenever the policies change materially → logged-in users are prompted to re-accept,
 // and their acceptance (version + timestamp) is recorded server-side (accept_policy RPC).
@@ -12871,5 +12965,427 @@ window.__ivxLogo='data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAggAAADvCAYAAACX
 })();
 </script>
 <!-- VCJS:END -->
+<!-- VGJS:START -->
+<script id="vg-app-js">
+// Vault Groceries — client layer (removable; injected between <!-- VGJS:START/END --> by client/inject-groceries.py).
+// INERT unless enabled: https://vaultwishlist.com/groceries.json {"mode":"admins"|"all"}; the groceries edge function
+// enforces the same flag server-side. Lists live on the device first (work offline) and are private; a list goes to the
+// server only when the user shares it (members by invite link only). Location: one-shot, only on tap, never stored.
+// Prices/products come only from the server (Open Food Facts, Open Prices, OpenStreetMap, voluntary Vault reports):
+// nothing is invented here — a missing price is shown as missing.
+(function(){
+  'use strict';
+  var REMOTE_KEY='vault_groceries_remote', STORE_KEY='vault_groceries_v1', PREF_KEY='vault_groceries_prefs';
+  function mode(){ try{ return localStorage.getItem(REMOTE_KEY)||'off'; }catch(e){ return 'off'; } }
+  function isAdmin(){ try{ return typeof _isOpsAdmin==='function' && _isOpsAdmin(); }catch(e){ return false; } }
+  function signedIn(){ try{ return typeof _sbUser!=='undefined' && !!_sbUser; }catch(e){ return false; } }
+  function enabled(){ var m=mode(); return signedIn() && (m==='all' || (m==='admins' && isAdmin())); }
+  function lang(){ try{ return (S.lang||'it').slice(0,2); }catch(e){ return 'it'; } }
+  function L(m){ var l=lang(); return m[l]||m.en||m.it; }
+  function esc(s){ return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];}); }
+  function httpsUrl(u){ return /^https:\/\//i.test(String(u||''))?String(u):''; }
+  function money(v,c){ if(v==null||isNaN(v)) return '—'; try{ return new Intl.NumberFormat(lang(),{style:'currency',currency:c||'EUR'}).format(v); }catch(e){ return (+v).toFixed(2)+' '+(c||'EUR'); } }
+  function uid(){ return 'g'+Date.now().toString(36)+Math.random().toString(36).slice(2,8); }
+  function now(){ return new Date().toISOString(); }
+  function reduced(){ try{ return matchMedia('(prefers-reduced-motion: reduce)').matches; }catch(e){ return false; } }
+  function toast(m){ try{ showToast(m); }catch(e){} }
+  var CART='<svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1.5 2h2l1.6 8.1a1 1 0 0 0 1 .8h6.1a1 1 0 0 0 1-.8L14.5 5H4.3"/><circle cx="6.5" cy="13.4" r="1"/><circle cx="12" cy="13.4" r="1"/><path d="M7 7.6h4.6"/></svg>';
+  var I={ back:'<svg width="18" height="18" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M10 3 5 8l5 5"/></svg>',
+    scan:'<svg width="18" height="18" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M2 5V3a1 1 0 0 1 1-1h2M11 2h2a1 1 0 0 1 1 1v2M14 11v2a1 1 0 0 1-1 1h-2M5 14H3a1 1 0 0 1-1-1v-2M4.5 5v6M6.5 5v6M8.5 5v6M11.5 5v6"/></svg>',
+    share:'<svg width="17" height="17" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M8 10V2M5 5l3-3 3 3M3 9v4a1 1 0 0 0 1 1h8a1 1 0 0 0 1-1V9"/></svg>',
+    rows:'<svg width="17" height="17" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M3 4h10M3 8h10M3 12h10"/></svg>',
+    check:'<svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m3.5 8.5 3 3 6-7"/></svg>',
+    pin:'<svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M8 14s5-4.3 5-8A5 5 0 0 0 3 6c0 3.7 5 8 5 8Z"/><circle cx="8" cy="6" r="1.7"/></svg>' };
+
+  // ── local state (offline-first) ───────────────────────────────────────────────────────────────────────────────
+  function load(){ try{ var s=JSON.parse(localStorage.getItem(STORE_KEY)||'null'); if(s&&Array.isArray(s.lists)&&s.lists.length) return s; }catch(e){} return { lists:[{ id:uid(), name:L({it:'Spesa',en:'Groceries',es:'Compra',fr:'Courses',de:'Einkauf'}), items:[], budget:null, sessions:[], shared_id:null }], active:0 }; }
+  var st=load(), prefs=(function(){ try{ return JSON.parse(localStorage.getItem(PREF_KEY)||'{}')||{}; }catch(e){ return {}; } })();
+  prefs.avoid=prefs.avoid||[]; prefs.radius=prefs.radius||5; prefs.mode=prefs.mode||'cheapest';
+  function save(){ try{ localStorage.setItem(STORE_KEY,JSON.stringify(st)); }catch(e){ toast(L({it:'Memoria piena: lista non salvata',en:'Storage full: list not saved'})); } }
+  function savePrefs(){ try{ localStorage.setItem(PREF_KEY,JSON.stringify(prefs)); }catch(e){} }
+  function list(){ if(!st.lists[st.active]) st.active=0; return st.lists[st.active]; }
+  var ui={ tab:'list', compact:false, shop:false, sug:[], q:'', loc:null, locLabel:'', plan:null, stores:null, busy:'', status:null, lastAdded:null };
+
+  // ── API ───────────────────────────────────────────────────────────────────────────────────────────────────────
+  function within(p,ms,code){ return new Promise(function(res,rej){ var t=setTimeout(function(){ rej(code); },ms); Promise.resolve(p).then(function(v){ clearTimeout(t); res(v); },function(e){ clearTimeout(t); rej(e); }); }); }
+  function token(){ return within(_sb.auth.getSession(),10000,'auth_timeout').then(function(r){ var s=r&&r.data&&r.data.session; if(!s) throw 'auth';
+    if(s.expires_at && s.expires_at*1000-Date.now()<60000) return within(_sb.auth.refreshSession(),10000,'auth_timeout').then(function(x){ var n=x&&x.data&&x.data.session; if(!n) throw 'auth'; return n.access_token; });
+    return s.access_token; }); }
+  function api(body){
+    if(!navigator.onLine) return Promise.reject('offline');
+    return token().then(function(tk){ return within(_sb.functions.invoke('groceries',{body:body,headers:{Authorization:'Bearer '+tk}}),30000,'timeout'); }).then(function(r){
+      var d=r&&r.data; if(d&&d.ok) return d;
+      if(!d&&r&&r.error&&r.error.context&&r.error.context.json) return r.error.context.json().then(function(j){ throw (j&&j.error)||'network'; },function(){ throw 'network'; });
+      throw (d&&d.error)||'network';
+    });
+  }
+  function errMsg(e){ return ({offline:L({it:'Sei offline: la lista funziona, la ricerca no.',en:'You are offline: the list works, search does not.'}),busy:L({it:'Servizio molto richiesto, riprova tra poco.',en:'Busy, try again shortly.'}),
+    source_unavailable:L({it:'Una fonte dati non risponde, riprova tra poco.',en:'A data source is not responding, try again shortly.'}),rate_limited:L({it:'Troppe richieste, aspetta un momento.',en:'Too many requests, wait a moment.'}),
+    disabled:L({it:'Spesa non è ancora attiva per il tuo account.',en:'Groceries is not enabled for your account yet.'})})[e]||L({it:'Qualcosa non ha funzionato.',en:'Something went wrong.'}); }
+
+  // ── overlay ─────────────────────────────────────────────────────────────────────────────────────────────────────
+  var ov=null;
+  function open(){
+    if(!enabled()) return;
+    if(!ov){ ov=document.createElement('div'); ov.id='vgOv'; ov.setAttribute('role','dialog'); ov.setAttribute('aria-modal','true'); ov.setAttribute('aria-label',L({it:'Spesa',en:'Groceries'})); document.body.appendChild(ov);
+      ov.addEventListener('click',onClick); ov.addEventListener('input',onInput); ov.addEventListener('keydown',onKey); ov.addEventListener('change',onChange); }
+    ov.classList.add('on'); try{ document.body.style.overflow='hidden'; }catch(e){}
+    render(); if(!ui.status) api({action:'status'}).then(function(s){ ui.status=s; render(); }).catch(function(){});
+    setTimeout(function(){ var i=document.getElementById('vgIn'); if(i&&innerWidth>700) i.focus(); },50);
+  }
+  function close(){ if(ov){ ov.classList.remove('on'); ov.classList.remove('shop'); ui.shop=false; } stopScan(); closeSheet(); try{ document.body.style.overflow=''; }catch(e){} }
+  window.vgOpen=open;
+
+  function cartSVG(n){
+    var k=Math.min(n,12), out='', cols=['#f97316','#22c55e','#eab308','#3b82f6','#ec4899','#a855f7','#14b8a6','#ef4444'];
+    for(var i=0;i<k;i++){ var x=22+(i%4)*11, y=30-Math.floor(i/4)*8, last=(i===k-1&&ui.lastAdded&&Date.now()-ui.lastAdded<1500&&!reduced());
+      out+='<rect class="'+(last?'vg-drop':'')+'" x="'+x+'" y="'+y+'" width="9" height="8" rx="2.4" fill="'+cols[i%cols.length]+'" opacity=".92"/>'; }
+    return '<svg class="vg-cart-svg" width="72" height="58" viewBox="0 0 72 58" aria-hidden="true">'+out+
+      '<path d="M4 8h8l7 30a3 3 0 0 0 3 2.3h33a3 3 0 0 0 2.9-2.2L64 16H15" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>'+
+      '<circle cx="25" cy="50" r="4" fill="currentColor"/><circle cx="54" cy="50" r="4" fill="currentColor"/>'+
+      (n?'<circle cx="62" cy="9" r="8.5" fill="var(--accent,#7c8cff)"/><text x="62" y="12.5" text-anchor="middle" font-size="10" font-weight="700" fill="#fff">'+(n>99?'99+':n)+'</text>':'')+'</svg>';
+  }
+  function known(it){ return it.price!=null?+it.price*(+it.qty||1):null; }
+  function totals(){ var l=list(), est=0, n=0, unknown=0, paid=0;
+    l.items.forEach(function(it){ var k=known(it); if(k!=null){ est+=k; n++; } else unknown++; if(it.paid!=null) paid+=+it.paid; });
+    return { est:Math.round(est*100)/100, priced:n, unknown:unknown, paid:Math.round(paid*100)/100, count:l.items.length, left:l.items.filter(function(i){ return !i.checked; }).length }; }
+
+  function header(){
+    var l=list();
+    return '<div class="vg-hdr"><button class="vg-ib" data-a="close" aria-label="'+esc(L({it:'Chiudi',en:'Close'}))+'">'+I.back+'</button>'+
+      '<h2>'+CART+'<span>'+esc(ui.shop?L({it:'Modalità spesa',en:'Shopping mode'}):l.name)+'</span></h2>'+
+      (ui.shop?'':'<button class="vg-ib" data-a="compact" aria-pressed="'+ui.compact+'" aria-label="'+esc(L({it:'Vista compatta',en:'Compact view'}))+'">'+I.rows+'</button>'+
+      '<button class="vg-ib" data-a="share" aria-label="'+esc(L({it:'Condividi lista',en:'Share list'}))+'">'+I.share+'</button>')+'</div>'+
+      (ui.shop?'':'<div class="vg-tabs" role="tablist">'+[['list',L({it:'Lista',en:'List'})],['compare',L({it:'Confronta',en:'Compare'})],['stores',L({it:'Supermercati',en:'Stores'})],['budget',L({it:'Budget',en:'Budget'})],['savings',L({it:'Risparmi',en:'Savings'})],['lists',L({it:'Le mie liste',en:'My lists'})]].map(function(t){
+        return '<button class="vg-tab'+(ui.tab===t[0]?' on':'')+'" role="tab" aria-selected="'+(ui.tab===t[0])+'" data-tab="'+t[0]+'">'+esc(t[1])+'</button>'; }).join('')+'</div>');
+  }
+  function render(){
+    if(!ov) return;
+    ov.classList.toggle('compact',ui.compact); ov.classList.toggle('shop',ui.shop);
+    var body=ui.shop?shopView():({list:listView,compare:compareView,stores:storesView,budget:budgetView,savings:savingsView,lists:listsView}[ui.tab]||listView)();
+    var y=(document.querySelector('#vgOv .vg-body')||{}).scrollTop||0;
+    ov.innerHTML=header()+'<div class="vg-body">'+body+'</div>'+footer();
+    var b=document.querySelector('#vgOv .vg-body'); if(b) b.scrollTop=y;
+  }
+  function footer(){
+    if(ui.shop) return '<div class="vg-foot"><button class="vg-btn pri" data-a="endshop">'+esc(L({it:'Fine spesa',en:'Finish'}))+'</button></div>';
+    if(ui.tab!=='list'||!list().items.length) return '';
+    return '<div class="vg-foot"><button class="vg-btn" data-a="tab-compare">'+esc(L({it:'Confronta prezzi',en:'Compare prices'}))+'</button><button class="vg-btn pri" data-a="shop">'+esc(L({it:'Vai a fare la spesa',en:'Start shopping'}))+'</button></div>';
+  }
+
+  // ── List ──────────────────────────────────────────────────────────────────────────────────────────────────────
+  function cartCard(){
+    var t=totals(), l=list(), b=+l.budget||0, pct=b?Math.min(100,Math.round(t.est/b*100)):0;
+    return '<div class="vg-cart">'+cartSVG(t.count)+'<div class="vg-tot"><b>'+(t.priced?money(t.est):esc(t.count+' '+(t.count===1?L({it:'articolo',en:'item'}):L({it:'articoli',en:'items'}))))+'</b><span>'+
+      esc(t.priced?L({it:'stima su ',en:'estimate on '})+t.priced+'/'+t.count+' '+L({it:'articoli con prezzo',en:'priced items'}):L({it:'Nessun prezzo ancora: confronta per stimare il totale',en:'No prices yet: compare to estimate'}))+'</span>'+
+      (b?'<div class="vg-budget'+(t.est>b?' over':'')+'" role="progressbar" aria-valuenow="'+pct+'" aria-valuemin="0" aria-valuemax="100" aria-label="Budget"><i style="width:'+pct+'%"></i></div><span>'+esc(L({it:'Budget ',en:'Budget '})+money(b))+'</span>':'')+'</div></div>';
+  }
+  function listView(){
+    var l=list();
+    var h=cartCard()+'<div class="vg-add"><input id="vgIn" class="vg-in" type="search" enterkeyhint="done" autocomplete="off" aria-label="'+esc(L({it:'Aggiungi prodotto',en:'Add product'}))+'" placeholder="'+esc(L({it:'Aggiungi… es. latte, 2 kg di mele',en:'Add… e.g. milk, 2 kg apples'}))+'" value="'+esc(ui.q)+'"><button class="vg-ib" data-a="scan" aria-label="'+esc(L({it:'Scansiona codice a barre',en:'Scan barcode'}))+'">'+I.scan+'</button></div>';
+    if(ui.q.trim().length>=2){
+      h+='<div class="vg-sug" role="listbox">'+'<button class="vg-row" data-a="addgen" role="option"><span class="vg-thumb">+</span><span class="vg-t"><b>'+esc(ui.q.trim())+'</b><span>'+esc(L({it:'Aggiungi come articolo generico (qualsiasi marca)',en:'Add as a generic item (any brand)'}))+'</span></span></button>'+
+        (ui.busy==='search'?'<div class="vg-row" aria-live="polite"><span class="vg-t"><span>'+esc(L({it:'Cerco nei prodotti reali…',en:'Searching real products…'}))+'</span></span></div>':'')+
+        ui.sug.slice(0,8).map(function(p,i){ return '<button class="vg-row" data-a="addp" data-i="'+i+'" role="option">'+(httpsUrl(p.image_url)?'<img class="vg-thumb" loading="lazy" decoding="async" referrerpolicy="no-referrer" alt="" src="'+esc(p.image_url)+'">':'<span class="vg-thumb">'+CART+'</span>')+
+          '<span class="vg-t"><b>'+esc(p.name)+'</b><span>'+esc([p.brand,p.quantity].filter(Boolean).join(' · ')||L({it:'formato non indicato',en:'size not stated'}))+'</span></span></button>'; }).join('')+'</div>'+
+        (ui.sug.length?'<div class="vg-note">'+esc(L({it:'Prodotti da Open Food Facts (database aperto, ODbL). Le immagini sono quelle pubblicate su Open Food Facts.',en:'Products from Open Food Facts (open database, ODbL).'}))+'</div>':'');
+    }
+    if(!l.items.length) return h+'<div class="vg-empty">'+esc(L({it:'La lista è vuota. Scrivi cosa ti serve, anche a frase intera: «due litri di latte, sei uova e il pane».',en:'Your list is empty. Type what you need, even a full sentence: “two litres of milk, six eggs and bread”.'}))+'</div>';
+    var groups={}; l.items.forEach(function(it){ var c=it.checked?'~':(it.category||L({it:'Altro',en:'Other'})); (groups[c]=groups[c]||[]).push(it); });
+    Object.keys(groups).sort().forEach(function(c){ h+='<div class="vg-cat">'+esc(c==='~'?L({it:'Nel carrello',en:'In the cart'}):c)+'</div>'+groups[c].map(itemRow).join(''); });
+    return h;
+  }
+  function itemRow(it){
+    var sub=[]; if(it.kind==='generic') sub.push('<span class="vg-badge gen">'+esc(L({it:'Generico',en:'Generic'}))+'</span>'); else { if(it.brand) sub.push(esc(it.brand)); if(it.quantity) sub.push(esc(it.quantity)); }
+    if(it.keep_brand) sub.push('<span class="vg-badge">'+esc(L({it:'solo questa marca',en:'this brand only'}))+'</span>');
+    if(it.price!=null) sub.push('<span class="vg-badge '+(it.price_status==='recent'||it.price_status==='verified'?'ok':'est')+'">'+esc(money(it.price)+' · '+statusLabel(it.price_status))+'</span>');
+    if(it.max_price!=null) sub.push(esc('max '+money(it.max_price)));
+    if(it.note) sub.push(esc(it.note));
+    return '<div class="vg-item'+(it.checked?' done':'')+'"><button class="vg-chk" data-a="chk" data-id="'+esc(it.id)+'" aria-pressed="'+!!it.checked+'" aria-label="'+esc((it.checked?L({it:'Togli dal carrello: ',en:'Uncheck: '}):L({it:'Nel carrello: ',en:'Check: '}))+it.text)+'">'+(it.checked?I.check:'')+'</button>'+
+      (httpsUrl(it.image)&&!ui.compact?'<img class="vg-thumb" loading="lazy" decoding="async" referrerpolicy="no-referrer" alt="" src="'+esc(it.image)+'">':'')+
+      '<button class="vg-t" data-a="item" data-id="'+esc(it.id)+'" style="background:none;border:0;color:inherit;text-align:left;font:inherit;padding:0;cursor:pointer"><b>'+esc(it.text)+'</b><span>'+sub.join(' · ')+'</span></button>'+
+      '<span class="vg-q"><button data-a="dec" data-id="'+esc(it.id)+'" aria-label="−">−</button><span>'+esc(fmtQty(it))+'</span><button data-a="inc" data-id="'+esc(it.id)+'" aria-label="+">+</button></span></div>';
+  }
+  function fmtQty(it){ var q=+it.qty||1; return (q%1?q.toFixed(1):q)+(it.unit&&['kg','l','g','ml','hg','cl'].indexOf(it.unit)>=0?' '+it.unit:''); }
+  function statusLabel(s){ return ({verified:L({it:'verificato',en:'verified'}),recent:L({it:'segnalato di recente',en:'recently reported'}),estimated:L({it:'stima',en:'estimate'}),outdated:L({it:'non aggiornato',en:'outdated'}),unknown:L({it:'sconosciuto',en:'unknown'})})[s]||L({it:'sconosciuto',en:'unknown'}); }
+
+  var sugT=0, sugSeq=0;
+  function suggest(){ clearTimeout(sugT); var q=ui.q.trim(); if(q.length<2){ ui.sug=[]; return; }
+    sugT=setTimeout(function(){ var my=++sugSeq; ui.busy='search'; renderSug(); api({action:'search',q:q.slice(0,100),country:'IT',locale:lang()==='it'?'it':'en'}).then(function(r){ if(my!==sugSeq) return; ui.sug=r.products||[]; ui.busy=''; renderSug(); },function(e){ if(my!==sugSeq) return; ui.busy=''; ui.sug=[]; renderSug(); if(e==='offline') toast(errMsg(e)); }); },280); }
+  function renderSug(){ var i=document.getElementById('vgIn'), pos=i?i.selectionStart:null; render(); var n=document.getElementById('vgIn'); if(n){ n.focus(); try{ n.setSelectionRange(pos,pos); }catch(e){} } }
+  function catOf(p){ var c=(p&&p.categories||[])[0]||''; return ({'en:dairies':L({it:'Latticini',en:'Dairy'}),'en:beverages':L({it:'Bevande',en:'Drinks'}),'en:plant-based-foods-and-beverages':L({it:'Frutta, verdura e dispensa',en:'Plant-based & pantry'}),'en:snacks':L({it:'Snack e dolci',en:'Snacks & sweets'}),'en:meats':L({it:'Carne',en:'Meat'}),'en:seafood':L({it:'Pesce',en:'Fish'}),'en:frozen-foods':L({it:'Surgelati',en:'Frozen'}),'en:breakfasts':L({it:'Colazione',en:'Breakfast'}),'en:condiments':L({it:'Condimenti',en:'Condiments'}),'en:spreads':L({it:'Creme spalmabili',en:'Spreads'})})[c]||null; }
+  function addItem(it){ var l=list(); it.id=it.id||uid(); it.updated_at=now(); l.items.unshift(it); ui.lastAdded=Date.now(); save(); queue({op:'upsert',item:it});
+    var c=document.querySelector('.vg-cart-svg'); if(c&&!reduced()){ c.classList.remove('bump'); void c.getBoundingClientRect(); c.classList.add('bump'); } }
+  function addProduct(p){ addItem({ kind:'specific', text:p.name, code:p.code, brand:p.brand||null, quantity:p.quantity||null, image:httpsUrl(p.image_url)||null, category:catOf(p), qty:1, unit:null, checked:false }); }
+  function addGeneric(text){
+    var t=text.trim(); if(!t) return;
+    if(/,|\se\s|\sand\s|\n|^\s*(mi serv|ho bisogno|i need)/i.test(t)) return api({action:'parse',text:t.slice(0,2000)}).then(function(r){
+      (r.items||[]).forEach(function(x){ addItem({ kind:'generic', text:x.text, qty:x.qty||1, unit:x.unit||null, checked:false, note:x.ambiguous?L({it:'da precisare',en:'to clarify'}):null }); });
+      toast((r.items||[]).length+' '+L({it:'articoli aggiunti',en:'items added'})); ui.q=''; ui.sug=[]; render(); },function(e){ addItem({ kind:'generic', text:t.slice(0,160), qty:1, checked:false }); ui.q=''; render(); if(e==='offline') toast(errMsg(e)); });
+    addItem({ kind:'generic', text:t.charAt(0).toUpperCase()+t.slice(1,160), qty:1, unit:null, checked:false }); ui.q=''; ui.sug=[]; render();
+  }
+  function find(id){ return list().items.find(function(i){ return i.id===id; }); }
+  function touch(it){ it.updated_at=now(); save(); queue({op:'upsert',item:it}); }
+
+  // ── item sheet: details, alternatives, prices ──────────────────────────────────────────────────────────────────
+  var sheet=null;
+  function openSheet(html){ closeSheet(); var s=document.createElement('div'); s.className='vg-scrim'; s.dataset.a='closesheet'; sheet=document.createElement('div'); sheet.className='vg-sheet'; sheet.setAttribute('role','dialog'); sheet.setAttribute('aria-modal','true'); sheet.innerHTML=html;
+    sheet.addEventListener('click',onClick); sheet.addEventListener('change',onChange); s.addEventListener('click',closeSheet); document.body.appendChild(s); document.body.appendChild(sheet); var f=sheet.querySelector('button,input'); if(f) f.focus(); }
+  function closeSheet(){ if(sheet){ sheet.remove(); sheet=null; } var s=document.querySelector('.vg-scrim'); if(s) s.remove(); }
+  function itemSheet(id){
+    var it=find(id); if(!it) return;
+    openSheet('<h3>'+esc(it.text)+'</h3>'+
+      '<label class="vg-field">'+esc(L({it:'Nota',en:'Note'}))+'<input class="vg-in" data-f="note" data-id="'+esc(id)+'" maxlength="120" value="'+esc(it.note||'')+'"></label>'+
+      '<label class="vg-field">'+esc(L({it:'Prezzo massimo',en:'Max price'}))+'<input class="vg-in" data-f="max_price" data-id="'+esc(id)+'" inputmode="decimal" value="'+esc(it.max_price==null?'':it.max_price)+'"></label>'+
+      (it.kind==='generic'?'<label class="vg-field">'+esc(L({it:'Marca preferita (facoltativa)',en:'Preferred brand (optional)'}))+'<input class="vg-in" data-f="preferred_brand" data-id="'+esc(id)+'" maxlength="60" value="'+esc(it.preferred_brand||'')+'"></label>':
+        '<label class="vg-field" style="flex-direction:row;align-items:center;gap:8px"><input type="checkbox" data-f="keep_brand" data-id="'+esc(id)+'"'+(it.keep_brand?' checked':'')+'> '+esc(L({it:'Voglio solo questa marca',en:'This brand only'}))+'</label>')+
+      '<div class="vg-seg">'+(it.code?'<button data-a="prices" data-id="'+esc(id)+'">'+esc(L({it:'Prezzi nei supermercati',en:'Store prices'}))+'</button><button data-a="alts" data-id="'+esc(id)+'">'+esc(L({it:'Alternative',en:'Alternatives'}))+'</button>':'<button data-a="pick" data-id="'+esc(id)+'">'+esc(L({it:'Scegli un prodotto preciso',en:'Pick a specific product'}))+'</button>')+
+      '<button data-a="del" data-id="'+esc(id)+'" style="color:#ef4444">'+esc(L({it:'Elimina',en:'Delete'}))+'</button></div><div id="vgSheetOut" aria-live="polite"></div>');
+  }
+  function out(h){ var o=document.getElementById('vgSheetOut'); if(o) o.innerHTML=h; }
+  function loading(t){ out('<div class="vg-note">'+esc(t)+'</div>'); }
+  function showPrices(id){
+    var it=find(id); if(!it||!it.code) return; loading(L({it:'Cerco i prezzi segnalati…',en:'Looking up reported prices…'}));
+    api({action:'compare',code:it.code,country:'IT',locale:'it',location:ui.loc,radius_km:prefs.radius}).then(function(r){
+      var h='';
+      if(!ui.loc) h+='<div class="vg-note">'+esc(L({it:'Indica la tua zona nella scheda «Supermercati» per vedere i prezzi vicino a te.',en:'Set your area in “Stores” to see nearby prices.'}))+'</div>';
+      else if(!r.nearby.length) h+='<div class="vg-note">'+esc(L({it:'Nessun prezzo segnalato per questo prodotto entro ',en:'No reported price within '})+prefs.radius+' km.')+'</div>';
+      r.nearby.forEach(function(x){ h+='<div class="vg-store"><span class="vg-t"><b>'+esc(x.store.name)+'</b><span>'+esc(x.distance_km+' km · '+x.date+' · '+statusLabel(x.status)+(x.promo&&x.promo.is_promo?' · promo':'')+' · '+(x.source==='vault_users'?L({it:'utenti Vault',en:'Vault users'}):'Open Prices'))+'</span></span><span class="vg-price">'+esc(money(x.price,x.currency))+'</span></div>'; });
+      if(r.national) h+='<div class="vg-note">'+esc(L({it:'In Italia: ',en:'In Italy: '})+r.national.reports+' '+L({it:'segnalazioni negli ultimi 120 giorni, da ',en:'reports in the last 120 days, from '})+money(r.national.min,r.national.currency)+L({it:' a ',en:' to '})+money(r.national.max,r.national.currency)+'.')+'</div>';
+      else h+='<div class="vg-note">'+esc(L({it:'Nessuna segnalazione recente in Italia per questo prodotto. I prezzi arrivano da Open Prices e dagli utenti: in Italia sono ancora pochi.',en:'No recent report in Italy for this product yet.'}))+'</div>';
+      var best=r.nearby.filter(function(x){ return x.status==='recent'||x.status==='verified'||x.status==='estimated'; })[0];
+      if(best){ it.price=best.price; it.price_status=best.status; it.price_date=best.date; touch(it); }
+      out(h);
+    },function(e){ out('<div class="vg-note">'+esc(errMsg(e))+'</div>'); });
+  }
+  function showAlts(id){
+    var it=find(id); if(!it||!it.code) return; loading(L({it:'Cerco alternative reali nella stessa categoria…',en:'Finding real alternatives…'}));
+    api({action:'alternatives',code:it.code,country:'IT',locale:'it',avoid_allergens:prefs.avoid,require_labels:[]}).then(function(r){
+      var T={exact:L({it:'Stesso prodotto',en:'Exact'}),equivalent:L({it:'Equivalente',en:'Equivalent'}),similar:L({it:'Simile',en:'Similar'}),budget:L({it:'Più economico',en:'Budget'}),unverified:L({it:'Da verificare',en:'Unverified'})};
+      var h=r.note?'<div class="vg-note">'+esc(r.note)+'</div>':'';
+      if(!r.list.length) h+='<div class="vg-note">'+esc(L({it:'Nessuna alternativa affidabile trovata.',en:'No reliable alternative found.'}))+'</div>';
+      r.list.forEach(function(a,i){ var p=a.product; h+='<div class="vg-store"><span class="vg-t"><b>'+esc(p.name)+' <span class="vg-badge '+(a.tier==='budget'?'ok':a.tier==='unverified'?'warn':'')+'">'+esc(T[a.tier]||a.tier)+'</span></b><span>'+esc([p.brand,p.quantity].filter(Boolean).join(' · ')+(a.saving!=null&&a.saving>0?' · '+L({it:'risparmio stimato ',en:'est. saving '})+money(a.saving):'')+(a.warnings.length?' · ⚠ '+a.warnings.join('; '):''))+'</span></span><button class="vg-btn sm" data-a="swap" data-id="'+esc(id)+'" data-i="'+i+'">'+esc(L({it:'Sostituisci',en:'Replace'}))+'</button></div>'; });
+      var ex=r.excluded||{}; if(ex.allergen||ex.missing_allergen_data) h+='<div class="vg-note">'+esc(L({it:'Esclusi per le tue allergie: ',en:'Excluded for your allergies: '})+(ex.allergen||0)+(ex.missing_allergen_data?L({it:' · senza dati sugli allergeni: ',en:' · without allergen data: '})+ex.missing_allergen_data:''))+'</div>';
+      ui.alts={id:id,list:r.list}; out(h);
+    },function(e){ out('<div class="vg-note">'+esc(errMsg(e))+'</div>'); });
+  }
+  function swap(id,i){ var it=find(id), a=ui.alts&&ui.alts.id===id&&ui.alts.list[i]; if(!it||!a) return; var p=a.product;
+    if(!confirm(L({it:'Sostituire «'+it.text+'» con «'+p.name+'»?',en:'Replace “'+it.text+'” with “'+p.name+'”?'}))) return;
+    it.prev={text:it.text,code:it.code,brand:it.brand}; it.text=p.name; it.code=p.code; it.brand=p.brand||null; it.quantity=p.quantity||null; it.image=httpsUrl(p.image_url)||null; it.price=null; it.price_status=null; it.kind='specific';
+    if(a.saving>0){ prefs.est_saving=(+prefs.est_saving||0)+a.saving; savePrefs(); } touch(it); closeSheet(); render(); toast(L({it:'Sostituito',en:'Replaced'})); }
+
+  // ── barcode scanner (camera only on tap; frames never leave the phone) ─────────────────────────────────────────
+  var scanStream=null, scanTimer=0;
+  function stopScan(){ clearInterval(scanTimer); if(scanStream){ scanStream.getTracks().forEach(function(t){ t.stop(); }); scanStream=null; } }
+  function scan(){
+    var manual='<label class="vg-field">'+esc(L({it:'Oppure scrivi il codice (EAN/UPC)',en:'Or type the code (EAN/UPC)'}))+'<input class="vg-in" id="vgCode" inputmode="numeric" maxlength="14" pattern="[0-9]*"></label><button class="vg-btn pri" data-a="code">'+esc(L({it:'Cerca codice',en:'Look up'}))+'</button>';
+    if(!('BarcodeDetector' in window) || !navigator.mediaDevices || !navigator.mediaDevices.getUserMedia){
+      openSheet('<h3>'+esc(L({it:'Codice a barre',en:'Barcode'}))+'</h3><div class="vg-note">'+esc(L({it:'Su questo dispositivo la lettura dalla fotocamera non è ancora disponibile.',en:'Camera scanning is not available on this device yet.'}))+'</div>'+manual); return; }
+    openSheet('<h3>'+esc(L({it:'Inquadra il codice a barre',en:'Point at the barcode'}))+'</h3><video id="vgScanV" playsinline muted></video><div id="vgSheetOut" aria-live="polite"></div>'+manual);
+    var det; try{ det=new BarcodeDetector({formats:['ean_13','ean_8','upc_a','upc_e']}); }catch(e){ return; }
+    navigator.mediaDevices.getUserMedia({video:{facingMode:'environment'},audio:false}).then(function(s){ scanStream=s; var v=document.getElementById('vgScanV'); if(!v){ stopScan(); return; } v.srcObject=s; v.play();
+      scanTimer=setInterval(function(){ if(!v.videoWidth) return; det.detect(v).then(function(r){ var c=r&&r[0]&&String(r[0].rawValue||'').replace(/\D/g,''); if(c&&c.length>=8){ stopScan(); lookup(c); } }).catch(function(){}); },350);
+    },function(){ out('<div class="vg-note">'+esc(L({it:'Permesso fotocamera negato. Puoi scrivere il codice qui sotto.',en:'Camera permission denied. Type the code below.'}))+'</div>'); });
+  }
+  function lookup(c){
+    if(!/^[0-9]{8,14}$/.test(c)) return toast(L({it:'Codice non valido',en:'Invalid code'}));
+    loading(L({it:'Cerco ',en:'Looking up '})+c+'…');
+    api({action:'product',code:c,locale:'it'}).then(function(r){ if(!r.product){ out('<div class="vg-note">'+esc(L({it:'Prodotto non presente nel database aperto. Puoi aggiungerlo come articolo generico.',en:'Not in the open database. Add it as a generic item.'}))+'</div>'); return; }
+      addProduct(r.product); closeSheet(); render(); toast(r.product.name+' ✓'); },function(e){ out('<div class="vg-note">'+esc(errMsg(e))+'</div>'); });
+  }
+
+  // ── location (one-shot) and stores ───────────────────────────────────────────────────────────────────────────
+  function radiusSeg(){ return '<div class="vg-seg" role="radiogroup" aria-label="'+esc(L({it:'Raggio',en:'Radius'}))+'">'+[1,3,5,10,25,50].map(function(r){ return '<button role="radio" aria-checked="'+(prefs.radius===r)+'" class="'+(prefs.radius===r?'on':'')+'" data-a="radius" data-r="'+r+'">'+r+' km</button>'; }).join('')+'</div>'; }
+  function locBox(){ return '<div class="vg-card"><h3>'+I.pin+' '+esc(ui.loc?L({it:'Zona: ',en:'Area: '})+(ui.locLabel||L({it:'posizione attuale',en:'current position'})):L({it:'Dove fai la spesa?',en:'Where do you shop?'}))+'</h3>'+
+    '<div class="vg-add"><input class="vg-in" id="vgCity" placeholder="'+esc(L({it:'Città o CAP',en:'City or postcode'}))+'" maxlength="80"><button class="vg-btn" data-a="city">'+esc(L({it:'Usa',en:'Use'}))+'</button></div>'+
+    '<button class="vg-btn sm" data-a="geo">'+esc(L({it:'Usa la mia posizione (solo ora)',en:'Use my location (once)'}))+'</button>'+radiusSeg()+
+    '<p>'+esc(L({it:'La posizione serve solo per questa ricerca: non viene salvata né condivisa con i supermercati.',en:'Your location is used for this search only: never stored or shared with stores.'}))+'</p></div>'; }
+  function geo(){ if(!navigator.geolocation) return toast(L({it:'Posizione non disponibile: scrivi la città',en:'Location unavailable: type your city'}));
+    ui.busy='geo'; navigator.geolocation.getCurrentPosition(function(p){ ui.loc={lat:Math.round(p.coords.latitude*1000)/1000,lng:Math.round(p.coords.longitude*1000)/1000}; ui.locLabel=''; ui.busy=''; ui.stores=null; ui.plan=null; render(); if(ui.tab==='stores') loadStores(); },
+      function(){ ui.busy=''; toast(L({it:'Permesso negato: scrivi città o CAP',en:'Permission denied: type city or postcode'})); },{enableHighAccuracy:false,timeout:10000,maximumAge:300000}); }
+  function city(){ var v=(document.getElementById('vgCity')||{}).value||''; if(v.trim().length<2) return;
+    api({action:'geocode',query:v.trim().slice(0,80),country:'IT'}).then(function(r){ if(!r.place) return toast(L({it:'Località non trovata',en:'Place not found'})); ui.loc={lat:r.place.lat,lng:r.place.lng}; ui.locLabel=r.place.label; ui.stores=null; ui.plan=null; render(); if(ui.tab==='stores') loadStores(); },function(e){ toast(errMsg(e)); }); }
+  function loadStores(){ if(!ui.loc) return; ui.busy='stores'; render();
+    api({action:'stores',location:ui.loc,radius_km:prefs.radius}).then(function(r){ ui.stores=r.stores||[]; ui.busy=''; render(); },function(e){ ui.busy=''; ui.stores=[]; render(); toast(errMsg(e)); }); }
+  function storesView(){
+    var h=locBox();
+    if(ui.busy==='stores') return h+'<div class="vg-empty" aria-live="polite">'+esc(L({it:'Cerco supermercati…',en:'Finding stores…'}))+'</div>';
+    if(ui.stores){ h+='<div class="vg-card"><h3>'+esc(ui.stores.length+' '+L({it:'negozi entro ',en:'stores within '})+prefs.radius+' km')+'</h3>'+ui.stores.slice(0,60).map(function(s){
+      return '<div class="vg-store"><span class="vg-t"><b>'+esc(s.name)+'</b><span>'+esc([s.distance_km!=null?s.distance_km+' km':'',s.address,s.hours].filter(Boolean).join(' · '))+'</span></span>'+(httpsUrl(s.directions_url)?'<a href="'+esc(s.directions_url)+'" target="_blank" rel="noopener">'+esc(L({it:'Indicazioni',en:'Directions'}))+'</a>':'')+'</div>'; }).join('')+
+      '<p>'+esc(L({it:'Fonte: OpenStreetMap (© contributori OSM, ODbL). Distanze in linea d’aria. Orari come pubblicati su OSM: verificali prima di andare.',en:'Source: OpenStreetMap (ODbL). Straight-line distances; opening hours as published on OSM.'}))+'</p></div>'; }
+    else if(ui.loc) h+='<button class="vg-btn pri" data-a="loadstores">'+esc(L({it:'Mostra supermercati',en:'Show stores'}))+'</button>';
+    return h;
+  }
+
+  // ── Compare & optimise ────────────────────────────────────────────────────────────────────────────────────────
+  function compareView(){
+    var l=list(), M={cheapest:L({it:'Più economico',en:'Cheapest'}),single:L({it:'Un solo negozio',en:'One store'}),route:L({it:'Percorso intelligente',en:'Smart route'}),my_brands:L({it:'Le mie marche',en:'My brands'})};
+    var h=locBox()+'<div class="vg-seg" role="radiogroup" aria-label="'+esc(L({it:'Modalità',en:'Mode'}))+'">'+Object.keys(M).map(function(k){ return '<button role="radio" aria-checked="'+(prefs.mode===k)+'" class="'+(prefs.mode===k?'on':'')+'" data-a="mode" data-m="'+k+'">'+esc(M[k])+'</button>'; }).join('')+'</div>'+
+      '<button class="vg-btn pri" data-a="optimize"'+(!l.items.length?' disabled':'')+'>'+esc(ui.busy==='opt'?L({it:'Calcolo…',en:'Calculating…'}):L({it:'Calcola la spesa migliore',en:'Find the best basket'}))+'</button>';
+    var p=ui.plan; if(!p) return h+'<div class="vg-note">'+esc(L({it:'Il confronto usa solo prezzi reali e recenti segnalati nei negozi della tua zona. Gli articoli generici vanno trasformati in un prodotto preciso per essere confrontati.',en:'Only real, recent prices reported in stores near you are used.'}))+'</div>';
+    var C={complete:L({it:'Confronto completo',en:'Complete'}),partial:L({it:'Confronto parziale',en:'Partial'}),insufficient:L({it:'Dati insufficienti',en:'Not enough data'})};
+    h+='<div class="vg-card"><h3>'+esc(C[p.completeness])+' · '+p.items_compared+'/'+p.items_total+' '+esc(L({it:'articoli',en:'items'}))+' ('+p.coverage_pct+'%)</h3>';
+    if(p.total!=null){ h+='<p><b style="font-size:22px;color:var(--t1)">'+esc(money(p.total))+'</b> '+esc(L({it:'per gli articoli confrontati',en:'for the compared items'}))+'</p>';
+      if(p.saving>0) h+='<p>'+esc(L({it:'Risparmio potenziale rispetto al prezzo mediano della zona: ',en:'Potential saving vs the area median: '})+money(p.saving)+' ('+p.saving_pct+'%)')+'</p>';
+      if(p.travel_cost!=null) h+='<p>'+esc(L({it:'Percorso stimato ',en:'Estimated trip '})+p.distance_km+' km · '+L({it:'costo stimato ',en:'est. cost '})+money(p.travel_cost)+(p.net_saving!=null?' · '+L({it:'risparmio netto ',en:'net saving '})+money(p.net_saving):''))+'</p>'; }
+    (p.notes||[]).forEach(function(n){ h+='<p>⚠ '+esc(n)+'</p>'; });
+    h+='</div>';
+    (p.stores||[]).forEach(function(sp){ h+='<div class="vg-card"><h3>'+esc(sp.store.name)+' · '+esc(money(sp.subtotal))+'</h3><p>'+esc([sp.store.distance_km!=null?sp.store.distance_km+' km':'',sp.store.address].filter(Boolean).join(' · '))+'</p>'+sp.items.map(function(x){ var it=find(x.id); return '<div class="vg-store"><span class="vg-t"><b>'+esc(it?it.text:x.id)+'</b><span>'+esc(x.date+' · '+statusLabel(x.status)+(x.promo?' · promo':''))+'</span></span><span class="vg-price">'+esc(money(x.price))+'</span></div>'; }).join('')+(httpsUrl(sp.store.directions_url)?'<p><a href="'+esc(sp.store.directions_url)+'" target="_blank" rel="noopener">'+esc(L({it:'Indicazioni',en:'Directions'}))+'</a></p>':'')+'</div>'; });
+    if(p.items_missing&&p.items_missing.length) h+='<div class="vg-card"><h3>'+esc(L({it:'Senza prezzo',en:'Without price'}))+' ('+p.items_missing.length+')</h3>'+p.items_missing.slice(0,40).map(function(m){ var it=find(m.id); return '<p>• '+esc((it?it.text:m.text)+' — '+m.reason)+'</p>'; }).join('')+'</div>';
+    h+='<div class="vg-note">'+esc(L({it:'Fonti: Open Prices (segnalazioni pubbliche con data e negozio), OpenStreetMap, utenti Vault. Nessun prezzo è stimato dall’intelligenza artificiale. Le classifiche non dipendono da accordi commerciali.',en:'Sources: Open Prices, OpenStreetMap, Vault users. No AI-estimated prices; rankings never depend on commercial deals.'}))+'</div>';
+    return h;
+  }
+  function optimize(){
+    var l=list(); if(!l.items.length) return; ui.busy='opt'; render();
+    var items=l.items.filter(function(i){ return !i.checked; }).slice(0,150).map(function(i){ return { id:String(i.id).slice(0,64), code:i.code&&/^[0-9]{8,14}$/.test(i.code)?i.code:null, qty:Math.min(999,Math.max(0.01,+i.qty||1)), text:String(i.text||'').slice(0,160), keep_brand:!!i.keep_brand }; });
+    if(!items.length){ ui.busy=''; render(); return toast(L({it:'Tutto già nel carrello',en:'Everything is already checked'})); }
+    api({action:'optimize',country:'IT',location:ui.loc,radius_km:prefs.radius,mode:prefs.mode,items:items}).then(function(r){ ui.plan=r.plan; ui.busy='';
+      (r.plan.stores||[]).forEach(function(sp){ sp.items.forEach(function(x){ var it=find(x.id); if(it){ it.price=Math.round(x.price/(+it.qty||1)*100)/100; it.price_status=x.status; it.price_date=x.date; } }); }); save();
+      if(r.plan.saving>0){ prefs.potential=r.plan.saving; savePrefs(); } render(); },function(e){ ui.busy=''; render(); toast(errMsg(e)); });
+  }
+
+  // ── Budget, savings, lists ───────────────────────────────────────────────────────────────────────────────────
+  function budgetView(){
+    var l=list(), t=totals(), sess=l.sessions||[], month=new Date().toISOString().slice(0,7);
+    var spent=sess.filter(function(s){ return (s.at||'').slice(0,7)===month; }).reduce(function(a,s){ return a+(+s.paid||0); },0);
+    return '<div class="vg-card"><h3>'+esc(L({it:'Budget di questa lista',en:'Budget for this list'}))+'</h3><div class="vg-add"><input class="vg-in" id="vgBudget" inputmode="decimal" value="'+esc(l.budget==null?'':l.budget)+'" placeholder="€"><button class="vg-btn" data-a="setbudget">'+esc(L({it:'Salva',en:'Save'}))+'</button></div>'+
+      '<p>'+esc(L({it:'Spesa stimata: ',en:'Estimated: '})+(t.priced?money(t.est)+' ('+t.priced+'/'+t.count+' '+L({it:'articoli con prezzo',en:'priced'})+')':L({it:'non disponibile — mancano i prezzi',en:'n/a — prices missing'})))+'</p>'+
+      (l.budget&&t.priced&&t.est>l.budget?'<p>⚠ '+esc(L({it:'La stima supera il budget di ',en:'Estimate exceeds budget by '})+money(t.est-l.budget))+'</p>':'')+'</div>'+
+      '<div class="vg-card"><h3>'+esc(L({it:'Spesa reale questo mese',en:'Actual spend this month'}))+'</h3><p><b style="font-size:20px;color:var(--t1)">'+esc(money(spent))+'</b></p><p>'+esc(L({it:'Somma degli importi che hai inserito in Modalità spesa. Stima e spesa reale restano separate.',en:'Sum of what you entered in Shopping mode; estimates and actual spend are kept separate.'}))+'</p>'+
+      sess.slice(-6).reverse().map(function(s){ return '<div class="vg-store"><span class="vg-t"><b>'+esc((s.at||'').slice(0,10))+'</b><span>'+esc(s.bought+' '+L({it:'articoli',en:'items'}))+'</span></span><span class="vg-price">'+esc(money(s.paid))+'</span></div>'; }).join('')+'</div>';
+  }
+  function savingsView(){
+    return '<div class="vg-card"><h3>'+esc(L({it:'Risparmio potenziale',en:'Potential savings'}))+'</h3><p><b style="font-size:20px;color:var(--t1)">'+esc(money(+prefs.potential||0))+'</b></p><p>'+esc(L({it:'Dall’ultimo confronto: quanto potresti risparmiare rispetto al prezzo mediano della zona.',en:'From your last comparison, vs the area median.'}))+'</p></div>'+
+      '<div class="vg-card"><h3>'+esc(L({it:'Risparmio stimato',en:'Estimated savings'}))+'</h3><p><b style="font-size:20px;color:var(--t1)">'+esc(money(+prefs.est_saving||0))+'</b></p><p>'+esc(L({it:'Dalle alternative che hai scelto, calcolato sui prezzi segnalati.',en:'From alternatives you accepted, on reported prices.'}))+'</p></div>'+
+      '<div class="vg-card"><h3>'+esc(L({it:'Risparmio verificato',en:'Verified savings'}))+'</h3><p><b style="font-size:20px;color:var(--t1)">'+esc(money(0))+'</b></p><p>'+esc(L({it:'Richiede lo scontrino: la lettura degli scontrini non è ancora attiva.',en:'Needs receipts: receipt scanning is not active yet.'}))+'</p></div>'+
+      '<div class="vg-card"><h3>'+esc(L({it:'Allergie e intolleranze',en:'Allergies'}))+'</h3><p>'+esc(L({it:'Le alternative escludono questi allergeni secondo i dati di Open Food Facts. Vault non garantisce l’idoneità di un prodotto: controlla sempre l’etichetta.',en:'Alternatives exclude these allergens per Open Food Facts data. Always check the label.'}))+'</p><div class="vg-seg">'+
+      [['en:milk',L({it:'Latte',en:'Milk'})],['en:gluten','Glutine'],['en:nuts',L({it:'Frutta a guscio',en:'Tree nuts'})],['en:peanuts',L({it:'Arachidi',en:'Peanuts'})],['en:eggs',L({it:'Uova',en:'Eggs'})],['en:soybeans',L({it:'Soia',en:'Soy'})],['en:fish',L({it:'Pesce',en:'Fish'})],['en:crustaceans',L({it:'Crostacei',en:'Crustaceans'})],['en:sesame-seeds',L({it:'Sesamo',en:'Sesame'})],['en:celery',L({it:'Sedano',en:'Celery'})],['en:mustard',L({it:'Senape',en:'Mustard'})]].map(function(a){
+        var on=prefs.avoid.indexOf(a[0])>=0; return '<button aria-pressed="'+on+'" class="'+(on?'on':'')+'" data-a="allergen" data-g="'+a[0]+'">'+esc(a[1])+'</button>'; }).join('')+'</div></div>';
+  }
+  function listsView(){
+    return st.lists.map(function(l,i){ return '<div class="vg-store"><span class="vg-t"><b>'+esc(l.name)+(l.shared_id?' <span class="vg-badge">'+esc(L({it:'condivisa',en:'shared'}))+'</span>':'')+'</b><span>'+esc(l.items.length+' '+L({it:'articoli',en:'items'}))+'</span></span>'+
+      '<button class="vg-btn sm" data-a="uselist" data-i="'+i+'">'+esc(i===st.active?'✓':L({it:'Apri',en:'Open'}))+'</button> <button class="vg-btn sm" data-a="duplist" data-i="'+i+'">'+esc(L({it:'Duplica',en:'Duplicate'}))+'</button></div>'; }).join('')+
+      '<div class="vg-add" style="margin-top:12px"><input class="vg-in" id="vgNewList" maxlength="80" placeholder="'+esc(L({it:'Nuova lista (es. Settimana, Festa…)',en:'New list (e.g. Weekly, Party…)'}))+'"><button class="vg-btn" data-a="newlist">'+esc(L({it:'Crea',en:'Create'}))+'</button></div>'+
+      (list().shared_id&&list().owner?'<div class="vg-seg"><button data-a="rotate">'+esc(L({it:'Nuovo link di invito (quello vecchio smette di funzionare)',en:'New invite link (the old one stops working)'}))+'</button></div>':'')+'<div class="vg-seg"><button data-a="renamelist">'+esc(L({it:'Rinomina lista attuale',en:'Rename current'}))+'</button><button data-a="clearchecked">'+esc(L({it:'Togli gli articoli presi',en:'Clear checked'}))+'</button>'+(st.lists.length>1?'<button data-a="dellist" style="color:#ef4444">'+esc(L({it:'Elimina lista attuale',en:'Delete current'}))+'</button>':'')+'</div>';
+  }
+
+  // ── Shopping mode (offline) ──────────────────────────────────────────────────────────────────────────────────
+  function shopView(){
+    var l=list(), t=totals(), left=l.items.filter(function(i){ return !i.checked; }), done=l.items.filter(function(i){ return i.checked; });
+    return '<div class="vg-cart">'+cartSVG(done.length)+'<div class="vg-tot"><b>'+esc(money(t.paid))+'</b><span>'+esc(L({it:'pagato finora · ',en:'paid so far · '})+left.length+' '+L({it:'da prendere',en:'left'}))+'</span></div></div>'+
+      left.map(shopRow).join('')+(done.length?'<div class="vg-cat">'+esc(L({it:'Nel carrello',en:'In the cart'}))+'</div>'+done.map(shopRow).join(''):'');
+  }
+  function shopRow(it){ return '<div class="vg-item'+(it.checked?' done':'')+'"><button class="vg-chk" data-a="chk" data-id="'+esc(it.id)+'" aria-pressed="'+!!it.checked+'" aria-label="'+esc(it.text)+'">'+(it.checked?I.check:'')+'</button><span class="vg-t"><b>'+esc(fmtQty(it)+' × '+it.text)+'</b><span>'+esc([it.brand,it.note].filter(Boolean).join(' · '))+'</span></span>'+
+    '<input class="vg-in" style="width:84px;height:38px;flex:0 0 auto" inputmode="decimal" data-f="paid" data-id="'+esc(it.id)+'" aria-label="'+esc(L({it:'Prezzo pagato',en:'Price paid'}))+'" placeholder="€" value="'+esc(it.paid==null?'':it.paid)+'"></div>'; }
+  function endShop(){
+    var l=list(), t=totals(), bought=l.items.filter(function(i){ return i.checked; }).length;
+    l.sessions=(l.sessions||[]).concat([{at:now(),paid:t.paid,bought:bought,missing:l.items.length-bought}]).slice(-50); save();
+    var contrib=ui.status&&ui.status.contributions, priced=l.items.filter(function(i){ return i.checked&&i.paid!=null&&i.code; });
+    openSheet('<h3>'+esc(L({it:'Spesa finita',en:'Done'}))+'</h3><p>'+esc(bought+' '+L({it:'articoli presi',en:'items bought'})+' · '+(l.items.length-bought)+' '+L({it:'mancanti',en:'missing'})+' · '+L({it:'totale ',en:'total '})+money(t.paid))+'</p>'+
+      (l.budget?'<p>'+esc(t.paid<=l.budget?L({it:'Dentro il budget ✓',en:'Within budget ✓'}):L({it:'Oltre il budget di ',en:'Over budget by '})+money(t.paid-l.budget))+'</p>':'')+
+      (contrib&&priced.length&&ui.stores&&ui.stores.length?'<div class="vg-note">'+esc(L({it:'Vuoi condividere in forma anonima i '+priced.length+' prezzi che hai pagato? Aiuti gli altri a risparmiare. Indica il negozio:',en:'Share the '+priced.length+' prices you paid, anonymously? Pick the store:'}))+'</div><select class="vg-in" id="vgStoreSel">'+ui.stores.slice(0,30).map(function(s,i){ return '<option value="'+i+'">'+esc(s.name+' · '+s.distance_km+' km')+'</option>'; }).join('')+'</select><div class="vg-seg"><button data-a="contribute">'+esc(L({it:'Condividi in forma anonima',en:'Share anonymously'}))+'</button></div>':'')+
+      '<div class="vg-seg"><button data-a="clearchecked">'+esc(L({it:'Togli dalla lista gli articoli presi',en:'Remove bought items'}))+'</button><button data-a="closesheet">OK</button></div>');
+    ui.shop=false; render();
+  }
+  function contribute(){
+    var l=list(), s=ui.stores[+(document.getElementById('vgStoreSel')||{}).value||0]; if(!s) return;
+    var rows=l.items.filter(function(i){ return i.checked&&i.paid!=null&&i.code; }).slice(0,100).map(function(i){ return {code:i.code,store_key:s.key,store_name:String(s.name).slice(0,120),store_lat:s.lat,store_lng:s.lng,country:'IT',price:Math.round(+i.paid/(+i.qty||1)*100)/100,currency:'EUR',is_promo:false}; }).filter(function(r){ return r.price>0&&r.price<10000; });
+    api({action:'report_prices',rows:rows}).then(function(r){ toast(L({it:'Grazie! Prezzi condivisi: ',en:'Thanks! Shared: '})+(r.accepted||0)); closeSheet(); },function(e){ toast(errMsg(e)); });
+  }
+
+  // ── sharing (server only when shared; members by invite link) ────────────────────────────────────────────────
+  var pending=[], flushT=0, chan=null;
+  function queue(op){ var l=list(); if(!l.shared_id) return; pending.push(op); clearTimeout(flushT); flushT=setTimeout(flush,600); }
+  function flush(){ var l=list(); if(!l.shared_id||!pending.length||!navigator.onLine) return; var ops=pending.splice(0,200);
+    _sb.rpc('grocery_apply',{p_list:l.shared_id,p_ops:ops}).then(function(r){ if(r.error){ pending=ops.concat(pending); } },function(){ pending=ops.concat(pending); }); }
+  function share(){
+    var l=list(); if(!signedIn()) return;
+    var link=function(){ return (typeof _publicBase==='function'?_publicBase():'https://vaultwishlist.com/app')+'#gjoin='+l.shared_id+'.'+l.invite; };
+    var go=function(){ var u=link(); try{ if(navigator.share) return navigator.share({title:l.name,url:u}).catch(function(){}); }catch(e){} try{ navigator.clipboard.writeText(u); toast(L({it:'Link copiato: chi lo apre può vedere e modificare questa lista',en:'Link copied: whoever opens it can view and edit this list'})); }catch(e){} };
+    if(l.shared_id) return go();
+    if(!confirm(L({it:'Condividere «'+l.name+'»? Chi riceve il link potrà vederla e modificarla. Le altre liste restano private.',en:'Share “'+l.name+'”? Anyone with the link can view and edit it. Other lists stay private.'}))) return;
+    _sb.from('grocery_lists').insert({name:l.name.slice(0,80),data:{items:l.items,budget:l.budget}}).select('id,invite').single().then(function(r){ if(r.error||!r.data) return toast(errMsg('network')); l.shared_id=r.data.id; l.invite=r.data.invite; l.owner=true; save(); listen(); go(); render(); },function(){ toast(errMsg('network')); });
+  }
+  function listen(){ var l=list(); if(chan){ try{ _sb.removeChannel(chan); }catch(e){} chan=null; } if(!l.shared_id) return;
+    try{ chan=_sb.channel('grocery-'+l.shared_id).on('postgres_changes',{event:'UPDATE',schema:'public',table:'grocery_lists',filter:'id=eq.'+l.shared_id},function(p){ merge(l,p.new&&p.new.data); }).subscribe(); }catch(e){} }
+  function merge(l,data){ if(!data||!Array.isArray(data.items)) return; var mine={}; l.items.forEach(function(i){ mine[i.id]=i; });
+    l.items=data.items.map(function(r){ var m=mine[r.id]; return m&&(m.updated_at||'')>(r.updated_at||'')?m:r; }); if(data.budget!==undefined) l.budget=data.budget; save(); if(ov&&ov.classList.contains('on')) render(); }
+  function join(id,code){
+    if(!/^[0-9a-f-]{36}$/i.test(id)||!/^[0-9a-f]{32}$/i.test(code||'')) return;
+    _sb.rpc('grocery_join',{p_list:id,p_invite:code}).then(function(r){ var row=r&&r.data&&r.data[0]; if(!row) return toast(L({it:'Lista non trovata',en:'List not found'}));
+      var ex=st.lists.findIndex(function(x){ return x.shared_id===row.id; }); if(ex<0){ st.lists.push({id:uid(),name:row.name,items:(row.data&&row.data.items)||[],budget:(row.data&&row.data.budget)||null,sessions:[],shared_id:row.id,invite:row.invite}); ex=st.lists.length-1; }
+      st.active=ex; save(); listen(); open(); toast(L({it:'Ti sei unito alla lista «',en:'Joined “'})+row.name+'»'); });
+  }
+
+  // ── events ──────────────────────────────────────────────────────────────────────────────────────────────────
+  function onInput(e){ if(e.target.id==='vgIn'){ ui.q=e.target.value; suggest(); if(ui.q.trim().length<2) renderSug(); } }
+  function onKey(e){ if(e.key==='Escape'){ if(sheet) closeSheet(); else close(); } if(e.key==='Enter'&&e.target.id==='vgIn'){ e.preventDefault(); addGeneric(ui.q); } if(e.key==='Enter'&&e.target.id==='vgCity'){ e.preventDefault(); city(); } }
+  function onChange(e){ var f=e.target.dataset&&e.target.dataset.f, id=e.target.dataset&&e.target.dataset.id; if(!f) return; var it=find(id); if(!it) return;
+    if(f==='keep_brand') it.keep_brand=e.target.checked; else if(f==='max_price'||f==='paid'){ var v=parseFloat(String(e.target.value).replace(',','.')); it[f]=v>=0&&v<100000?Math.round(v*100)/100:null; } else it[f]=String(e.target.value).slice(0,f==='note'?120:60)||null;
+    touch(it); if(f==='paid'&&ui.shop) render(); }
+  function onClick(e){
+    var t=e.target.closest('[data-a],[data-tab]'); if(!t) return; var a=t.dataset.a, id=t.dataset.id;
+    if(t.dataset.tab){ ui.tab=t.dataset.tab; render(); if(ui.tab==='stores'&&ui.loc&&!ui.stores) loadStores(); return; }
+    switch(a){
+      case 'close': return close();
+      case 'compact': ui.compact=!ui.compact; return render();
+      case 'share': return share();
+      case 'tab-compare': ui.tab='compare'; return render();
+      case 'shop': ui.shop=true; return render();
+      case 'endshop': return endShop();
+      case 'addgen': return addGeneric(ui.q);
+      case 'addp': { var p=ui.sug[+t.dataset.i]; if(p){ addProduct(p); ui.q=''; ui.sug=[]; render(); } return; }
+      case 'chk': { var it=find(id); if(it){ it.checked=!it.checked; touch(it); render(); } return; }
+      case 'inc': case 'dec': { var it2=find(id); if(it2){ var q=+it2.qty||1, step=it2.unit==='kg'||it2.unit==='l'?0.5:1; it2.qty=Math.max(step,Math.min(999,a==='inc'?q+step:q-step)); touch(it2); render(); } return; }
+      case 'item': return itemSheet(id);
+      case 'del': { var l=list(); l.items=l.items.filter(function(i){ return i.id!==id; }); save(); queue({op:'delete',id:id}); closeSheet(); return render(); }
+      case 'pick': { var it3=find(id); closeSheet(); ui.q=it3?it3.text+(it3.preferred_brand?' '+it3.preferred_brand:''):''; ui.tab='list'; render(); suggest(); return; }
+      case 'prices': return showPrices(id);
+      case 'alts': return showAlts(id);
+      case 'swap': return swap(id,+t.dataset.i);
+      case 'scan': return scan();
+      case 'code': return lookup(((document.getElementById('vgCode')||{}).value||'').replace(/\D/g,''));
+      case 'closesheet': stopScan(); return closeSheet();
+      case 'geo': return geo();
+      case 'city': return city();
+      case 'radius': prefs.radius=+t.dataset.r; savePrefs(); ui.stores=null; ui.plan=null; render(); if(ui.tab==='stores'&&ui.loc) loadStores(); return;
+      case 'loadstores': return loadStores();
+      case 'mode': prefs.mode=t.dataset.m; savePrefs(); ui.plan=null; return render();
+      case 'optimize': return optimize();
+      case 'setbudget': { var v=parseFloat(String((document.getElementById('vgBudget')||{}).value||'').replace(',','.')); list().budget=v>0&&v<1e6?Math.round(v*100)/100:null; save(); queue({op:'meta',budget:list().budget}); toast(L({it:'Budget salvato',en:'Budget saved'})); return render(); }
+      case 'allergen': { var g=t.dataset.g, i=prefs.avoid.indexOf(g); if(i>=0) prefs.avoid.splice(i,1); else prefs.avoid.push(g); savePrefs(); return render(); }
+      case 'uselist': st.active=+t.dataset.i; save(); listen(); ui.plan=null; ui.tab='list'; return render();
+      case 'duplist': { var src=st.lists[+t.dataset.i]; if(src){ st.lists.push({id:uid(),name:(src.name+' (2)').slice(0,80),items:src.items.map(function(x){ var c=JSON.parse(JSON.stringify(x)); c.id=uid(); c.checked=false; c.paid=null; return c; }),budget:src.budget,sessions:[],shared_id:null}); save(); render(); } return; }
+      case 'newlist': { var n=((document.getElementById('vgNewList')||{}).value||'').trim(); if(!n) return; st.lists.push({id:uid(),name:n.slice(0,80),items:[],budget:null,sessions:[],shared_id:null}); st.active=st.lists.length-1; save(); listen(); ui.tab='list'; return render(); }
+      case 'renamelist': { var nn=prompt(L({it:'Nome della lista',en:'List name'}),list().name); if(nn&&nn.trim()){ list().name=nn.trim().slice(0,80); save(); queue({op:'meta',name:list().name}); render(); } return; }
+      case 'clearchecked': { var l2=list(), gone=l2.items.filter(function(i){ return i.checked; }); l2.items=l2.items.filter(function(i){ return !i.checked; }); save(); gone.forEach(function(i){ queue({op:'delete',id:i.id}); }); closeSheet(); return render(); }
+      case 'dellist': { if(!confirm(L({it:'Eliminare «'+list().name+'» da questo dispositivo?',en:'Delete “'+list().name+'” from this device?'}))) return; var l3=list(); if(l3.shared_id) _sb.rpc('grocery_leave',{p_list:l3.shared_id}); st.lists.splice(st.active,1); st.active=0; save(); listen(); return render(); }
+      case 'contribute': return contribute();
+      case 'rotate': { var l4=list(); _sb.rpc('grocery_rotate_invite',{p_list:l4.shared_id}).then(function(r){ if(r&&r.data){ l4.invite=r.data; save(); toast(L({it:'Nuovo link creato: quello vecchio non funziona più',en:'New link created: the old one no longer works'})); } }); return; }
+    }
+  }
+
+  // ── entry points (only when enabled): sidebar button + top-bar cart. The mobile tab bar is NOT touched. ──────────
+  function mount(){
+    var on=enabled();
+    var sb=document.getElementById('vgSbBtn'), tb=document.getElementById('vgTopBtn');
+    if(!on){ if(sb) sb.remove(); if(tb) tb.remove(); return; }
+    if(!sb){ var pb=document.getElementById('profileBtn'); if(pb&&pb.parentNode){ sb=document.createElement('button'); sb.id='vgSbBtn'; sb.className='newsec vg-sbbtn'; sb.style.cssText='border-style:solid;margin-top:0;margin-bottom:6px'; sb.innerHTML=CART+' <span>'+esc(L({it:'Spesa',en:'Groceries',es:'Compra',fr:'Courses',de:'Einkauf'}))+'</span>'; sb.addEventListener('click',function(){ try{ closeSidebar(); }catch(e){} open(); }); pb.parentNode.insertBefore(sb,pb); } }
+    if(!tb){ var ref=document.getElementById('shareVaultBtn'); if(ref&&ref.parentNode){ tb=document.createElement('button'); tb.id='vgTopBtn'; tb.className='vb'; tb.title=L({it:'Spesa',en:'Groceries'}); tb.setAttribute('aria-label',tb.title); tb.innerHTML=CART; tb.addEventListener('click',open); ref.parentNode.insertBefore(tb,ref); } }
+  }
+  function remote(){
+    if(!signedIn()) return;
+    try{ fetch('https://vaultwishlist.com/groceries.json?m='+Math.floor(Date.now()/60000),{cache:'no-store'}).then(function(r){ return r.ok?r.json():null; }).then(function(j){
+      var m=j&&String(j.mode||''); if(['off','admins','all'].indexOf(m)<0) m='off';
+      try{ localStorage.setItem(REMOTE_KEY,m); }catch(e){} mount();
+    }).catch(function(){}); }catch(e){}
+  }
+  function joinFromHash(){ var m=String(location.hash||'').match(/[#&]gjoin=([0-9a-f-]{36})\.([0-9a-f]{32})/i); if(!m) return; if(!enabled()) return; try{ history.replaceState(null,'',location.pathname+location.search); }catch(e){} join(m[1],m[2]); }
+  window.addEventListener('online',flush);
+  setTimeout(function(){ remote(); mount(); joinFromHash(); listen(); },2600);
+  setInterval(mount,4000);
+})();
+</script>
+<!-- VGJS:END -->
 </body>
 </html>
