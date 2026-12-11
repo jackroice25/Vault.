@@ -47,7 +47,7 @@
   if(lang==='en'){window.__vxI18n=Promise.resolve();}
   else{
     root.lang=lang; root.classList.add('i18n-wait');
-    var work=Promise.all([fetch('/assets/i18n/'+PAGE+'.'+lang+'.json?v=3').then(function(r){return r.ok?r.json():null;}).catch(function(){return null;}),domReady()])
+    var work=Promise.all([fetch('/assets/i18n/'+PAGE+'.'+lang+'.json?v=4').then(function(r){return r.ok?r.json():null;}).catch(function(){return null;}),domReady()])
       .then(function(r){dict=r[0];try{apply();}catch(e){}});
     // never keep the page hidden or the animations waiting for long, even on a slow network
     window.__vxI18n=Promise.race([work,new Promise(function(r){setTimeout(r,2500);})]).then(function(){root.classList.remove('i18n-wait');});

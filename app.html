@@ -2317,6 +2317,8 @@ html:root[data-ui="ivault"] #authGuestBtn:is([style*="d4b062"],[style*="212, 176
 .vc-note{font-size:12.5px;color:var(--t3);line-height:1.5;margin-top:12px}
 .vc-report{background:none;border:0;color:var(--t3);font:13px inherit;text-decoration:underline;cursor:pointer;padding:6px 0}
 @media (prefers-reduced-motion:reduce){.vc-card{animation:none}.vc-skel{animation:none}.vc-chip.busy::before{animation:none}.vc-btn:active{transform:none}}
+
+.vc-lock{margin-left:6px;font-size:9.5px;font-weight:800;letter-spacing:.05em;padding:2px 7px;border-radius:20px;background:rgba(176,143,224,.20);color:#b08fe0;text-transform:uppercase}
 </style>
 <!-- VC:END -->
 <!-- VG:START -->
@@ -3679,7 +3681,19 @@ const _SI18N={
 'Alerts':['Avvisi','Avisos','Alertes','Hinweise','Alertas','Meldingen'],
 'Search':['Cerca','Buscar','Chercher','Suchen','Pesquisar','Zoeken'],
 'Add':['Aggiungi','Añadir','Ajouter','Hinzufügen','Adicionar','Toevoegen'],
-'Upgrade':['Sblocca','Mejorar','Améliorer','Upgrade','Upgrade','Upgraden']
+'Upgrade':['Sblocca','Mejorar','Améliorer','Upgrade','Upgrade','Upgraden'],
+"Vault Groceries: smart grocery lists":["Vault Spesa: liste della spesa intelligenti", "Vault Groceries: listas de la compra inteligentes", "Vault Groceries : listes de courses intelligentes", "Vault Groceries: smarte Einkaufslisten", "Vault Groceries: listas de compras inteligentes", "Vault Groceries: slimme boodschappenlijsten"],
+"Vault Groceries":["Vault Spesa","Vault Groceries","Vault Groceries","Vault Groceries","Vault Groceries","Vault Groceries"],
+"Vault Compare: best price & where to buy":["Vault Compare: miglior prezzo e dove comprarlo", "Vault Compare: mejor precio y dónde comprar", "Vault Compare : meilleur prix et où acheter", "Vault Compare: bester Preis & wo kaufen", "Vault Compare: melhor preço e onde comprar", "Vault Compare: beste prijs & waar te koop"],
+"Camera button next to the add bar":["Pulsante fotocamera accanto alla barra per aggiungere", "Botón de cámara junto a la barra de añadir", "Bouton appareil photo à côté de la barre d’ajout", "Kamera-Taste neben der Hinzufügen-Leiste", "Botão da câmara junto à barra de adicionar", "Cameraknop naast de toevoegbalk"],
+"Take a photo of a product, a label or a place, or pick a screenshot. Vault recognises it, fills in the card for you and tells you if it’s already in your list.":["Scatta una foto a un prodotto, a un’etichetta o a un luogo, oppure scegli uno screenshot. Vault lo riconosce, compila la scheda per te e ti dice se è già nella tua lista.", "Haz una foto a un producto, una etiqueta o un lugar, o elige una captura. Vault lo reconoce, rellena la ficha por ti y te avisa si ya está en tu lista.", "Prends en photo un produit, une étiquette ou un lieu, ou choisis une capture d’écran. Vault le reconnaît, remplit la fiche pour toi et te dit s’il est déjà dans ta liste.", "Fotografiere ein Produkt, ein Etikett oder einen Ort oder wähle einen Screenshot. Vault erkennt es, füllt die Karte für dich aus und sagt dir, ob es schon in deiner Liste ist.", "Tire uma foto a um produto, uma etiqueta ou um lugar, ou escolha uma captura de ecrã. O Vault reconhece-o, preenche o cartão por si e diz-lhe se já está na sua lista.", "Maak een foto van een product, een etiket of een plek, of kies een screenshot. Vault herkent het, vult de kaart voor je in en zegt of het al in je lijst staat."],
+"Included free on every plan. The photo is resized on your phone without GPS data, analysed and not kept.":["Inclusa gratis in tutti i piani. La foto viene ridotta sul telefono senza dati GPS, analizzata e non conservata.", "Incluido gratis en todos los planes. La foto se reduce en tu teléfono sin datos GPS, se analiza y no se guarda.", "Inclus gratuitement dans toutes les offres. La photo est réduite sur ton téléphone sans données GPS, analysée et non conservée.", "In jedem Plan kostenlos enthalten. Das Foto wird auf deinem Handy ohne GPS-Daten verkleinert, analysiert und nicht gespeichert.", "Incluído grátis em todos os planos. A foto é reduzida no telemóvel sem dados GPS, analisada e não guardada.", "Gratis inbegrepen in elk abonnement. De foto wordt op je telefoon verkleind zonder gps-gegevens, geanalyseerd en niet bewaard."],
+"Cart button at the top / Groceries in the sidebar":["Pulsante carrello in alto / Spesa nella barra laterale", "Botón del carrito arriba / Compra en la barra lateral", "Bouton panier en haut / Courses dans la barre latérale", "Warenkorb-Taste oben / Einkauf in der Seitenleiste", "Botão do carrinho em cima / Compras na barra lateral", "Winkelwagenknop bovenaan / Boodschappen in de zijbalk"],
+"A smart grocery list. Type what you need, even as a sentence (“two litres of milk, six eggs and bread”), pick real products by name or barcode, find the supermarkets near you, set a budget and share the list with your family in real time. In shopping mode you tick items off and see what you’ve spent.":["Una lista della spesa intelligente. Scrivi cosa ti serve, anche a frase intera («due litri di latte, sei uova e il pane»), scegli prodotti reali per nome o codice a barre, trova i supermercati vicino a te, imposta un budget e condividi la lista con la famiglia in tempo reale. In modalità spesa spunti gli articoli e vedi quanto hai speso.", "Una lista de la compra inteligente. Escribe lo que necesitas, incluso como una frase («dos litros de leche, seis huevos y pan»), elige productos reales por nombre o código de barras, encuentra los supermercados cercanos, fija un presupuesto y comparte la lista con tu familia en tiempo real. En modo compra marcas los artículos y ves lo que has gastado.", "Une liste de courses intelligente. Écris ce dont tu as besoin, même en une phrase (« deux litres de lait, six œufs et du pain »), choisis de vrais produits par nom ou code-barres, trouve les supermarchés près de chez toi, fixe un budget et partage la liste avec ta famille en temps réel. En mode courses, tu coches les articles et vois ce que tu as dépensé.", "Eine smarte Einkaufsliste. Schreib, was du brauchst, auch als ganzen Satz („zwei Liter Milch, sechs Eier und Brot“), wähle echte Produkte per Name oder Barcode, finde Supermärkte in deiner Nähe, setze ein Budget und teile die Liste in Echtzeit mit deiner Familie. Im Einkaufsmodus hakst du Artikel ab und siehst, was du ausgegeben hast.", "Uma lista de compras inteligente. Escreva o que precisa, até numa frase («dois litros de leite, seis ovos e pão»), escolha produtos reais por nome ou código de barras, encontre os supermercados perto de si, defina um orçamento e partilhe a lista com a família em tempo real. No modo compras marca os artigos e vê quanto gastou.", "Een slimme boodschappenlijst. Typ wat je nodig hebt, zelfs als zin („twee liter melk, zes eieren en brood”), kies echte producten op naam of barcode, vind supermarkten bij jou in de buurt, stel een budget in en deel de lijst in realtime met je gezin. In winkelmodus vink je artikelen af en zie je wat je hebt uitgegeven."],
+"Products and photos come from Open Food Facts. Store prices are shown only when someone has really reported them, never invented, and you can add your own. Price coverage in Italy is still limited.":["Prodotti e foto arrivano da Open Food Facts. I prezzi dei negozi compaiono solo se qualcuno li ha davvero segnalati, mai inventati, e puoi aggiungere i tuoi. In Italia i prezzi disponibili sono ancora pochi.", "Los productos y las fotos vienen de Open Food Facts. Los precios de las tiendas solo aparecen si alguien los ha comunicado de verdad, nunca inventados, y puedes añadir los tuyos. La cobertura de precios aún es limitada.", "Les produits et les photos viennent d’Open Food Facts. Les prix des magasins n’apparaissent que si quelqu’un les a vraiment signalés, jamais inventés, et tu peux ajouter les tiens. La couverture des prix est encore limitée.", "Produkte und Fotos stammen von Open Food Facts. Ladenpreise erscheinen nur, wenn jemand sie wirklich gemeldet hat, nie erfunden, und du kannst deine eigenen eintragen. Die Preisabdeckung ist noch begrenzt.", "Os produtos e as fotos vêm do Open Food Facts. Os preços das lojas só aparecem se alguém os comunicou de facto, nunca inventados, e pode adicionar os seus. A cobertura de preços ainda é limitada.", "Producten en foto’s komen van Open Food Facts. Winkelprijzen verschijnen alleen als iemand ze echt heeft gemeld, nooit verzonnen, en je kunt je eigen prijzen toevoegen. De prijsdekking is nog beperkt."],
+"Compare button on each saved product":["Pulsante Confronta su ogni prodotto salvato", "Botón Comparar en cada producto guardado", "Bouton Comparer sur chaque produit enregistré", "Vergleichen-Taste bei jedem gespeicherten Produkt", "Botão Comparar em cada produto guardado", "Vergelijk-knop bij elk opgeslagen product"],
+"Open a saved product and Vault looks for it elsewhere: the best price for exactly that model (new, used or refurbished, always labelled), similar alternatives, and where it’s sold near you, official stores included.":["Apri un prodotto salvato e Vault lo cerca altrove: il miglior prezzo per esattamente quel modello (nuovo, usato o ricondizionato, sempre indicato), alternative simili e dove si vende vicino a te, negozi ufficiali compresi.", "Abre un producto guardado y Vault lo busca en otros sitios: el mejor precio para exactamente ese modelo (nuevo, usado o reacondicionado, siempre indicado), alternativas similares y dónde se vende cerca de ti, tiendas oficiales incluidas.", "Ouvre un produit enregistré et Vault le cherche ailleurs : le meilleur prix pour exactement ce modèle (neuf, d’occasion ou reconditionné, toujours indiqué), des alternatives similaires et où il est vendu près de chez toi, boutiques officielles comprises.", "Öffne ein gespeichertes Produkt und Vault sucht es anderswo: den besten Preis für genau dieses Modell (neu, gebraucht oder generalüberholt, immer gekennzeichnet), ähnliche Alternativen und wo es in deiner Nähe verkauft wird, offizielle Stores eingeschlossen.", "Abra um produto guardado e o Vault procura-o noutros sítios: o melhor preço para exatamente esse modelo (novo, usado ou recondicionado, sempre indicado), alternativas semelhantes e onde se vende perto de si, lojas oficiais incluídas.", "Open een opgeslagen product en Vault zoekt het elders: de beste prijs voor precies dat model (nieuw, gebruikt of refurbished, altijd vermeld), vergelijkbare alternatieven en waar het bij jou in de buurt verkocht wordt, officiële winkels inbegrepen."],
+"It only says “same product” when the evidence proves it (barcode or model number). Offers are ranked by total cost, never by commission; some links may earn Vault a commission at no extra cost to you.":["Dice «stesso prodotto» solo quando le prove lo dimostrano (codice a barre o numero di modello). Le offerte sono ordinate per costo totale, mai per commissione; alcuni link possono far guadagnare a Vault una commissione, senza costi in più per te.", "Solo dice «mismo producto» cuando las pruebas lo demuestran (código de barras o número de modelo). Las ofertas se ordenan por coste total, nunca por comisión; algunos enlaces pueden generar una comisión para Vault sin coste extra para ti.", "Il n’indique « même produit » que si les preuves le démontrent (code-barres ou référence). Les offres sont classées par coût total, jamais par commission ; certains liens peuvent rapporter une commission à Vault, sans surcoût pour toi.", "„Gleiches Produkt“ steht nur da, wenn es belegt ist (Barcode oder Modellnummer). Angebote werden nach Gesamtkosten sortiert, nie nach Provision; manche Links können Vault eine Provision einbringen, ohne Mehrkosten für dich.", "Só diz «mesmo produto» quando as provas o demonstram (código de barras ou número de modelo). As ofertas são ordenadas pelo custo total, nunca pela comissão; alguns links podem render uma comissão ao Vault, sem custo extra para si.", "Er staat alleen „zelfde product” als het bewijs dat aantoont (barcode of modelnummer). Aanbiedingen worden gesorteerd op totale kosten, nooit op commissie; sommige links kunnen Vault een commissie opleveren, zonder extra kosten voor jou."],
 };
 // Swap exact-match text nodes / placeholders under `root` to the current language.
 // The English original is kept on the node (__en) so switching language always works.
@@ -3814,7 +3828,7 @@ const SUPABASE_ANON_KEY='eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYm
 let _sb=null,_sbUser=null,_sbPlan='free';
 // Bump this on every web release AND set the same value in /version.json so open
 // tabs get an "Aggiorna" button instead of silently running stale code.
-const APP_BUILD='2026.12.11-groceries126';
+const APP_BUILD='2026.12.12-plans127';
 // Set this to the "Last updated" date on the Terms/Privacy pages. Bump BOTH together
 // whenever the policies change materially → logged-in users are prompted to re-accept,
 // and their acceptance (version + timestamp) is recorded server-side (accept_policy RPC).
@@ -10235,6 +10249,8 @@ const FEATURE_TIER={
   browserExtension:0,cloudBackup:0,
   sharedLists:1,giftMode:1,savingsGoal:1,smartReminders:1,            // Keeper
   priceHistory:2,aiProfile:2,advancedStats:2,                         // Collector
+  groceries:2,                                                        // Collector: Vault Groceries
+  compare:3,                                                          // Vaulter: Vault Compare
   advancedMoodboard:3,premiumThemes:3,mapAdvanced:3,priorityAccess:3,map:0, // map = basic globe (free); mapAdvanced = rings + custom colours         // Vaulter
   general:1,profile:1,limit:1,itemLimit:1                             // generic upsell triggers
 };
@@ -10274,8 +10290,8 @@ function showPlusModal(featureName){
 function closePlusModal(){document.getElementById('plusOv').classList.remove('open');_plusTriggeredFeature=null;}
 const TIER_FEATURES={
   keeper:['150 active items','Shared & collaborative lists','Unlimited gift lists','Savings goals','Reminders'],
-  collector:['300 active items','Everything in Keeper','Price-drop alerts on every item','Taste insights','Advanced statistics'],
-  vaulter:['Unlimited items','Everything in Collector','Advanced globe: status rings & custom colours','Advanced moodboards','Premium themes']
+  collector:['300 active items','Everything in Keeper','Vault Groceries: smart grocery lists','Price-drop alerts on every item','Taste insights','Advanced statistics'],
+  vaulter:['Unlimited items','Everything in Collector','Vault Compare: best price & where to buy','Advanced globe: status rings & custom colours','Advanced moodboards','Premium themes']
 };
 function _tierCardHTML(slug){
   const isAnnual=_plusBilling==='annual';
@@ -11907,6 +11923,28 @@ async function _initGlobe(){
 
       <div class="tutorial-section">
         <div class="tutorial-step-num">9</div>
+        <div class="tutorial-icon-wrap blue"><svg width="20" height="20" viewBox="0 0 16 16"><use href="#ic-camera"/></svg></div>
+        <div style="flex:1">
+          <div class="tutorial-sec-title">Vault Vision<span style="display:inline-block;margin-left:8px;font-size:9px;font-weight:800;letter-spacing:.06em;padding:2px 7px;border-radius:20px;vertical-align:middle;background:rgba(255,255,255,.10);color:#aaa">FREE</span></div>
+          <div class="tutorial-sec-where"><svg width="10" height="10" viewBox="0 0 16 16"><use href="#ic-camera"/></svg> Camera button next to the add bar</div>
+          <div class="tutorial-sec-desc">Take a photo of a product, a label or a place, or pick a screenshot. Vault recognises it, fills in the card for you and tells you if it’s already in your list.</div>
+          <div class="tutorial-sec-note">Included free on every plan. The photo is resized on your phone without GPS data, analysed and not kept.</div>
+        </div>
+      </div>
+
+      <div class="tutorial-section">
+        <div class="tutorial-step-num">10</div>
+        <div class="tutorial-icon-wrap gold"><svg width="20" height="20" viewBox="0 0 16 16"><use href="#ic-cart"/></svg></div>
+        <div style="flex:1">
+          <div class="tutorial-sec-title">Vault Groceries<span style="display:inline-block;margin-left:8px;font-size:9px;font-weight:800;letter-spacing:.06em;padding:2px 7px;border-radius:20px;vertical-align:middle;background:rgba(201,162,39,.20);color:#c9a227">COLLECTOR</span></div>
+          <div class="tutorial-sec-where"><svg width="10" height="10" viewBox="0 0 16 16"><use href="#ic-cart"/></svg> Cart button at the top / Groceries in the sidebar</div>
+          <div class="tutorial-sec-desc">A smart grocery list. Type what you need, even as a sentence (“two litres of milk, six eggs and bread”), pick real products by name or barcode, find the supermarkets near you, set a budget and share the list with your family in real time. In shopping mode you tick items off and see what you’ve spent.</div>
+          <div class="tutorial-sec-note">Products and photos come from Open Food Facts. Store prices are shown only when someone has really reported them, never invented, and you can add your own. Price coverage in Italy is still limited.</div>
+        </div>
+      </div>
+
+      <div class="tutorial-section">
+        <div class="tutorial-step-num">11</div>
         <div class="tutorial-icon-wrap red"><svg width="20" height="20" viewBox="0 0 16 16"><use href="#ic-mood-board"/></svg></div>
         <div style="flex:1">
           <div class="tutorial-sec-title">Advanced mood boards<span style="display:inline-block;margin-left:8px;font-size:9px;font-weight:800;letter-spacing:.06em;padding:2px 7px;border-radius:20px;vertical-align:middle;background:rgba(176,143,224,.20);color:#b08fe0">VAULTER</span></div>
@@ -11917,7 +11955,7 @@ async function _initGlobe(){
       </div>
 
       <div class="tutorial-section">
-        <div class="tutorial-step-num">10</div>
+        <div class="tutorial-step-num">12</div>
         <div class="tutorial-icon-wrap red"><svg width="20" height="20" viewBox="0 0 16 16"><use href="#ic-palette"/></svg></div>
         <div style="flex:1">
           <div class="tutorial-sec-title">Premium themes<span style="display:inline-block;margin-left:8px;font-size:9px;font-weight:800;letter-spacing:.06em;padding:2px 7px;border-radius:20px;vertical-align:middle;background:rgba(176,143,224,.20);color:#b08fe0">VAULTER</span></div>
@@ -11928,7 +11966,18 @@ async function _initGlobe(){
       </div>
 
       <div class="tutorial-section">
-        <div class="tutorial-step-num">11</div>
+        <div class="tutorial-step-num">13</div>
+        <div class="tutorial-icon-wrap purple"><svg width="20" height="20" viewBox="0 0 16 16"><use href="#ic-scale"/></svg></div>
+        <div style="flex:1">
+          <div class="tutorial-sec-title">Vault Compare<span style="display:inline-block;margin-left:8px;font-size:9px;font-weight:800;letter-spacing:.06em;padding:2px 7px;border-radius:20px;vertical-align:middle;background:rgba(176,143,224,.20);color:#b08fe0">VAULTER</span></div>
+          <div class="tutorial-sec-where"><svg width="10" height="10" viewBox="0 0 16 16"><use href="#ic-layers"/></svg> Compare button on each saved product</div>
+          <div class="tutorial-sec-desc">Open a saved product and Vault looks for it elsewhere: the best price for exactly that model (new, used or refurbished, always labelled), similar alternatives, and where it’s sold near you, official stores included.</div>
+          <div class="tutorial-sec-note">It only says “same product” when the evidence proves it (barcode or model number). Offers are ranked by total cost, never by commission; some links may earn Vault a commission at no extra cost to you.</div>
+        </div>
+      </div>
+
+      <div class="tutorial-section">
+        <div class="tutorial-step-num">14</div>
         <div class="tutorial-icon-wrap green"><svg width="20" height="20" viewBox="0 0 16 16"><use href="#ic-cloud-check"/></svg></div>
         <div style="flex:1">
           <div class="tutorial-sec-title">Cloud sync<span style="display:inline-block;margin-left:8px;font-size:9px;font-weight:800;letter-spacing:.06em;padding:2px 7px;border-radius:20px;vertical-align:middle;background:rgba(255,255,255,.10);color:#aaa">FREE</span></div>
@@ -11939,7 +11988,7 @@ async function _initGlobe(){
       </div>
 
       <div class="tutorial-section">
-        <div class="tutorial-step-num">12</div>
+        <div class="tutorial-step-num">15</div>
         <div class="tutorial-icon-wrap gold"><svg width="20" height="20" viewBox="0 0 16 16"><use href="#ic-rocket"/></svg></div>
         <div style="flex:1">
           <div class="tutorial-sec-title">Early access to new features<span style="display:inline-block;margin-left:8px;font-size:9px;font-weight:800;letter-spacing:.06em;padding:2px 7px;border-radius:20px;vertical-align:middle;background:rgba(176,143,224,.20);color:#b08fe0">VAULTER</span></div>
@@ -12682,7 +12731,11 @@ window.__ivxLogo='data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAggAAADvCAYAAACX
   function isAdmin(){ try{ return typeof _isOpsAdmin==='function' && _isOpsAdmin(); }catch(e){ return false; } }
   function signedIn(){ try{ return typeof _sbUser!=='undefined' && !!_sbUser; }catch(e){ return false; } }
   function isNative(){ try{ return !!(window.Capacitor && window.Capacitor.isNativePlatform && window.Capacitor.isNativePlatform()); }catch(e){ return false; } }
-  function enabled(){ var m=mode(); if(where()==='app' && !isNative()) return false; return signedIn() && (m==='all' || (m==='admins' && isAdmin())); }
+  // visible = Compare button shown; entitled = may run it. Mode 'plans': everyone signed in sees the button, Vaulter (and
+  // admins) can use it, the others get the plans sheet. The compare edge function enforces the same rule server-side.
+  function enabled(){ var m=mode(); if(where()==='app' && !isNative()) return false; return signedIn() && (m==='all' || m==='plans' || (m==='admins' && isAdmin())); }
+  function entitled(){ if(!enabled()) return false; var m=mode(); if(m==='all'||isAdmin()) return true; try{ return m==='plans' && typeof hasFeature==='function' && hasFeature('compare'); }catch(e){ return false; } }
+  function upsell(){ try{ if(typeof showPlusModal==='function') showPlusModal('compare'); }catch(e){} }
   function L(m){ try{ return _lbl(m); }catch(e){ return m.en; } }
   function esc(s){ return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];}); }
   function icon(n,s){ try{ return ico(n,s||16); }catch(e){ return ''; } }
@@ -12698,7 +12751,7 @@ window.__ivxLogo='data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAggAAADvCAYAAACX
   function remote(){
     if(!signedIn()) return;
     try{ fetch('https://vaultwishlist.com/compare.json?m='+Math.floor(Date.now()/60000),{cache:'no-store'}).then(function(r){ return r.ok?r.json():null; }).then(function(j){
-      var m=j&&String(j.mode||''); if(['off','admins','all'].indexOf(m)<0) m='off';
+      var m=j&&String(j.mode||''); if(['off','admins','plans','all'].indexOf(m)<0) m='off';
       try{ localStorage.setItem(REMOTE_KEY,m); localStorage.setItem(WHERE_KEY,j&&j.where==='app'?'app':'any'); }catch(e){}
     }).catch(function(){}); }catch(e){}
   }
@@ -12768,6 +12821,7 @@ window.__ivxLogo='data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAggAAADvCAYAAACX
       var row=document.createElement('div'); row.id='vcRow'; row.className='vc-row';
       row.innerHTML='<button type="button" class="vc-btn" id="vcOpen">'+icon('layers',16)+'<span>'+esc(L({it:'Confronta',en:'Compare',es:'Comparar',fr:'Comparer',de:'Vergleichen'}))+'</span></button><span id="vcChips" data-item="'+esc(it.id)+'" style="display:contents"></span>';
       (anchor.classList.contains('ivx-open')?anchor:anchor).after(row);
+      if(!entitled()){ var lk=document.createElement('span'); lk.className='vc-lock'; lk.textContent='Vaulter'; row.querySelector('#vcOpen').appendChild(lk); row.querySelector('#vcOpen').onclick=function(e){ e.stopPropagation(); upsell(); }; return; }
       row.querySelector('#vcOpen').onclick=function(e){ e.stopPropagation(); openSheet(it.id); };
       chips(it.id); if(!sums()[it.id]) serverSum(it.id);
     }catch(e){}
@@ -12781,7 +12835,7 @@ window.__ivxLogo='data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAggAAADvCAYAAACX
       var before={}; try{ (S.items||[]).forEach(function(i){ before[i.id]=1; }); }catch(e){}
       var r=origSave.apply(this,arguments);
       setTimeout(function(){
-        try{ if(!enabled()) return;
+        try{ if(!entitled()) return;
           var ask=window._vcAfterSave&&Date.now()-window._vcAfterSave<15*60000; window._vcAfterSave=0;   // "Save & compare" from Vault Vision
           if(ask){ var n=(S.items||[]).filter(function(i){ return !before[i.id] && isProduct(i); })[0]; if(n){ openSheet(n.id); return; } }
           var fresh=(S.items||[]).filter(function(i){ return !before[i.id] && isProduct(i) && httpsUrl(i.url); });
@@ -12820,7 +12874,7 @@ window.__ivxLogo='data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAggAAADvCAYAAACX
     wire();
   }
   function skel(){ return '<div class="vc-skel"></div><div class="vc-skel"></div><div class="vc-skel"></div>'; }
-  function errBox(){ var M={daily_limit:{it:'Hai usato i confronti di oggi. I risultati già salvati restano visibili; riprova domani.',en:'You’ve used today’s comparisons. Saved results stay visible; try again tomorrow.'},paused:{it:'Il confronto è in pausa per qualche giorno.',en:'Comparison is paused for a few days.'},disabled:{it:'Il confronto non è ancora disponibile per il tuo account.',en:'Comparison isn’t available for your account yet.'},auth:{it:'La sessione è scaduta. Chiudi e riapri Vault.',en:'Your session has expired. Close and reopen Vault.'},timeout:{it:'La ricerca sta impiegando troppo. Riprova.',en:'The search is taking too long. Please try again.'}};
+  function errBox(){ var M={daily_limit:{it:'Hai usato i confronti di oggi. I risultati già salvati restano visibili; riprova domani.',en:'You’ve used today’s comparisons. Saved results stay visible; try again tomorrow.'},paused:{it:'Il confronto è in pausa per qualche giorno.',en:'Comparison is paused for a few days.'},disabled:{it:'Il confronto non è ancora disponibile per il tuo account.',en:'Comparison isn’t available for your account yet.'},plan_required:{it:'Vault Compare è incluso nel piano Vaulter.',en:'Vault Compare is included in the Vaulter plan.'},auth:{it:'La sessione è scaduta. Chiudi e riapri Vault.',en:'Your session has expired. Close and reopen Vault.'},timeout:{it:'La ricerca sta impiegando troppo. Riprova.',en:'The search is taking too long. Please try again.'}};
     var m=M[st.err]||{it:'Qualcosa non ha funzionato. Riprova.',en:'Something went wrong. Please try again.'};
     return '<div class="vc-empty"><p>'+esc(L(m))+'</p><p class="vc-note">'+esc(L({it:'Codice',en:'Code'}))+': '+esc(st.err)+'</p><button class="vc-btn" data-act="retry">'+esc(L({it:'Riprova',en:'Try again',es:'Reintentar',fr:'Réessayer',de:'Erneut versuchen'}))+'</button></div>'; }
   function empty(title,text){ return '<div class="vc-empty"><b>'+esc(L(title))+'</b><p>'+esc(L(text))+'</p></div>'; }
@@ -12969,7 +13023,7 @@ window.__ivxLogo='data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAggAAADvCAYAAACX
     }
   }
 
-  window._vcOpen=function(id){ if(enabled()) openSheet(id||galItemId); };
+  window._vcOpen=function(id){ if(entitled()) openSheet(id||galItemId); else if(enabled()) upsell(); };
   if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',watchDetail); else watchDetail();
   if(document.readyState==='complete') setTimeout(remote,2600); else window.addEventListener('load',function(){ setTimeout(remote,2600); });
 })();
@@ -12989,7 +13043,11 @@ window.__ivxLogo='data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAggAAADvCAYAAACX
   function mode(){ try{ return localStorage.getItem(REMOTE_KEY)||'off'; }catch(e){ return 'off'; } }
   function isAdmin(){ try{ return typeof _isOpsAdmin==='function' && _isOpsAdmin(); }catch(e){ return false; } }
   function signedIn(){ try{ return typeof _sbUser!=='undefined' && !!_sbUser; }catch(e){ return false; } }
-  function enabled(){ var m=mode(); return signedIn() && (m==='all' || (m==='admins' && isAdmin())); }
+  // visible = entry points shown; entitled = may use it. Mode 'plans': everyone signed in sees it, Collector+ (and admins)
+  // can use it, the others get the plans sheet. The groceries edge function enforces the same rule server-side.
+  function enabled(){ var m=mode(); return signedIn() && (m==='all' || m==='plans' || (m==='admins' && isAdmin())); }
+  function entitled(){ var m=mode(); if(m==='all'||isAdmin()) return true; try{ return m==='plans' && typeof hasFeature==='function' && hasFeature('groceries'); }catch(e){ return false; } }
+  function upsell(){ try{ if(typeof showPlusModal==='function') showPlusModal('groceries'); }catch(e){} }
   function lang(){ try{ return (S.lang||'it').slice(0,2); }catch(e){ return 'it'; } }
   function L(m){ var l=lang(); return m[l]||m.en||m.it; }
   function esc(s){ return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];}); }
@@ -13032,12 +13090,13 @@ window.__ivxLogo='data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAggAAADvCAYAAACX
   }
   function errMsg(e){ return ({offline:L({it:'Sei offline: la lista funziona, la ricerca no.',en:'You are offline: the list works, search does not.'}),busy:L({it:'Servizio molto richiesto, riprova tra poco.',en:'Busy, try again shortly.'}),
     source_unavailable:L({it:'Una fonte dati non risponde, riprova tra poco.',en:'A data source is not responding, try again shortly.'}),rate_limited:L({it:'Troppe richieste, aspetta un momento.',en:'Too many requests, wait a moment.'}),
-    disabled:L({it:'Spesa non è ancora attiva per il tuo account.',en:'Groceries is not enabled for your account yet.'})})[e]||L({it:'Qualcosa non ha funzionato.',en:'Something went wrong.'}); }
+    disabled:L({it:'Spesa non è ancora attiva per il tuo account.',en:'Groceries is not enabled for your account yet.'}),plan_required:L({it:'Spesa è inclusa da Vault Collector in su.',en:'Groceries is included from Vault Collector up.'})})[e]||L({it:'Qualcosa non ha funzionato.',en:'Something went wrong.'}); }
 
   // ── overlay ─────────────────────────────────────────────────────────────────────────────────────────────────────
   var ov=null;
   function open(){
     if(!enabled()) return;
+    if(!entitled()) return upsell();
     if(!ov){ ov=document.createElement('div'); ov.id='vgOv'; ov.setAttribute('role','dialog'); ov.setAttribute('aria-modal','true'); ov.setAttribute('aria-label',L({it:'Spesa',en:'Groceries'})); document.body.appendChild(ov);
       ov.addEventListener('click',onClick); ov.addEventListener('input',onInput); ov.addEventListener('keydown',onKey); ov.addEventListener('change',onChange); }
     ov.classList.add('on'); try{ document.body.style.overflow='hidden'; }catch(e){}
@@ -13323,7 +13382,7 @@ window.__ivxLogo='data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAggAAADvCAYAAACX
     if(!confirm(L({it:'Condividere «'+l.name+'»? Chi riceve il link potrà vederla e modificarla. Le altre liste restano private.',en:'Share “'+l.name+'”? Anyone with the link can view and edit it. Other lists stay private.'}))) return;
     _sb.from('grocery_lists').insert({name:l.name.slice(0,80),data:{items:l.items,budget:l.budget}}).select('id,invite').single().then(function(r){ if(r.error||!r.data) return toast(errMsg('network')); l.shared_id=r.data.id; l.invite=r.data.invite; l.owner=true; save(); listen(); go(); render(); },function(){ toast(errMsg('network')); });
   }
-  function listen(){ var l=list(); if(chan){ try{ _sb.removeChannel(chan); }catch(e){} chan=null; } if(!l.shared_id) return;
+  function listen(){ var l=list(); if(chan){ try{ _sb.removeChannel(chan); }catch(e){} chan=null; } if(!l.shared_id||!entitled()) return;
     try{ chan=_sb.channel('grocery-'+l.shared_id).on('postgres_changes',{event:'UPDATE',schema:'public',table:'grocery_lists',filter:'id=eq.'+l.shared_id},function(p){ merge(l,p.new&&p.new.data); }).subscribe(); }catch(e){} }
   function merge(l,data){ if(!data||!Array.isArray(data.items)) return; var mine={}; l.items.forEach(function(i){ mine[i.id]=i; });
     l.items=data.items.map(function(r){ var m=mine[r.id]; return m&&(m.updated_at||'')>(r.updated_at||'')?m:r; }); if(data.budget!==undefined) l.budget=data.budget; save(); if(ov&&ov.classList.contains('on')) render(); }
@@ -13402,11 +13461,11 @@ window.__ivxLogo='data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAggAAADvCAYAAACX
   function remote(){
     if(!signedIn()) return;
     try{ fetch('https://vaultwishlist.com/groceries.json?m='+Math.floor(Date.now()/60000),{cache:'no-store'}).then(function(r){ return r.ok?r.json():null; }).then(function(j){
-      var m=j&&String(j.mode||''); if(['off','admins','all'].indexOf(m)<0) m='off';
+      var m=j&&String(j.mode||''); if(['off','admins','plans','all'].indexOf(m)<0) m='off';
       try{ localStorage.setItem(REMOTE_KEY,m); }catch(e){} mount();
     }).catch(function(){}); }catch(e){}
   }
-  function joinFromHash(){ var m=String(location.hash||'').match(/[#&]gjoin=([0-9a-f-]{36})\.([0-9a-f]{32})/i); if(!m) return; if(!enabled()) return; try{ history.replaceState(null,'',location.pathname+location.search); }catch(e){} join(m[1],m[2]); }
+  function joinFromHash(){ var m=String(location.hash||'').match(/[#&]gjoin=([0-9a-f-]{36})\.([0-9a-f]{32})/i); if(!m) return; if(!enabled()) return; if(!entitled()) return upsell(); try{ history.replaceState(null,'',location.pathname+location.search); }catch(e){} join(m[1],m[2]); }
   window.addEventListener('online',flush);
   setTimeout(function(){ remote(); mount(); joinFromHash(); listen(); },2600);
   setInterval(mount,4000);

@@ -33,7 +33,7 @@
       {"@type":"Question","name":"Is Vault really free?","acceptedAnswer":{"@type":"Answer","text":"Yes. The free plan is free forever (up to 50 active items): save products and places from most sites, organise them into sections, use the grid, list and moodboard views, and sync privately across your devices. Paid plans are optional and start at €2.99/month (Keeper), with Collector (€4.99) and Vaulter (€9.99) adding more items and features."}},
       {"@type":"Question","name":"How does saving from a website work?","acceptedAnswer":{"@type":"Answer","text":"Copy the link of anything you like — a product, a restaurant, a hotel — and paste it into Vault. It reads the page and fills in the title, image and price automatically. With the Vault iPhone app (in beta now, on the App Store in early 2027) you can also save straight from Safari's share menu."}},
       {"@type":"Question","name":"Which websites are supported?","acceptedAnswer":{"@type":"Answer","text":"Most of the web works out of the box: shops, marketplaces, Google Maps, Booking and countless others. A few large brands use aggressive bot protection that can block automatic reading; on those, Vault still saves the item with a clean name from the link, and you can add the photo and price yourself in a couple of seconds."}},
-      {"@type":"Question","name":"What do the paid plans include?","acceptedAnswer":{"@type":"Answer","text":"Keeper (€2.99/mo) adds 150 items, shared lists, unlimited gift lists, savings goals and reminders. Collector (€4.99/mo) adds 300 items, price-drop alerts on every item (Free watches 3), taste insights and advanced statistics. Vaulter (€9.99/mo) unlocks unlimited items, the advanced globe (status rings and custom colours), advanced moodboards, premium themes and early access to new features. Cloud sync and one-tap save are free for everyone."}},
+      {"@type":"Question","name":"What do the paid plans include?","acceptedAnswer":{"@type":"Answer","text":"Keeper (€2.99/mo) adds 150 items, shared lists, unlimited gift lists, savings goals and reminders. Collector (€4.99/mo) adds 300 items, Vault Groceries (smart grocery lists), price-drop alerts on every item (Free watches 3), taste insights and advanced statistics. Vaulter (€9.99/mo) unlocks unlimited items, Vault Compare (best price and where to buy), the advanced globe (status rings and custom colours), advanced moodboards, premium themes and early access to new features. Cloud sync, one-tap save and Vault Vision are free for everyone."}},
       {"@type":"Question","name":"Can I share a list with other people?","acceptedAnswer":{"@type":"Answer","text":"Yes. Your first gift list is free; shared lists start with the Keeper plan. Shared lists let you invite anyone and edit together in real time — ideal for couples, families or a group trip. Gift lists go a step further: share one link (no account needed to open it) and friends quietly reserve what they'll buy, so nobody gifts the same thing twice."}},
       {"@type":"Question","name":"Is my data private?","acceptedAnswer":{"@type":"Answer","text":"Private by default — you control what becomes public. No behavioural advertising, and no third-party tracking. Your data is yours, passwords are securely hashed, everything travels encrypted, and you can export all of it to CSV or delete your account at any time."}},
       {"@type":"Question","name":"Do I need to install anything?","acceptedAnswer":{"@type":"Answer","text":"No. Vault runs in your browser, nothing to download. You can use it as a guest with everything stored locally, or create a free account to sync across devices. There is also a free desktop app for Mac and Windows. The iPhone app is in private beta and arrives on the App Store in early 2027; until then Vault works in Safari on iPhone (Share → Add to Home Screen)."}}
@@ -58,7 +58,7 @@
 <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
 <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16.png">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-<script src="/assets/vx-i18n.js?v=3"></script>
+<script src="/assets/vx-i18n.js?v=4"></script>
 <style id="vx">/* inlined copy of /assets/tokens.css + /assets/vx.css (source of truth: those files — re-inline with sync-home.py) */
 /* Vault design tokens — ONE source of truth for the public site, mirrored from the app's iVault layer
    (~/.vault-tools/ivault/ivx-fase2.css, direction A). Inlined into index.html by sync-home-css.py and linked by
@@ -561,6 +561,8 @@ html:is([lang=zh],[lang=ja]) .h2{font-size:clamp(30px,4vw,56px)}
 .pc.wide h3{font-family:var(--display);font-weight:700;font-size:32px;letter-spacing:-.015em;margin-bottom:6px}
 .pc p{font-size:14px;line-height:1.6}
 .pc .tier{display:inline-block;margin-top:14px;font-size:11px;font-weight:600;letter-spacing:.06em;color:var(--accent)}
+.pgrid.two{grid-template-columns:repeat(2,1fr)}
+@media (max-width:900px){.pgrid.two{grid-template-columns:1fr}}
 @media (max-width:900px){.pgrid{grid-template-columns:1fr}.pc.wide{grid-column:auto;grid-template-columns:1fr}.pc.wide .pi{grid-row:auto}.pc.wide h3{font-size:26px}}
 
 /* ── pricing ── */
@@ -667,7 +669,7 @@ footer{border-top:1px solid var(--line);padding:60px 0 46px}
 <symbol id="ic-line-chart" viewBox="0 0 16 16"><polyline points="1,12 5,7 8,9 11,4 15,6" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><line x1="1" y1="14" x2="15" y2="14" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/></symbol>
 <symbol id="ic-user" viewBox="0 0 16 16"><circle cx="8" cy="5" r="2.8" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M2.5 14c0-3 2.5-5 5.5-5s5.5 2 5.5 5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></symbol>
 <symbol id="ic-user-plus" viewBox="0 0 16 16"><circle cx="6" cy="5" r="2.6" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M1.5 13.5c0-2.5 2-4.2 4.5-4.2s4.5 1.7 4.5 4.2" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><line x1="13" y1="5.5" x2="13" y2="10.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><line x1="10.5" y1="8" x2="15.5" y2="8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></symbol>
-<symbol id="ic-search" viewBox="0 0 16 16"><circle cx="7" cy="7" r="5" fill="none" stroke="currentColor" stroke-width="1.6"/><line x1="10.8" y1="10.8" x2="14.5" y2="14.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+<symbol id="ic-search" viewBox="0 0 16 16"><circle cx="7" cy="7" r="5" fill="none" stroke="currentColor" stroke-width="1.6"/><line x1="10.8" y1="10.8" x2="14.5" y2="14.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol><symbol id="ic-cart" viewBox="0 0 16 16"><path d="M1 1.5 H3 L5.5 11 H13.5 L15.5 5 H4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><circle cx="6.5" cy="13.5" r="1.2" fill="currentColor"/><circle cx="12.5" cy="13.5" r="1.2" fill="currentColor"/></symbol><symbol id="ic-scale" viewBox="0 0 16 16"><line x1="8" y1="2.5" x2="8" y2="14" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><line x1="2" y1="5" x2="14" y2="5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><line x1="3.5" y1="5" x2="3.5" y2="9" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><line x1="12.5" y1="5" x2="12.5" y2="9" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><path d="M1 9 a2.5 2.5 0 0 0 5 0" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><path d="M10 9 a2.5 2.5 0 0 0 5 0" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><line x1="5.5" y1="14" x2="10.5" y2="14" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><circle cx="8" cy="2.5" r="1" fill="currentColor"/></symbol><symbol id="ic-camera" viewBox="0 0 16 16"><rect x="1" y="5.5" width="14" height="9" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/><path d="M5 5.5l1.5-2h3L11 5.5" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/><circle cx="8" cy="10" r="2.5" fill="none" stroke="currentColor" stroke-width="1.4"/><circle cx="12.5" cy="7.5" r="0.7" fill="currentColor" stroke="none"/></symbol>
 <symbol id="ic-lock2" viewBox="0 0 16 16"><rect x="3" y="7" width="10" height="7" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M5.5 7V5a2.5 2.5 0 0 1 5 0v2" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></symbol>
 </defs></svg>
 
@@ -924,10 +926,35 @@ footer{border-top:1px solid var(--line);padding:60px 0 46px}
           <li><b class="vs vs-low">Similar</b><span>Looks alike, shown as a suggestion, never as a match.</span></li>
           <li><b class="vs vs-low">Unknown</b><span>Vault would rather say so than invent a brand or a price.</span></li>
         </ul>
-        <p class="small" data-r style="margin-top:18px">The photo is resized on your phone without GPS data, analysed and not kept. Location is used only if you turn it on.</p>
+        <p class="small" data-r style="margin-top:18px"><b style="color:var(--t1)">Included free on every plan.</b></p>
+        <p class="small" data-r style="margin-top:6px">The photo is resized on your phone without GPS data, analysed and not kept. Location is used only if you turn it on.</p>
       </div>
       <div class="vis-stage" data-r="up"><figure class="dev"><img class="shot-l " src="/assets/shots/vision-light.webp" alt="Vault Vision: take a photo or pick a screenshot to recognise a product or a place" width="390" height="844" decoding="async" loading="lazy"><img class="shot-d " src="/assets/shots/vision-dark.webp" alt="Vault Vision: take a photo or pick a screenshot to recognise a product or a place" width="390" height="844" decoding="async" loading="lazy"></figure></div>
     </div>
+  </div>
+</section>
+
+<section class="band" id="groceries-compare" style="padding-top:40px">
+  <div class="wrap">
+    <div class="eyebrow" data-r><span class="n">New</span> Groceries &amp; Compare <span class="rule"></span></div>
+    <h2 class="h2 lines" style="margin-top:22px"><span><span>Shop smarter,</span></span><span><span style="--i:1"><em>from the weekly shop to the big buys.</em></span></span></h2>
+    <div class="pgrid two" data-r style="margin-top:40px">
+      <div class="pc">
+        <div class="pi"><svg class="ico"><use href="#ic-cart"/></svg></div>
+        <h3>Vault Groceries</h3>
+        <p>A grocery list that does the thinking. Type what you need, even as a sentence (“two litres of milk, six eggs and bread”), and Vault turns it into a tidy list. Pick real products by name or barcode, find the supermarkets around you, set a budget and share the list with the people you live with, updated live.</p>
+        <p style="margin-top:10px">In the shop, tick things off and see what you’ve spent. Prices appear only when someone has really reported them, never invented, and you can add your own.</p>
+        <span class="tier">INCLUDED FROM COLLECTOR · €4.99/MO</span>
+      </div>
+      <div class="pc">
+        <div class="pi"><svg class="ico"><use href="#ic-scale"/></svg></div>
+        <h3>Vault Compare</h3>
+        <p>Saved something? Vault looks for it everywhere else: the best price for exactly that model (new, used or refurbished, always labelled), similar alternatives, and where it’s sold near you, official stores included.</p>
+        <p style="margin-top:10px">It only says “same product” when the evidence proves it, like a barcode or a model number. Offers are ranked by total cost, never by commission.</p>
+        <span class="tier">INCLUDED IN VAULTER · €9.99/MO</span>
+      </div>
+    </div>
+    <p class="small" data-r style="margin-top:18px">Groceries uses product data and photos from Open Food Facts and store locations from OpenStreetMap; store prices in Italy are still limited while the community grows. Some Compare links may earn Vault a commission at no extra cost to you, see <a href="affiliates.html">how Vault earns</a>.</p>
   </div>
 </section>
 
@@ -1141,6 +1168,7 @@ footer{border-top:1px solid var(--line);padding:60px 0 46px}
           <li><svg class="ico"><use href="#ic-check-circle"/></svg><span>Private sync &amp; CSV export</span></li>
           <li><svg class="ico"><use href="#ic-check-circle"/></svg><span>1 gift list with reservations</span></li>
           <li><svg class="ico"><use href="#ic-check-circle"/></svg><span>Globe map of your places</span></li>
+          <li><svg class="ico"><use href="#ic-check-circle"/></svg><span>Vault Vision: recognise things from a photo</span></li>
         </ul>
         <a class="btn btn-line" href="/app?src=home">Start free</a>
       </div>
@@ -1168,6 +1196,7 @@ footer{border-top:1px solid var(--line);padding:60px 0 46px}
         <ul>
           <li><svg class="ico"><use href="#ic-crown"/></svg><span><b>Everything in Keeper, and:</b></span></li>
           <li><svg class="ico"><use href="#ic-check-circle"/></svg><span><b>300</b> active items</span></li>
+          <li><svg class="ico"><use href="#ic-check-circle"/></svg><span><b>Vault Groceries</b>: smart grocery lists</span></li>
           <li><svg class="ico"><use href="#ic-check-circle"/></svg><span>Price-drop alerts on every item</span></li>
           <li><svg class="ico"><use href="#ic-check-circle"/></svg><span>Taste insights</span></li>
           <li><svg class="ico"><use href="#ic-check-circle"/></svg><span>Advanced statistics</span></li>
@@ -1182,6 +1211,7 @@ footer{border-top:1px solid var(--line);padding:60px 0 46px}
         <ul>
           <li><svg class="ico"><use href="#ic-crown"/></svg><span><b>Everything in Collector, and:</b></span></li>
           <li><svg class="ico"><use href="#ic-check-circle"/></svg><span><b>Unlimited</b> items</span></li>
+          <li><svg class="ico"><use href="#ic-check-circle"/></svg><span><b>Vault Compare</b>: best price &amp; where to buy</span></li>
           <li><svg class="ico"><use href="#ic-check-circle"/></svg><span>Advanced globe: status rings &amp; custom colours</span></li>
           <li><svg class="ico"><use href="#ic-check-circle"/></svg><span>Advanced moodboards &amp; premium themes</span></li>
           <li><svg class="ico"><use href="#ic-check-circle"/></svg><span>Early access to new features</span></li>
@@ -1215,6 +1245,9 @@ footer{border-top:1px solid var(--line);padding:60px 0 46px}
         ["Price-drop alerts (checked daily)","3 items","3 items","All","All","Vault checks the price of the things you want and tells you when it drops. Free and Keeper: 3 products of your choice."],
         ["Taste insights",0,0,1,1,"Your favourite categories, your price range and how often “want it” becomes “bought”."],
         ["Advanced statistics",0,0,1,1],
+        ["Vault Vision: recognise products & places from a photo",1,1,1,1,"Take a photo or pick a screenshot: Vault tells you what it is and fills in the card."],
+        ["Vault Groceries: smart grocery lists",0,0,1,1,"Lists from a sentence, real products and barcodes, supermarkets near you, budget, shared family lists and shopping mode."],
+        ["Vault Compare: best price, alternatives & stores near you",0,0,0,1,"Finds the same model elsewhere (new, used or refurbished), similar alternatives and where it is sold near you. Ranked by total cost, never by commission."],
         ["Globe map of your places",1,1,1,1],
         ["Globe: status rings & custom colours",0,0,0,1],
         ["Advanced moodboards & premium themes",0,0,0,1],
@@ -1252,7 +1285,7 @@ footer{border-top:1px solid var(--line);padding:60px 0 46px}
         <div class="a">Most of the web works out of the box, shops, marketplaces, Google Maps, Booking and countless others. A few large brands use aggressive bot protection that can block automatic reading; on those, Vault still saves the item with a clean name from the link, and you can add the photo and price yourself in a couple of seconds.</div></details>
 
       <details data-r><summary>What do the paid plans include?<span class="pm" aria-hidden="true"></span></summary>
-        <div class="a"><b>Keeper</b> (€2.99/mo) adds 150 items, shared lists, unlimited gift lists, savings goals and reminders. <b>Collector</b> (€4.99/mo) adds 300 items, price-drop alerts on every item (Free watches 3), taste insights and advanced statistics. <b>Vaulter</b> (€9.99/mo) unlocks unlimited items, the advanced globe (status rings and custom colours), advanced moodboards, premium themes and early access to new features. Cloud sync and one-tap save are free for everyone. See the <a href="#pricing">pricing table</a> for the full breakdown.</div></details>
+        <div class="a"><b>Keeper</b> (€2.99/mo) adds 150 items, shared lists, unlimited gift lists, savings goals and reminders. <b>Collector</b> (€4.99/mo) adds 300 items, Vault Groceries (smart grocery lists), price-drop alerts on every item (Free watches 3), taste insights and advanced statistics. <b>Vaulter</b> (€9.99/mo) unlocks unlimited items, Vault Compare (best price and where to buy), the advanced globe (status rings and custom colours), advanced moodboards, premium themes and early access to new features. Cloud sync, one-tap save and Vault Vision are free for everyone. See the <a href="#pricing">pricing table</a> for the full breakdown.</div></details>
 
       <details data-r><summary>Can I share a list with other people?<span class="pm" aria-hidden="true"></span></summary>
         <div class="a">Yes. Your first gift list is free; shared lists start with the Keeper plan. Shared lists let you invite anyone and edit together in real time, ideal for couples, families or a group trip. Gift lists go a step further: share one link (no account needed to open it) and friends quietly reserve what they'll buy, so nobody gifts the same thing twice.</div></details>
